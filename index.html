@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="utf-8">
+<title>দারুল ইলম মাদরাসা – ওয়েবসাইট ও ম্যানেজমেন্ট</title>
+
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600&family=Noto+Serif+Bengali:wght@600;800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#F4F7F6;--sf:#fff;--ink:#14201E;--mut:#5B6B67;--gr:#0B3B34;--gr2:#145248;--gold:#9A6F12;--goldbg:#F3E7C6;--line:#D9E2DF;--mint:#DCE9E4;--bad:#B3322A;--ok:#1B7A4B;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0C1815;--sf:#13241F;--ink:#E6EFEC;--mut:#9DB0AA;--gr:#0A2B26;--gr2:#6FC2AE;--gold:#E2B64F;--goldbg:#3A2F12;--line:#25403A;--mint:#1A332D;--bad:#F08077;--ok:#6FD19B}}
+:root[data-theme="dark"]{--bg:#0C1815;--sf:#13241F;--ink:#E6EFEC;--mut:#9DB0AA;--gr:#0A2B26;--gr2:#6FC2AE;--gold:#E2B64F;--goldbg:#3A2F12;--line:#25403A;--mint:#1A332D;--bad:#F08077;--ok:#6FD19B}
+*{box-sizing:border-box}html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 16px/1.7 "Hind Siliguri",system-ui,sans-serif}
+h1,h2,h3{font-family:"Noto Serif Bengali","Hind Siliguri",serif;line-height:1.35;margin:0}
+button,input,select{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+header{position:sticky;top:0;z-index:5;background:var(--gr);color:#fff;display:flex;align-items:center;gap:12px;padding:10px 20px;padding-top:calc(10px + env(safe-area-inset-top,0px))}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--gr);z-index:10}
+.brand{font:800 18px "Noto Serif Bengali",serif;margin-right:auto}
+nav button{background:none;border:0;color:#cfe3dd;padding:8px 14px;border-radius:6px;cursor:pointer}
+nav button[aria-current=true]{background:#fff;color:#0B3B34;font-weight:600}
+.wrap{max-width:1060px;margin:0 auto;padding:0 20px}
+.hero{background:var(--gr) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='72' height='72'%3E%3Cpath d='M36 5l7 17 17-7-7 17 17 7-17 7 7 17-17-7-7 17-7-17-17 7 7-17-17-7 17-7-7-17 17 7z' fill='none' stroke='%23E2B64F' stroke-opacity='.22'/%3E%3C/svg%3E");color:#fff;padding:56px 0}
+.hero .wrap{display:grid;grid-template-columns:1.15fr 1fr;gap:36px;align-items:center}
+.hero h1{font-size:clamp(28px,5vw,46px);font-weight:800}
+.hero p{color:#cfe3dd;max-width:46ch}
+.btn{display:inline-block;background:#E2B64F;color:#2B2208;border:0;padding:10px 20px;border-radius:6px;font-weight:600;cursor:pointer;text-decoration:none}
+.btn.alt{background:transparent;color:#fff;border:1px solid #7fa79d;margin-left:8px}
+.sched{background:var(--sf);color:var(--ink);border-radius:10px;padding:20px;border-top:5px solid #E2B64F}
+.sched h3{font-size:18px;margin-bottom:8px}
+.sched li{display:flex;justify-content:space-between;gap:10px;padding:7px 0;border-bottom:1px dashed var(--line);list-style:none}
+.sched ul{margin:0;padding:0}.sched li:last-child{border:0}.sched b{color:var(--gold)}
+section.blk{padding:44px 0}
+.blk h2{font-size:26px;margin-bottom:6px}.lead{color:var(--mut);margin:0 0 22px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px}
+.box{background:var(--sf);border:1px solid var(--line);border-radius:8px;padding:18px}
+.box h3{font-size:17px;margin-bottom:4px}.box p{margin:0;color:var(--mut);font-size:15px}
+.notice{border-left:4px solid var(--gold);background:var(--goldbg);padding:10px 14px;margin-bottom:10px;border-radius:0 6px 6px 0}
+.notice small{color:var(--mut)}
+footer{background:var(--gr);color:#cfe3dd;padding:26px 0;margin-top:30px;font-size:14px}
+/* panel */
+.tabs{display:flex;gap:6px;flex-wrap:wrap;margin:24px 0 18px;border-bottom:1px solid var(--line)}
+.tabs button{background:none;border:0;border-bottom:3px solid transparent;padding:8px 14px;cursor:pointer;color:var(--mut)}
+.tabs button[aria-selected=true]{border-color:var(--gold);color:var(--ink);font-weight:600}
+.kpi{font:800 30px "Noto Serif Bengali",serif;color:var(--gr2)}
+.kpis .box{border-top:4px solid var(--gr2)}
+.tools{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:14px}
+input,select{background:var(--sf);border:1px solid var(--line);border-radius:6px;padding:8px 10px;min-width:0}
+.tw{overflow-x:auto;background:var(--sf);border:1px solid var(--line);border-radius:8px}
+table{border-collapse:collapse;width:100%;min-width:560px}
+th,td{text-align:left;padding:10px 12px;border-bottom:1px solid var(--line);font-size:15px}
+th{background:var(--mint);font-weight:600}
+.pill{padding:2px 10px;border-radius:99px;font-size:13px;font-weight:600}
+.p-ok{background:#d6f0e1;color:#14663d}.p-bad{background:#f7dcd9;color:#8f241d}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]) .p-ok{background:#16402c;color:#8fe0b3}:root:not([data-theme="light"]) .p-bad{background:#4a211e;color:#f5aaa3}}
+.sm{padding:5px 12px;border-radius:5px;border:1px solid var(--line);background:var(--sf);cursor:pointer}
+.sm.on{background:var(--gr2);color:#fff;border-color:var(--gr2)}
+.sm.off{background:var(--bad);color:#fff;border-color:var(--bad)}
+.form{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin-bottom:16px;background:var(--sf);border:1px solid var(--line);border-radius:8px;padding:14px}
+.hide{display:none}
+#toast{position:fixed;left:50%;bottom:calc(20px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:9px 18px;border-radius:6px;opacity:0;transition:opacity .2s;pointer-events:none}
+#toast.show{opacity:1}
+@media(max-width:760px){.hero .wrap{grid-template-columns:1fr}.brand{font-size:15px}}
+.login{max-width:340px;margin:60px auto;background:var(--sf);border:1px solid var(--line);border-radius:10px;padding:24px;border-top:5px solid var(--gold)}.login input{width:100%;margin:10px 0}
+.mk{background:var(--sf);border:2px solid var(--gold);border-radius:6px;padding:26px;max-width:640px}.mk h2{text-align:center}
+input.mi{width:70px}
+@media print{header,.tabs,.noprint,#toast,body::before,#site,footer{display:none!important}body{background:#fff;color:#000}.mk{border-color:#000}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<header>
+  <div class="brand">দারুল ইলম মাদরাসা</div>
+  <nav><button id="n-site" aria-current="true">প্রতিষ্ঠান</button><button id="n-panel">ম্যানেজমেন্ট প্যানেল</button></nav>
+</header>
+
+<main id="site">
+  <div class="hero"><div class="wrap">
+    <div>
+      <h1>কুরআন ও দ্বীনি ইলমের পাশাপাশি আদর্শ চরিত্র গঠনের পাঠশালা</h1>
+      <p>নূরানী থেকে জালালাইন পর্যন্ত সুশৃঙ্খল পাঠদান, আবাসিক তত্ত্বাবধান এবং অভিভাবকদের সঙ্গে নিয়মিত যোগাযোগ।</p>
+      <p><a class="btn" href="#admission">ভর্তির তথ্য</a><button class="btn alt" id="goPanel">প্যানেলে যান</button></p>
+    </div>
+    <div class="sched"><h3>দৈনিক রুটিন</h3><ul>
+      <li><span>ফজরের পর কুরআন তিলাওয়াত</span><b>৫:৩০</b></li>
+      <li><span>নাশতা ও বিশ্রাম</span><b>৭:০০</b></li>
+      <li><span>কিতাব বিভাগের দরস</span><b>৮:০০</b></li>
+      <li><span>যোহরের নামাজ ও খাবার</span><b>১:০০</b></li>
+      <li><span>হিফয ও নাযেরা মশক</span><b>৩:৩০</b></li>
+      <li><span>মাগরিবের পর পুনরাবৃত্তি</span><b>৬:০০</b></li>
+    </ul></div>
+  </div></div>
+
+  <section class="blk"><div class="wrap">
+    <h2>আমাদের বিভাগসমূহ</h2><p class="lead">বয়স ও শিক্ষার স্তর অনুযায়ী পাঁচটি ধাপ।</p>
+    <div class="grid">
+      <div class="box"><h3>নূরানী</h3><p>আরবি হরফ ও সহীহ তিলাওয়াতের প্রাথমিক শিক্ষা।</p></div>
+      <div class="box"><h3>নাযেরা</h3><p>দেখে দেখে পূর্ণ কুরআন তিলাওয়াত।</p></div>
+      <div class="box"><h3>হিফয</h3><p>প্রতিদিনের সবক, সবকী ও আমুখতা।</p></div>
+      <div class="box"><h3>মিজান</h3><p>সরফ, নাহু ও প্রাথমিক কিতাব।</p></div>
+      <div class="box"><h3>জালালাইন</h3><p>তাফসীর ও উচ্চস্তরের কিতাব অধ্যয়ন।</p></div>
+    </div>
+  </div></section>
+
+  <section class="blk" id="admission"><div class="wrap">
+    <h2>ভর্তি ও নোটিশ</h2><p class="lead">নোটিশগুলো প্যানেল থেকে হালনাগাদ করা যায়।</p>
+    <div id="notices"></div>
+    <h3 style="margin:26px 0 10px">অনলাইন ভর্তি আবেদন</h3>
+    <p class="lead">অনলাইন আবেদন ব্যবস্থা নিরাপদ ডেটাবেজ ও অনুমতি যাচাই সম্পন্ন হলে চালু করা হবে। আপাতত ভর্তি সংক্রান্ত তথ্যের জন্য মাদরাসা অফিসে যোগাযোগ করুন।</p>
+  </div></section>
+  <footer><div class="wrap">দারুল ইলম মাদরাসা · ঠিকানা: ঠিকানা ও যোগাযোগের তথ্য পরবর্তীতে যোগ করুন<br>প্রাথমিক সংস্করণ · ভর্তি ও ব্যবস্থাপনার ডেটা সংরক্ষণ ব্যবস্থা নিরাপত্তা যাচাই শেষে চালু হবে।</div></footer>
+</main>
+
+<main id="panel" class="hide"><div class="wrap">
+  <section class="blk"><h2>ম্যানেজমেন্ট প্যানেল</h2><p class="lead">নিরাপদ লগইনের মাধ্যমে প্রবেশ করুন।</p>
+    <div id="auth-area" class="login"><h3>মালিক / কর্মী লগইন</h3>
+      <form id="login-form"><label for="email">ইমেইল</label><input id="email" type="email" autocomplete="username" required placeholder="আপনার ইমেইল" style="width:100%">
+      <label for="password">পাসওয়ার্ড</label><input id="password" type="password" autocomplete="current-password" required placeholder="পাসওয়ার্ড" style="width:100%">
+      <button class="btn" type="submit" style="width:100%;background:var(--gr2);color:#fff">নিরাপদে লগইন</button></form>
+      <p id="auth-message" role="status" style="color:var(--bad)">আপনার Firebase Authentication অ্যাকাউন্ট ব্যবহার করুন।</p>
+    </div>
+    <div id="signed-in" class="box hide"><h3>লগইন সফল</h3><p id="user-email"></p><p class="lead">আপনার অ্যাকাউন্ট যাচাই হয়েছে। মাদরাসার মালিকানা ও কর্মী-অনুমতি সংযুক্ত না করা পর্যন্ত ব্যবস্থাপনার ডেটা দেখানো বা পরিবর্তন করা হবে না।</p><button id="logout" class="sm">লগআউট</button></div>
+  </section>
+</div></main>
+<div id="toast" role="status"></div>
+
+<script type="module">
+import { initializeApp } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js";
+import { getAuth, onAuthStateChanged, signInWithEmailAndPassword, signOut } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-auth.js";
+
+// Firebase Web config: public client configuration, not a server secret.
+const firebaseConfig = {
+  apiKey: "AIzaSyB638t2auEy9SBRZorfBqztih3DboyD7NU",
+  authDomain: "madrasa-management-8eeef.firebaseapp.com",
+  projectId: "madrasa-management-8eeef",
+  storageBucket: "madrasa-management-8eeef.firebasestorage.app",
+  messagingSenderId: "152410780481",
+  appId: "1:152410780481:web:81811b28b5b59c713967c0"
+};
+const app = initializeApp(firebaseConfig);
+const auth = getAuth(app);
+const $ = id => document.getElementById(id);
+const form = $("login-form");
+const message = $("auth-message");
+
+function showPanel(show) {
+  $("site").classList.toggle("hide", show);
+  $("panel").classList.toggle("hide", !show);
+  $("n-site").setAttribute("aria-current", String(!show));
+  $("n-panel").setAttribute("aria-current", String(show));
+  window.scrollTo(0, 0);
+}
+$("n-site").addEventListener("click", () => showPanel(false));
+$("n-panel").addEventListener("click", () => showPanel(true));
+$("goPanel").addEventListener("click", () => showPanel(true));
+
+form.addEventListener("submit", async event => {
+  event.preventDefault();
+  const email = $("email").value.trim();
+  const password = $("password").value;
+  message.textContent = "লগইন যাচাই হচ্ছে…";
+  try {
+    await signInWithEmailAndPassword(auth, email, password);
+    message.textContent = "লগইন সফল।";
+  } catch (error) {
+    const messages = {
+      "auth/invalid-credential": "ইমেইল অথবা পাসওয়ার্ড সঠিক নয়।",
+      "auth/invalid-email": "সঠিক ইমেইল লিখুন।",
+      "auth/too-many-requests": "অনেকবার চেষ্টা হয়েছে। কিছুক্ষণ পর আবার চেষ্টা করুন।",
+      "auth/network-request-failed": "ইন্টারনেট সংযোগ পরীক্ষা করুন।"
+    };
+    message.textContent = messages[error.code] || "লগইন করা যায়নি। Firebase Authentication সেটিংস পরীক্ষা করুন।";
+  }
+});
+
+$("logout").addEventListener("click", async () => {
+  try { await signOut(auth); } catch { message.textContent = "লগআউট করা যায়নি। আবার চেষ্টা করুন।"; }
+});
+
+onAuthStateChanged(auth, user => {
+  $("auth-area").classList.toggle("hide", !!user);
+  $("signed-in").classList.toggle("hide", !user);
+  if (user) $("user-email").textContent = `লগইন করা অ্যাকাউন্ট: ${user.email || "ইমেইল অনুপলব্ধ"}`;
+});
+
+// Online admission and all Firestore writes remain intentionally disabled
+// until tenant membership, roles, and production Firestore rules are deployed.
+</script>
+</body>
+</html>
