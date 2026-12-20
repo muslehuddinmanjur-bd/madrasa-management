@@ -1,0 +1,12 @@
+rules_version = '2';
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // SAFE INITIAL STATE: all Firestore access is denied.
+    // Do not loosen this rule until tenant membership and trusted roles
+    // are implemented and tested. This file is intentionally not production-ready.
+    match /{document=**} {
+      allow read, write: if false;
+    }
+  }
+}
