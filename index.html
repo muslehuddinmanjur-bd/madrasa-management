@@ -103,6 +103,13 @@ th{background:#f5f7fc;color:#75829c}td,th{border-color:#edf0f6}.status{backgroun
 .overview-kpis .stat-attendance{background:linear-gradient(135deg,#fff8ed,#fff);border-color:#f8e8cc;color:#c47a16}
 .overview-kpis .stat-fees{background:linear-gradient(135deg,#f6f1ff,#fff);border-color:#e7ddff;color:#7650c9}
 .overview-kpis .stat-card .metric .symbol{background:currentColor;color:white;box-shadow:0 5px 12px #0001}
+/* v1.8: force contrasting icon badge backgrounds; avoid white-on-white currentColor */
+.overview-kpis .stat-card.stat-students .metric .symbol{background:#315fcb!important;color:#fff!important}
+.overview-kpis .stat-card.stat-staff .metric .symbol{background:#168253!important;color:#fff!important}
+.overview-kpis .stat-card.stat-attendance .metric .symbol{background:#c47a16!important;color:#fff!important}
+.overview-kpis .stat-card.stat-fees .metric .symbol{background:#7650c9!important;color:#fff!important}
+.overview-kpis .stat-card .metric .symbol svg{display:block!important;width:30px!important;height:30px!important;min-width:30px!important;min-height:30px!important;opacity:1!important;visibility:visible!important}
+
 .overview-kpis .stat-card .value{font-size:32px;color:#1e2a43;letter-spacing:-.5px}
 .overview-kpis .stat-card .muted{color:#66738c}
 .overview-kpis .stat-card .trend{font-size:11px;font-weight:700;margin-top:8px;display:inline-flex;align-items:center;gap:4px;color:#21865a}
@@ -148,6 +155,16 @@ th{background:#f5f7fc;color:#75829c}td,th{border-color:#edf0f6}.status{backgroun
 @media(max-width:680px){.overview-kpis{gap:9px}.overview-kpis .stat-card{min-height:132px;padding:13px}.overview-kpis .stat-card .value{font-size:27px}.dashboard-analytics,.dash-lower{grid-template-columns:1fr;gap:11px}.dash-lower .chart-card:last-child{grid-column:auto}.chart-card{padding:15px;border-radius:15px}.chart-head h3{font-size:14px}.donut-wrap{gap:13px}.donut{width:120px;height:120px;flex-basis:120px}.dashboard-actions{margin-top:20px}}
 </style>
 
+
+<style id="kpi-icons-final-fix">
+/* Self-contained KPI icons: no icon fonts, external libraries, or white-on-white strokes. */
+.overview-kpis .stat-card .metric .symbol.kpi-icon{width:46px!important;height:46px!important;min-width:46px!important;border-radius:15px!important;background:#fff!important;display:grid!important;place-items:center!important;box-shadow:0 3px 12px rgba(28,45,80,.10)!important}
+.overview-kpis .stat-students .metric .symbol.kpi-icon{color:#315fcb!important}
+.overview-kpis .stat-staff .metric .symbol.kpi-icon{color:#168253!important}
+.overview-kpis .stat-attendance .metric .symbol.kpi-icon{color:#c47a16!important}
+.overview-kpis .stat-fees .metric .symbol.kpi-icon{color:#7650c9!important}
+.overview-kpis .stat-card .metric .symbol.kpi-icon svg{display:block!important;width:27px!important;height:27px!important;min-width:27px!important;min-height:27px!important;stroke:currentColor!important;stroke-width:1.8!important;stroke-linecap:round!important;stroke-linejoin:round!important;fill:none!important;opacity:1!important;visibility:visible!important}
+</style>
 </head>
 <body><div class="app">
 <header class="top"><div class="logo">শি</div><div class="brand">শিক্ষা ব্যবস্থাপনা <small>এক প্ল্যাটফর্ম · দুই স্বতন্ত্র সমাধান</small></div><div class="topright"><button class="btn secondary" onclick="togglePublic()" id="view-toggle">🌐 ওয়েবসাইট দেখুন</button><span class="tag">প্রথম সংস্করণ ১.০</span><div class="avatar">সা</div></div></header>
@@ -194,10 +211,10 @@ th{background:#f5f7fc;color:#75829c}td,th{border-color:#edf0f6}.status{backgroun
 <div class="heading"><div><div class="crumb">হোম / ড্যাশবোর্ড</div><h1 id="dash-title">প্রতিষ্ঠানের ড্যাশবোর্ড</h1><p id="dash-sub">আজকের কার্যক্রম ও গুরুত্বপূর্ণ তথ্য এক নজরে</p></div><div class="switcher"><button class="on" data-kind="madrasa">মাদরাসা</button><button data-kind="school">স্কুল</button></div></div>
 <div class="banner"><div><strong id="inst-name">মাদরাসাতুন নুজুম আল ইসলামিয়্যাহ</strong><p id="inst-meta">উপজেলা রোড, বিশ্বাস বেতকা, টাঙ্গাইল · পরীক্ষামূলক প্রতিষ্ঠান</p></div><span class="tag" style="background:#ffffff22;color:white">প্রতিষ্ঠান প্যানেল</span></div>
 <div class="grid overview-kpis">
-<div class="card stat-card stat-students"><div class="metric"><span class="muted">মোট শিক্ষার্থী</span><span class="symbol" aria-label="শিক্ষার্থীর আইকন"><svg width="27" height="27" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m2.5 9 9.5-5 9.5 5-9.5 5-9.5-5Z"/><path d="M6.5 11.2v5.1c3.5 2.7 7.5 2.7 11 0v-5.1"/><path d="M21.5 9v6"/></svg></span></div><div class="value" id="student-count">৩৮৫</div><div class="muted">সক্রিয় শিক্ষার্থী</div><div class="trend">↗ প্রতিষ্ঠানের মোট শিক্ষার্থী</div></div>
-<div class="card stat-card stat-staff"><div class="metric"><span class="muted">শিক্ষক ও কর্মী</span><span class="symbol" aria-label="শিক্ষক ও কর্মীর আইকন"><svg width="27" height="27" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="7" r="3.2"/><path d="M2.8 19v-1.5a6.2 6.2 0 0 1 12.4 0V19"/><rect x="15.5" y="11.5" width="6" height="8" rx="1.2"/><path d="M17.3 11.5V10h2.4v1.5M17.5 15h2"/></svg></span></div><div class="value" id="teacher-count">২৪</div><div class="muted">মোট জনবল</div><div class="trend">● শিক্ষক ও কর্মচারী</div></div>
-<div class="card stat-card stat-attendance"><div class="metric"><span class="muted">আজকের উপস্থিতি</span><span class="symbol">✓</span></div><div class="value" id="attendance-count">৯২%</div><div class="muted">নমুনা হিসাব</div><div class="trend">↗ দৈনিক উপস্থিতি</div></div>
-<div class="card stat-card stat-fees"><div class="metric"><span class="muted">চলতি মাসে আদায়</span><span class="symbol">৳</span></div><div class="value" id="fee-count">৳ ৮৬,৫০০</div><div class="muted">নমুনা হিসাব</div><div class="trend">↗ মাসিক আদায়</div></div>
+<div class="card stat-card stat-students"><div class="metric"><span class="muted">মোট শিক্ষার্থী</span><span class="symbol kpi-icon" role="img" aria-label="শিক্ষার্থীর আইকন"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" aria-hidden="true"><path d="M2.5 9 12 4l9.5 5-9.5 5-9.5-5Z"/><path d="M6.5 11.2v5.1c3.5 2.7 7.5 2.7 11 0v-5.1M21.5 9v6"/></svg></span></div><div class="value" id="student-count">৩৮৫</div><div class="muted">সক্রিয় শিক্ষার্থী</div><div class="trend">↗ প্রতিষ্ঠানের মোট শিক্ষার্থী</div></div>
+<div class="card stat-card stat-staff"><div class="metric"><span class="muted">শিক্ষক ও কর্মী</span><span class="symbol kpi-icon" role="img" aria-label="শিক্ষক ও কর্মীর আইকন"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" aria-hidden="true"><circle cx="8.5" cy="7" r="3.1"/><path d="M2.5 19v-1.4a6 6 0 0 1 12 0V19"/><rect x="15.5" y="11" width="6" height="8" rx="1.2"/><path d="M17.2 11v-1.3h2.6V11M17.4 14.5h2.2"/></svg></span></div><div class="value" id="teacher-count">২৪</div><div class="muted">মোট জনবল</div><div class="trend">● শিক্ষক ও কর্মচারী</div></div>
+<div class="card stat-card stat-attendance"><div class="metric"><span class="muted">আজকের উপস্থিতি</span><span class="symbol kpi-icon" role="img" aria-label="উপস্থিতির আইকন"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="m7.5 12.2 3 3 6-6.4"/></svg></span></div><div class="value" id="attendance-count">৯২%</div><div class="muted">নমুনা হিসাব</div><div class="trend">↗ দৈনিক উপস্থিতি</div></div>
+<div class="card stat-card stat-fees"><div class="metric"><span class="muted">চলতি মাসে আদায়</span><span class="symbol kpi-icon" role="img" aria-label="ফি আদায়ের আইকন"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2.5"/><path d="M3 9h18M7 15h3"/><circle cx="16.5" cy="14" r="2"/></svg></span></div><div class="value" id="fee-count">৳ ৮৬,৫০০</div><div class="muted">নমুনা হিসাব</div><div class="trend">↗ মাসিক আদায়</div></div>
 </div>
 <div class="dashboard-actions"><div class="section-title"><h2>দ্রুত কাজ</h2><span class="muted">প্রয়োজনীয় শর্টকাট</span></div>
 <div class="quick"><button class="quick-students" data-page="students"><span class="symbol">＋</span><span class="quick-label">নতুন শিক্ষার্থী</span></button><button class="quick-attendance" data-page="attendance"><span class="symbol">✓</span><span class="quick-label">উপস্থিতি নিন</span></button><button class="quick-fees" data-page="fees"><span class="symbol">৳</span><span class="quick-label">ফি আদায়</span></button><button class="quick-results" data-page="exams"><span class="symbol">✎</span><span class="quick-label">ফলাফল তৈরি</span></button></div></div>
