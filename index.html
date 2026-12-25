@@ -2,7 +2,7 @@
 <html lang="bn">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>Education Management Platform — v1.0 Alpha</title>
+<title>Education Management Platform — v1.1 Dashboard Design</title>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&family=Noto+Serif+Bengali:wght@600;700&display=swap" rel="stylesheet">
 <style>
@@ -43,6 +43,33 @@ th{background:#f5f7fc;color:#75829c}td,th{border-color:#edf0f6}.status{backgroun
 @media(max-width:680px){.top{height:64px}.layout{display:block}.side{background:rgba(27,44,87,.97);backdrop-filter:blur(14px);box-shadow:0 -5px 25px #1b2c5726}.nav{color:#dce4ff}.nav.active{background:linear-gradient(145deg,#496de0,#5879e8)}.main{padding-top:20px}.banner{border-radius:17px;padding:19px}.banner strong{font-size:17px}.grid{gap:10px}.card{border-radius:14px;padding:14px}.metric .value{font-size:25px}.quick button{border-radius:13px;min-height:58px}.section-title{margin-top:24px}.module-grid,.institution-list{gap:10px}}
 </style>
 
+<style>
+
+/* v1.1 dashboard visual refinement: colorful KPI cards and clearer shortcuts */
+.stat-card{position:relative;overflow:hidden;min-height:146px;padding:20px 21px 18px;border:1px solid transparent;box-shadow:0 8px 22px rgba(35,54,105,.075)}
+.stat-card:after{content:"";position:absolute;width:112px;height:112px;border-radius:50%;right:-35px;bottom:-58px;background:currentColor;opacity:.055;pointer-events:none}
+.stat-card .metric .muted{font-size:14px;font-weight:600;color:inherit;opacity:.82}
+.stat-card .metric .symbol{width:46px;height:46px;border-radius:15px;font-size:23px;font-weight:700;background:rgba(255,255,255,.76);box-shadow:0 3px 10px rgba(30,50,90,.06)}
+.stat-card .value{font-size:clamp(34px,2.7vw,40px)!important;line-height:1.12;font-weight:800!important;letter-spacing:-.8px;font-variant-numeric:tabular-nums;margin:12px 0 5px!important;color:inherit!important}
+.stat-card>.muted{font-size:13px;font-weight:500;color:inherit;opacity:.75}
+.stat-students{background:linear-gradient(135deg,#eaf1ff,#dce8ff);border-color:#d5e2ff;color:#1748a5}
+.stat-staff{background:linear-gradient(135deg,#e7f8ef,#d7f2e4);border-color:#ccebd9;color:#08764f}
+.stat-attendance{background:linear-gradient(135deg,#fff5df,#ffebc4);border-color:#f8e2b5;color:#a65b08}
+.stat-fees{background:linear-gradient(135deg,#f1eaff,#e6dcff);border-color:#e0d3ff;color:#6335b4}
+.stat-students .metric .symbol{color:#2563eb}.stat-staff .metric .symbol{color:#059669}.stat-attendance .metric .symbol{color:#d97706}.stat-fees .metric .symbol{color:#7c3aed}
+.quick button{min-height:76px;padding:14px 16px;gap:13px;font-weight:700;font-size:16px;background:#fff;box-shadow:0 5px 16px rgba(35,54,105,.055)}
+.quick .symbol{width:46px;height:46px;min-width:46px;border-radius:14px;font-size:24px;font-weight:800;box-shadow:0 4px 10px rgba(30,50,90,.08)}
+.quick-label{line-height:1.25}
+.quick-students{border-color:#d9e5ff!important}.quick-students .symbol{background:linear-gradient(145deg,#3475f6,#2455d5);color:white}
+.quick-attendance{border-color:#d2efdf!important}.quick-attendance .symbol{background:linear-gradient(145deg,#19b77b,#07865a);color:white}
+.quick-fees{border-color:#f7e4c5!important}.quick-fees .symbol{background:linear-gradient(145deg,#f6a928,#df790c);color:white}
+.quick-results{border-color:#e6dcff!important}.quick-results .symbol{background:linear-gradient(145deg,#9665f4,#7040cf);color:white}
+.quick-students:hover{background:#f6f9ff!important}.quick-attendance:hover{background:#f3fcf7!important}.quick-fees:hover{background:#fffbf3!important}.quick-results:hover{background:#faf7ff!important}
+@media(max-width:950px){.stat-card{min-height:136px}.stat-card .value{font-size:34px!important}}
+@media(max-width:680px){.stat-card{min-height:126px;padding:14px}.stat-card .metric .symbol{width:38px;height:38px;font-size:19px}.stat-card .metric .muted{font-size:12px}.stat-card .value{font-size:29px!important;margin:9px 0 4px!important}.stat-card>.muted{font-size:11px}.quick button{min-height:66px;padding:10px;gap:9px;font-size:13px}.quick .symbol{width:39px;height:39px;min-width:39px;font-size:21px;border-radius:12px}}
+@media(max-width:380px){.stat-card .value{font-size:26px!important}.quick button{font-size:12px}}
+
+</style>
 </head>
 <body><div class="app">
 <header class="top"><div class="logo">শি</div><div class="brand">শিক্ষা ব্যবস্থাপনা <small>এক প্ল্যাটফর্ম · দুই স্বতন্ত্র সমাধান</small></div><div class="topright"><button class="btn secondary" onclick="togglePublic()" id="view-toggle">🌐 ওয়েবসাইট দেখুন</button><span class="tag">প্রথম সংস্করণ ১.০</span><div class="avatar">সা</div></div></header>
@@ -89,13 +116,13 @@ th{background:#f5f7fc;color:#75829c}td,th{border-color:#edf0f6}.status{backgroun
 <div class="heading"><div><div class="crumb">হোম / ড্যাশবোর্ড</div><h1 id="dash-title">প্রতিষ্ঠানের ড্যাশবোর্ড</h1><p id="dash-sub">আজকের কার্যক্রম ও গুরুত্বপূর্ণ তথ্য এক নজরে</p></div><div class="switcher"><button class="on" data-kind="madrasa">মাদরাসা</button><button data-kind="school">স্কুল</button></div></div>
 <div class="banner"><div><strong id="inst-name">মাদরাসাতুন নুজুম আল ইসলামিয়্যাহ</strong><p id="inst-meta">উপজেলা রোড, বিশ্বাস বেতকা, টাঙ্গাইল · পরীক্ষামূলক প্রতিষ্ঠান</p></div><span class="tag" style="background:#ffffff22;color:white">প্রতিষ্ঠান প্যানেল</span></div>
 <div class="grid">
-<div class="card"><div class="metric"><span class="muted">মোট শিক্ষার্থী</span><span class="symbol">♙</span></div><div class="value" id="student-count">৩৮৫</div><div class="muted">সক্রিয় শিক্ষার্থী</div></div>
-<div class="card"><div class="metric"><span class="muted">শিক্ষক ও কর্মী</span><span class="symbol">♟</span></div><div class="value" id="teacher-count">২৪</div><div class="muted">মোট জনবল</div></div>
-<div class="card"><div class="metric"><span class="muted">আজকের উপস্থিতি</span><span class="symbol">✓</span></div><div class="value" id="attendance-count">৯২%</div><div class="muted">নমুনা হিসাব</div></div>
-<div class="card"><div class="metric"><span class="muted">চলতি মাসে আদায়</span><span class="symbol">৳</span></div><div class="value" id="fee-count">৳ ৮৬,৫০০</div><div class="muted">নমুনা হিসাব</div></div>
+<div class="card stat-card stat-students"><div class="metric"><span class="muted">মোট শিক্ষার্থী</span><span class="symbol">♙</span></div><div class="value" id="student-count">৩৮৫</div><div class="muted">সক্রিয় শিক্ষার্থী</div></div>
+<div class="card stat-card stat-staff"><div class="metric"><span class="muted">শিক্ষক ও কর্মী</span><span class="symbol">♟</span></div><div class="value" id="teacher-count">২৪</div><div class="muted">মোট জনবল</div></div>
+<div class="card stat-card stat-attendance"><div class="metric"><span class="muted">আজকের উপস্থিতি</span><span class="symbol">✓</span></div><div class="value" id="attendance-count">৯২%</div><div class="muted">নমুনা হিসাব</div></div>
+<div class="card stat-card stat-fees"><div class="metric"><span class="muted">চলতি মাসে আদায়</span><span class="symbol">৳</span></div><div class="value" id="fee-count">৳ ৮৬,৫০০</div><div class="muted">নমুনা হিসাব</div></div>
 </div>
 <div class="section-title"><h2>দ্রুত কাজ</h2><span class="muted">প্রয়োজনীয় শর্টকাট</span></div>
-<div class="quick"><button data-page="students"><span class="symbol">➕</span>নতুন শিক্ষার্থী</button><button data-page="attendance"><span class="symbol">✓</span>উপস্থিতি নিন</button><button data-page="fees"><span class="symbol">৳</span>ফি আদায়</button><button data-page="exams"><span class="symbol">✎</span>ফলাফল তৈরি</button></div>
+<div class="quick"><button class="quick-students" data-page="students"><span class="symbol">＋</span><span class="quick-label">নতুন শিক্ষার্থী</span></button><button class="quick-attendance" data-page="attendance"><span class="symbol">✓</span><span class="quick-label">উপস্থিতি নিন</span></button><button class="quick-fees" data-page="fees"><span class="symbol">৳</span><span class="quick-label">ফি আদায়</span></button><button class="quick-results" data-page="exams"><span class="symbol">✎</span><span class="quick-label">ফলাফল তৈরি</span></button></div>
 <div class="columns"><div><div class="section-title"><h2>সাম্প্রতিক কার্যক্রম</h2><span class="muted">নমুনা তালিকা</span></div><div class="card table-wrap"><table><thead><tr><th>বিবরণ</th><th>তারিখ</th><th>অবস্থা</th></tr></thead><tbody><tr><td>শিক্ষার্থী নিবন্ধন</td><td>২০ ডিসেম্বর</td><td><span class="status">সম্পন্ন</span></td></tr><tr><td>মাসিক ফি আদায়</td><td>১৯ ডিসেম্বর</td><td><span class="status">সম্পন্ন</span></td></tr><tr><td>উপস্থিতি এন্ট্রি</td><td>১৯ ডিসেম্বর</td><td><span class="status warn">পর্যালোচনা</span></td></tr></tbody></table></div></div><div><div class="section-title"><h2>গুরুত্বপূর্ণ নোটিশ</h2><span class="muted">সব দেখুন</span></div><div class="card"><div class="notice"><b>বার্ষিক পরীক্ষার প্রস্তুতি</b><small>একাডেমিক · ১৮ ডিসেম্বর</small></div><div class="notice"><b>মাসিক বেতন পরিশোধ</b><small>হিসাব বিভাগ · ১৫ ডিসেম্বর</small></div><div class="notice"><b>অভিভাবক সভা</b><small>প্রশাসন · ১২ ডিসেম্বর</small></div></div></div></div>
 </section>
 <section id="page-students" class="page"><div class="heading"><div><div class="crumb">ম্যানেজমেন্ট / শিক্ষার্থী</div><h1>শিক্ষার্থী ব্যবস্থাপনা</h1><p>ভর্তি, প্রোফাইল, অভিভাবক ও শিক্ষার্থী তালিকা</p></div><button class="btn" onclick="demoToast()">＋ নতুন শিক্ষার্থী</button></div><div class="grid"><div class="card"><div class="muted">মোট শিক্ষার্থী</div><div class="value">৩৮৫</div></div><div class="card"><div class="muted">নতুন ভর্তি</div><div class="value">১৮</div></div><div class="card"><div class="muted">আবাসিক</div><div class="value">৭২</div></div><div class="card"><div class="muted">অনাবাসিক</div><div class="value">৩১৩</div></div></div><div class="section-title"><h2>শিক্ষার্থীর তালিকা</h2><span class="muted">ডেমো ডেটা</span></div><div class="card table-wrap"><table><thead><tr><th>আইডি</th><th>নাম</th><th id="class-head">বিভাগ</th><th>অভিভাবক</th><th>অবস্থা</th></tr></thead><tbody id="student-rows"><tr><td>NU-0101</td><td>মুহাম্মদ আবদুল্লাহ</td><td>হিফয</td><td>মোঃ আব্দুল করিম</td><td><span class="status">সক্রিয়</span></td></tr><tr><td>NU-0102</td><td>মুহাম্মদ ইউসুফ</td><td>নাযেরা</td><td>মোঃ আব্দুস সালাম</td><td><span class="status">সক্রিয়</span></td></tr><tr><td>NU-0103</td><td>আব্দুর রহমান</td><td>নূরানী</td><td>মোঃ রফিকুল ইসলাম</td><td><span class="status warn">নতুন</span></td></tr></tbody></table></div></section>
