@@ -165,6 +165,18 @@ th{background:#f5f7fc;color:#75829c}td,th{border-color:#edf0f6}.status{backgroun
 .overview-kpis .stat-fees .metric .symbol.kpi-icon{color:#7650c9!important}
 .overview-kpis .stat-card .metric .symbol.kpi-icon svg{display:block!important;width:27px!important;height:27px!important;min-width:27px!important;min-height:27px!important;stroke:currentColor!important;stroke-width:1.8!important;stroke-linecap:round!important;stroke-linejoin:round!important;fill:none!important;opacity:1!important;visibility:visible!important}
 </style>
+
+<style>
+/* Student management module — responsive local prototype */
+[hidden]{display:none!important}
+.student-toolbar{display:grid;grid-template-columns:minmax(220px,1.6fr) repeat(3,minmax(130px,.8fr)) auto;gap:9px;align-items:center;margin-top:18px;padding:13px}
+.student-toolbar input,.student-toolbar select,.student-form-grid input,.student-form-grid select,.student-form-grid textarea{width:100%;min-width:0;border:1px solid #dfe5f0;border-radius:9px;padding:10px 11px;background:#fff;color:#243454;outline:none;font:inherit;font-size:14px}
+.student-toolbar input:focus,.student-toolbar select:focus,.student-form-grid input:focus,.student-form-grid select:focus,.student-form-grid textarea:focus{border-color:#6684e8;box-shadow:0 0 0 3px #3156d315}
+.student-table{min-width:900px}.student-table td{vertical-align:middle}.student-table .actions{display:flex;gap:5px;white-space:nowrap}.mini-action{border:1px solid #e1e6f0;background:#fff;color:#3156d3;border-radius:7px;padding:5px 8px;font-size:12px}.mini-action.danger{color:#b84b43}.student-empty{text-align:center;color:#7b879d;padding:28px 12px;font-size:14px}.student-form-wrap,.student-detail-wrap{position:fixed;inset:0;z-index:30;background:#17233b77;display:flex;align-items:center;justify-content:center;padding:18px;overflow:auto}.student-form-card,.student-detail-card{width:min(850px,100%);max-height:calc(100vh - 36px);overflow:auto;padding:22px}.student-form-head{display:flex;justify-content:space-between;align-items:flex-start;gap:15px;margin-bottom:16px}.student-form-head h2{font-size:20px;margin:0;color:#243454}.student-form-head p{margin:3px 0}.icon-close{border:0;background:#f0f3fa;border-radius:9px;width:36px;height:36px;font-size:25px;color:#52617c;line-height:1}.form-subtitle{font-size:15px;color:#3156d3;border-bottom:1px solid #e8ecf5;padding-bottom:7px;margin:19px 0 12px}.student-form-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.student-form-grid label{font-size:13px;font-weight:600;color:#53617b;display:flex;flex-direction:column;gap:5px;min-width:0}.student-form-grid .wide{grid-column:1/-1}.student-form-grid textarea{resize:vertical}.student-form-actions{display:flex;justify-content:flex-end;align-items:center;gap:9px;margin-top:20px;flex-wrap:wrap}.student-form-actions #student-form-message{margin-right:auto}.student-detail-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.detail-item{background:#f7f8fc;border:1px solid #edf0f6;border-radius:10px;padding:10px 12px;min-width:0}.detail-item small{display:block;color:#7b879d;font-size:11px}.detail-item strong{display:block;color:#263653;font-size:14px;overflow-wrap:anywhere}
+@media(max-width:900px){.student-toolbar{grid-template-columns:repeat(2,minmax(0,1fr))}.student-toolbar input{grid-column:1/-1}.student-toolbar button{width:100%}}
+@media(max-width:600px){.student-form-wrap,.student-detail-wrap{padding:8px;align-items:flex-start}.student-form-card,.student-detail-card{padding:15px;max-height:calc(100vh - 16px)}.student-form-grid,.student-detail-grid{grid-template-columns:1fr}.student-form-grid .wide{grid-column:auto}.student-toolbar{grid-template-columns:1fr 1fr;padding:10px}.student-toolbar input{grid-column:1/-1}.student-stats-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.student-stats-grid .card{padding:12px}.student-stats-grid .value{font-size:24px}}
+</style>
+
 </head>
 <body><div class="app">
 <header class="top"><div class="logo">শি</div><div class="brand">শিক্ষা ব্যবস্থাপনা <small>এক প্ল্যাটফর্ম · দুই স্বতন্ত্র সমাধান</small></div><div class="topright"><button class="btn secondary" onclick="togglePublic()" id="view-toggle">🌐 ওয়েবসাইট দেখুন</button><span class="tag">প্রথম সংস্করণ ১.০</span><div class="avatar">সা</div></div></header>
@@ -268,7 +280,58 @@ th{background:#f5f7fc;color:#75829c}td,th{border-color:#edf0f6}.status{backgroun
 <div class="dashboard-note">⚠ এই ড্যাশবোর্ডের চার্ট ও পরিসংখ্যানগুলো কেবল ডিজাইন প্রিভিউর নমুনা তথ্য। Firebase সংযোগ ও বাস্তব রিপোর্ট ফাংশন এখনো যুক্ত হয়নি।</div>
 <div class="columns"><div><div class="section-title"><h2>সাম্প্রতিক কার্যক্রম</h2><span class="muted">নমুনা তালিকা</span></div><div class="card table-wrap"><table><thead><tr><th>বিবরণ</th><th>তারিখ</th><th>অবস্থা</th></tr></thead><tbody><tr><td>শিক্ষার্থী নিবন্ধন</td><td>২০ ডিসেম্বর</td><td><span class="status">সম্পন্ন</span></td></tr><tr><td>মাসিক ফি আদায়</td><td>১৯ ডিসেম্বর</td><td><span class="status">সম্পন্ন</span></td></tr><tr><td>উপস্থিতি এন্ট্রি</td><td>১৯ ডিসেম্বর</td><td><span class="status warn">পর্যালোচনা</span></td></tr></tbody></table></div></div><div><div class="section-title"><h2>গুরুত্বপূর্ণ নোটিশ</h2><span class="muted">সব দেখুন</span></div><div class="card"><div class="notice"><b>বার্ষিক পরীক্ষার প্রস্তুতি</b><small>একাডেমিক · ১৮ ডিসেম্বর</small></div><div class="notice"><b>মাসিক বেতন পরিশোধ</b><small>হিসাব বিভাগ · ১৫ ডিসেম্বর</small></div><div class="notice"><b>অভিভাবক সভা</b><small>প্রশাসন · ১২ ডিসেম্বর</small></div></div></div></div>
 </section>
-<section id="page-students" class="page"><div class="heading"><div><div class="crumb">ম্যানেজমেন্ট / শিক্ষার্থী</div><h1>শিক্ষার্থী ব্যবস্থাপনা</h1><p>ভর্তি, প্রোফাইল, অভিভাবক ও শিক্ষার্থী তালিকা</p></div><button class="btn" onclick="demoToast()">＋ নতুন শিক্ষার্থী</button></div><div class="grid"><div class="card"><div class="muted">মোট শিক্ষার্থী</div><div class="value">৩৮৫</div></div><div class="card"><div class="muted">নতুন ভর্তি</div><div class="value">১৮</div></div><div class="card"><div class="muted">আবাসিক</div><div class="value">৭২</div></div><div class="card"><div class="muted">অনাবাসিক</div><div class="value">৩১৩</div></div></div><div class="section-title"><h2>শিক্ষার্থীর তালিকা</h2><span class="muted">ডেমো ডেটা</span></div><div class="card table-wrap"><table><thead><tr><th>আইডি</th><th>নাম</th><th id="class-head">বিভাগ</th><th>অভিভাবক</th><th>অবস্থা</th></tr></thead><tbody id="student-rows"><tr><td>NU-0101</td><td>মুহাম্মদ আবদুল্লাহ</td><td>হিফয</td><td>মোঃ আব্দুল করিম</td><td><span class="status">সক্রিয়</span></td></tr><tr><td>NU-0102</td><td>মুহাম্মদ ইউসুফ</td><td>নাযেরা</td><td>মোঃ আব্দুস সালাম</td><td><span class="status">সক্রিয়</span></td></tr><tr><td>NU-0103</td><td>আব্দুর রহমান</td><td>নূরানী</td><td>মোঃ রফিকুল ইসলাম</td><td><span class="status warn">নতুন</span></td></tr></tbody></table></div></section>
+<section id="page-students" class="page">
+<div class="heading"><div><div class="crumb">ম্যানেজমেন্ট / শিক্ষার্থী</div><h1>শিক্ষার্থী ব্যবস্থাপনা</h1><p>ভর্তি, প্রোফাইল, অভিভাবক ও শিক্ষার্থী তালিকা</p></div><button class="btn" type="button" id="add-student-btn">＋ নতুন শিক্ষার্থী ভর্তি</button></div>
+<div class="grid student-stats-grid">
+ <div class="card"><div class="muted">সংরক্ষিত শিক্ষার্থী</div><div class="value" id="st-total">০</div></div>
+ <div class="card"><div class="muted">চলতি বছরে ভর্তি</div><div class="value" id="st-new">০</div></div>
+ <div class="card"><div class="muted">আবাসিক</div><div class="value" id="st-resident">০</div></div>
+ <div class="card"><div class="muted">অনাবাসিক ও ডে কেয়ার</div><div class="value" id="st-nonresident">০</div></div>
+</div>
+<div class="student-toolbar card">
+ <input id="student-search" type="search" placeholder="নাম, আইডি, মোবাইল বা অভিভাবক দিয়ে খুঁজুন" aria-label="শিক্ষার্থী খুঁজুন">
+ <select id="student-filter-division" aria-label="বিভাগ অনুযায়ী ফিল্টার"><option value="">সব বিভাগ</option><option>কওমি</option><option>হিফজ</option><option>নূরানি</option><option>আলিয়া</option><option>ইবতেদায়ি</option><option>নাজেরা</option></select>
+ <select id="student-filter-residence" aria-label="আবাসন অনুযায়ী ফিল্টার"><option value="">সব আবাসন</option><option>আবাসিক</option><option>অনাবাসিক</option><option>ডে কেয়ার</option></select>
+ <select id="student-filter-status" aria-label="অবস্থা অনুযায়ী ফিল্টার"><option value="active">সক্রিয়</option><option value="inactive">নিষ্ক্রিয়</option><option value="all">সব অবস্থা</option></select>
+ <button class="btn secondary" type="button" id="student-export">↓ Excel/CSV</button>
+</div>
+<div class="section-title"><h2>শিক্ষার্থীর তালিকা</h2><span class="muted" id="student-list-count">০ জন</span></div>
+<div class="card table-wrap"><table class="student-table"><thead><tr><th>আইডি</th><th>শিক্ষার্থীর নাম</th><th>বিভাগ / জামাত</th><th>অভিভাবক</th><th>মোবাইল</th><th>আবাসন</th><th>অবস্থা</th><th>কাজ</th></tr></thead><tbody id="student-rows"></tbody></table><div id="student-empty" class="student-empty">এখনো কোনো শিক্ষার্থী নিবন্ধন করা হয়নি। “নতুন শিক্ষার্থী ভর্তি” বাটনে ক্লিক করে প্রথম শিক্ষার্থী যুক্ত করুন।</div></div>
+<div class="student-form-wrap" id="student-form-wrap" hidden>
+ <div class="student-form-card card"><div class="student-form-head"><div><h2 id="student-form-title">নতুন শিক্ষার্থী ভর্তি</h2><p class="muted">* চিহ্নিত তথ্যগুলো পূরণ করা আবশ্যক</p></div><button class="icon-close" type="button" id="student-form-close" aria-label="বন্ধ করুন">×</button></div>
+ <form id="student-form">
+  <input type="hidden" id="st-edit-id">
+  <h3 class="form-subtitle">শিক্ষার্থীর পরিচিতি</h3>
+  <div class="student-form-grid">
+   <label>শিক্ষার্থীর পূর্ণ নাম *<input id="st-name" required maxlength="100" placeholder="শিক্ষার্থীর নাম"></label>
+   <label>জন্ম তারিখ<input id="st-dob" type="date"></label>
+   <label>লিঙ্গ<select id="st-gender"><option value="">নির্বাচন করুন</option><option>ছেলে</option><option>মেয়ে</option><option>অন্যান্য</option></select></label>
+   <label>ভর্তির তারিখ *<input id="st-admission-date" type="date" required></label>
+   <label>শিক্ষাবর্ষ *<select id="st-year" required><option>২০২৭</option><option>২০২৬</option><option>২০২৮</option></select></label>
+   <label>বিভাগ *<select id="st-division" required><option value="">বিভাগ নির্বাচন</option><option>কওমি</option><option>হিফজ</option><option>নূরানি</option><option>আলিয়া</option><option>ইবতেদায়ি</option><option>নাজেরা</option></select></label>
+   <label>জামাত / শ্রেণি *<input id="st-class" required maxlength="50" placeholder="যেমন: হিফজ ১ম বর্ষ / ৩য় শ্রেণি"></label>
+   <label>আবাসন *<select id="st-residence" required><option value="">নির্বাচন করুন</option><option>আবাসিক</option><option>অনাবাসিক</option><option>ডে কেয়ার</option></select></label>
+  </div>
+  <h3 class="form-subtitle">অভিভাবকের তথ্য</h3>
+  <div class="student-form-grid">
+   <label>পিতার নাম<input id="st-father" maxlength="100"></label>
+   <label>মাতার নাম<input id="st-mother" maxlength="100"></label>
+   <label>অভিভাবকের নাম *<input id="st-guardian" required maxlength="100"></label>
+   <label>সম্পর্ক<select id="st-relationship"><option>পিতা</option><option>মাতা</option><option>ভাই</option><option>বোন</option><option>অন্যান্য</option></select></label>
+   <label>অভিভাবকের মোবাইল *<input id="st-phone" required inputmode="tel" maxlength="20" placeholder="01XXXXXXXXX"></label>
+   <label>বিকল্প মোবাইল<input id="st-alt-phone" inputmode="tel" maxlength="20"></label>
+  </div>
+  <h3 class="form-subtitle">ঠিকানা ও অতিরিক্ত তথ্য</h3>
+  <div class="student-form-grid">
+   <label class="wide">বর্তমান ঠিকানা<textarea id="st-address" rows="2" maxlength="500" placeholder="গ্রাম, ডাকঘর, উপজেলা, জেলা"></textarea></label>
+   <label class="wide">বিশেষ তথ্য / নোট<textarea id="st-note" rows="2" maxlength="500"></textarea></label>
+   <label>অবস্থা<select id="st-status"><option value="active">সক্রিয়</option><option value="inactive">নিষ্ক্রিয়</option></select></label>
+  </div>
+  <div class="student-form-actions"><span class="muted" id="student-form-message" role="status"></span><button class="btn secondary" type="button" id="student-form-cancel">বাতিল</button><button class="btn" type="submit">তথ্য সংরক্ষণ</button></div>
+ </form></div>
+</div>
+<div class="student-detail-wrap" id="student-detail-wrap" hidden><div class="student-detail-card card"><div class="student-form-head"><div><h2>শিক্ষার্থীর বিস্তারিত প্রোফাইল</h2><p class="muted" id="student-detail-id"></p></div><button class="icon-close" type="button" id="student-detail-close">×</button></div><div id="student-detail-content" class="student-detail-grid"></div><div class="student-form-actions"><button class="btn secondary" type="button" id="student-detail-edit">সম্পাদনা</button><button class="btn secondary" type="button" id="student-detail-close2">বন্ধ করুন</button></div></div></div>
+</section>
 <section id="page-teachers" class="page"><div class="heading"><div><div class="crumb">ম্যানেজমেন্ট / শিক্ষক ও কর্মী</div><h1>শিক্ষক ও কর্মী</h1><p>জনবল, দায়িত্ব, যোগাযোগ ও কর্মী প্রোফাইল</p></div><button class="btn" onclick="demoToast()">＋ নতুন কর্মী</button></div><div class="module-grid"><div class="module"><div class="symbol">👨‍🏫</div><h3>শিক্ষক তালিকা</h3><p>শিক্ষকের তথ্য, বিষয় ও দায়িত্ব</p></div><div class="module"><div class="symbol">🧑‍💼</div><h3>কর্মচারী</h3><p>অফিস ও সহায়ক কর্মীদের তথ্য</p></div><div class="module"><div class="symbol">🗓️</div><h3>ছুটি ও উপস্থিতি</h3><p>কর্মীদের হাজিরা ও ছুটির হিসাব</p></div></div></section>
 <section id="page-academic" class="page"><div class="heading"><div><div class="crumb">ম্যানেজমেন্ট / একাডেমিক</div><h1 id="academic-title">বিভাগ ও জামাত</h1><p>প্রতিষ্ঠানের শিক্ষা কাঠামো সাজান</p></div><button class="btn" onclick="demoToast()">＋ নতুন যুক্ত করুন</button></div><div class="module-grid" id="academic-modules"><div class="module"><div class="symbol">📖</div><h3>নূরানী বিভাগ</h3><p>প্রাথমিক কুরআন শিক্ষা</p></div><div class="module"><div class="symbol">📗</div><h3>নাযেরা বিভাগ</h3><p>কুরআন তিলাওয়াত</p></div><div class="module"><div class="symbol">📘</div><h3>হিফয বিভাগ</h3><p>সবক, সবকী ও আমুখতা</p></div><div class="module"><div class="symbol">📚</div><h3>কিতাব বিভাগ</h3><p>জামাত ও কিতাবসমূহ</p></div><div class="module"><div class="symbol">🕌</div><h3>আবাসিক</h3><p>সিট ও আবাসিক ব্যবস্থাপনা</p></div></div></section>
 <section id="page-attendance" class="page"><div class="heading"><div><div class="crumb">ম্যানেজমেন্ট / উপস্থিতি</div><h1>উপস্থিতি ব্যবস্থাপনা</h1><p>শিক্ষার্থী ও কর্মীদের দৈনিক হাজিরা</p></div><button class="btn" onclick="demoToast()">উপস্থিতি নিন</button></div><div class="module-grid"><div class="module"><div class="symbol">📝</div><h3>দৈনিক উপস্থিতি</h3><p>শ্রেণি/বিভাগ অনুযায়ী হাজিরা</p></div><div class="module"><div class="symbol">📆</div><h3>মাসিক রিপোর্ট</h3><p>উপস্থিতি ও অনুপস্থিতির সারাংশ</p></div><div class="module"><div class="symbol">🔔</div><h3>অনুপস্থিতির নোটিশ</h3><p>অভিভাবককে অবহিত করার ব্যবস্থা</p></div></div></section>
@@ -356,6 +419,42 @@ window.addEventListener('DOMContentLoaded',cmsInit);
   svg.innerHTML=out;
  }
  range.addEventListener('change',render);month.addEventListener('change',render);render();
+})();
+</script>
+
+
+<script>
+/* Student records: local-browser prototype only. Not connected to Firebase. */
+(function(){
+ const KEY='education_platform_students_v1';
+ const $=id=>document.getElementById(id);
+ const bn=n=>String(n).replace(/\d/g,d=>'০১২৩৪৫৬৭৮৯'[d]);
+ const fields=['name','dob','gender','admissionDate','year','division','className','residence','father','mother','guardian','relationship','phone','altPhone','address','note','status'];
+ let records=[],detailId=null;
+ function read(){try{const v=JSON.parse(localStorage.getItem(KEY)||'[]');return Array.isArray(v)?v:[]}catch(e){return []}}
+ function write(){try{localStorage.setItem(KEY,JSON.stringify(records));return true}catch(e){alert('ব্রাউজারের Local Storage-এ সংরক্ষণ করা যায়নি।');return false}}
+ function val(id){return $(id).value.trim()}
+ function normalizeDigits(v){return String(v||'').replace(/[০-৯]/g,d=>'০১২৩৪৫৬৭৮৯'.indexOf(d)).replace(/[\s-]/g,'')}
+ function setVal(id,v){$(id).value=v||''}
+ function esc(v){return String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+ function nextId(){const y=new Date().getFullYear();const prefix='NU-'+y+'-';let max=0;records.forEach(r=>{const m=String(r.id||'').match(/-(\d{4})$/);if(m)max=Math.max(max,Number(m[1]))});return prefix+String(max+1).padStart(4,'0')}
+ function dateToday(){const d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')}
+ function formatDate(v){if(!v)return '—';const a=v.split('-');return a.length===3?a[2]+'-'+a[1]+'-'+a[0]:v}
+ function updateStats(){const active=records.filter(r=>r.status!=='inactive');const y=String(new Date().getFullYear());$('st-total').textContent=bn(active.length);$('st-new').textContent=bn(active.filter(r=>(r.admissionDate||'').startsWith(y)).length);$('st-resident').textContent=bn(active.filter(r=>r.residence==='আবাসিক').length);$('st-nonresident').textContent=bn(active.filter(r=>r.residence!=='আবাসিক').length)}
+ function filtered(){const q=val('student-search').toLocaleLowerCase(),div=val('student-filter-division'),res=val('student-filter-residence'),st=val('student-filter-status');return records.filter(r=>(st==='all'||(st==='inactive'?r.status==='inactive':r.status!=='inactive'))&&(!div||r.division===div)&&(!res||r.residence===res)&&(!q||[r.id,r.name,r.phone,r.guardian,r.father,r.mother].some(x=>String(x||'').toLocaleLowerCase().includes(q)))).sort((a,b)=>(b.createdAt||'').localeCompare(a.createdAt||''))}
+ function render(){updateStats();const rows=filtered();$('student-list-count').textContent=bn(rows.length)+' জন';$('student-empty').style.display=rows.length?'none':'block';$('student-rows').innerHTML=rows.map(r=>`<tr><td><strong>${esc(r.id)}</strong></td><td>${esc(r.name)}</td><td>${esc(r.division)} / ${esc(r.className)}</td><td>${esc(r.guardian)}</td><td>${esc(r.phone)}</td><td>${esc(r.residence)}</td><td><span class="status ${r.status==='inactive'?'warn':''}">${r.status==='inactive'?'নিষ্ক্রিয়':'সক্রিয়'}</span></td><td><div class="actions"><button class="mini-action" data-action="view" data-id="${esc(r.id)}">দেখুন</button><button class="mini-action" data-action="edit" data-id="${esc(r.id)}">সম্পাদনা</button><button class="mini-action danger" data-action="toggle" data-id="${esc(r.id)}">${r.status==='inactive'?'সক্রিয়':'নিষ্ক্রিয়'}</button></div></td></tr>`).join('')}
+ function showForm(r){$('student-form').reset();$('st-edit-id').value=r?r.id:'';$('student-form-title').textContent=r?'শিক্ষার্থীর তথ্য সম্পাদনা':'নতুন শিক্ষার্থী ভর্তি';fields.forEach(k=>{const ids={name:'st-name',dob:'st-dob',gender:'st-gender',admissionDate:'st-admission-date',year:'st-year',division:'st-division',className:'st-class',residence:'st-residence',father:'st-father',mother:'st-mother',guardian:'st-guardian',relationship:'st-relationship',phone:'st-phone',altPhone:'st-alt-phone',address:'st-address',note:'st-note',status:'st-status'};setVal(ids[k],r?r[k]:(k==='admissionDate'?dateToday():k==='year'?'২০২৭':k==='status'?'active':''))});$('student-form-message').textContent='';$('student-form-wrap').hidden=false;setTimeout(()=>$('st-name').focus(),50)}
+ function closeForm(){$('student-form-wrap').hidden=true}
+ function detail(r){detailId=r.id;$('student-detail-id').textContent='শিক্ষার্থী আইডি: '+r.id;const labels={name:'নাম',dob:'জন্ম তারিখ',gender:'লিঙ্গ',admissionDate:'ভর্তির তারিখ',year:'শিক্ষাবর্ষ',division:'বিভাগ',className:'জামাত / শ্রেণি',residence:'আবাসন',father:'পিতার নাম',mother:'মাতার নাম',guardian:'অভিভাবক',relationship:'সম্পর্ক',phone:'মোবাইল',altPhone:'বিকল্প মোবাইল',address:'ঠিকানা',note:'বিশেষ নোট',status:'অবস্থা'};$('student-detail-content').innerHTML=fields.map(k=>`<div class="detail-item"><small>${labels[k]}</small><strong>${esc(k==='dob'||k==='admissionDate'?formatDate(r[k]):k==='status'?(r[k]==='inactive'?'নিষ্ক্রিয়':'সক্রিয়'):r[k]||'—')}</strong></div>`).join('');$('student-detail-wrap').hidden=false}
+ function closeDetail(){$('student-detail-wrap').hidden=true;detailId=null}
+ $('add-student-btn').addEventListener('click',()=>showForm(null));$('student-form-close').addEventListener('click',closeForm);$('student-form-cancel').addEventListener('click',closeForm);$('student-detail-close').addEventListener('click',closeDetail);$('student-detail-close2').addEventListener('click',closeDetail);
+ $('student-form').addEventListener('submit',e=>{e.preventDefault();const editId=$('st-edit-id').value;const data={id:editId||nextId(),createdAt:editId?(records.find(x=>x.id===editId)||{}).createdAt||new Date().toISOString():new Date().toISOString()};const ids={name:'st-name',dob:'st-dob',gender:'st-gender',admissionDate:'st-admission-date',year:'st-year',division:'st-division',className:'st-class',residence:'st-residence',father:'st-father',mother:'st-mother',guardian:'st-guardian',relationship:'st-relationship',phone:'st-phone',altPhone:'st-alt-phone',address:'st-address',note:'st-note',status:'st-status'};fields.forEach(k=>data[k]=val(ids[k]));data.phone=normalizeDigits(data.phone);if(!/^01[0-9]{9}$/.test(data.phone)){$('student-form-message').textContent='সঠিক ১১ সংখ্যার বাংলাদেশি মোবাইল নম্বর লিখুন (01XXXXXXXXX)।';$('st-phone').focus();return}if(data.altPhone)data.altPhone=normalizeDigits(data.altPhone);if(editId){const i=records.findIndex(x=>x.id===editId);if(i>=0)records[i]=data}else records.push(data);if(write()){closeForm();render();alert(editId?'শিক্ষার্থীর তথ্য হালনাগাদ হয়েছে।':'নতুন শিক্ষার্থী সফলভাবে নিবন্ধিত হয়েছে।')}});
+ $('student-rows').addEventListener('click',e=>{const b=e.target.closest('button[data-action]');if(!b)return;const r=records.find(x=>x.id===b.dataset.id);if(!r)return;if(b.dataset.action==='view')detail(r);if(b.dataset.action==='edit')showForm(r);if(b.dataset.action==='toggle'){r.status=r.status==='inactive'?'active':'inactive';if(write())render()}});
+ $('student-detail-edit').addEventListener('click',()=>{const r=records.find(x=>x.id===detailId);if(r){closeDetail();showForm(r)}});
+ ['student-search','student-filter-division','student-filter-residence','student-filter-status'].forEach(id=>$(id).addEventListener(id==='student-search'?'input':'change',render));
+ $('student-export').addEventListener('click',()=>{const rows=filtered();if(!rows.length){alert('এক্সপোর্ট করার মতো কোনো শিক্ষার্থী নেই।');return}const headers=['আইডি','নাম','জন্ম তারিখ','লিঙ্গ','ভর্তির তারিখ','শিক্ষাবর্ষ','বিভাগ','জামাত/শ্রেণি','আবাসন','পিতা','মাতা','অভিভাবক','সম্পর্ক','মোবাইল','বিকল্প মোবাইল','ঠিকানা','অবস্থা'];const keys=['id','name','dob','gender','admissionDate','year','division','className','residence','father','mother','guardian','relationship','phone','altPhone','address','status'];const csv='\uFEFF'+[headers,...rows.map(r=>keys.map(k=>r[k]||''))].map(row=>row.map(v=>'"'+String(v).replace(/"/g,'""')+'"').join(',')).join('\r\n');const blob=new Blob([csv],{type:'text/csv;charset=utf-8;'});const url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download='student-list-'+dateToday()+'.csv';a.click();URL.revokeObjectURL(url)});
+ $('student-form-wrap').addEventListener('click',e=>{if(e.target===$('student-form-wrap'))closeForm()});$('student-detail-wrap').addEventListener('click',e=>{if(e.target===$('student-detail-wrap'))closeDetail()});
+ records=read();render();
 })();
 </script>
 
