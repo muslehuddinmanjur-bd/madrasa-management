@@ -125,6 +125,16 @@ th{background:#f5f7fc;color:#75829c}td,th{border-color:#edf0f6}.status{backgroun
 .mini-row:last-child{border:0;padding:0}
 .mini-row strong{font-size:14px;color:#27344f}
 .dashboard-note{font-size:10px;color:#9a7a3c;margin-top:13px;padding:8px 10px;background:#fff9ec;border-radius:9px}
+.finance-filters{display:flex;align-items:center;gap:7px;flex-wrap:wrap;justify-content:flex-end}
+.finance-filters select,.finance-filters input{font:inherit;cursor:pointer}
+.finance-totals{display:grid;grid-template-columns:repeat(3,1fr);gap:9px;margin:4px 0 10px}
+.finance-totals>div{background:#f8faff;border:1px solid #edf0f6;border-radius:10px;padding:9px 11px;min-width:0}
+.finance-totals small{display:block;color:#8791a5;font-size:10px;margin-bottom:3px}
+.finance-totals strong{font-size:14px;color:#273650;white-space:nowrap}
+.finance-totals>div:first-child strong{color:#4774e6}.finance-totals>div:nth-child(2) strong{color:#c58a2c}.finance-totals>div:last-child strong{color:#168253}
+#financeChart rect{transition:height .25s ease,y .25s ease}
+@media(max-width:480px){.finance-filters{width:100%;justify-content:stretch}.finance-filters select,.finance-filters input{flex:1;min-width:0}.finance-totals{gap:5px}.finance-totals>div{padding:8px 7px}.finance-totals strong{font-size:12px}}
+
 @media(max-width:1050px){.dashboard-analytics{grid-template-columns:1fr}.dash-lower{grid-template-columns:1fr 1fr}.dash-lower .chart-card:last-child{grid-column:1/-1}}
 @media(max-width:680px){.overview-kpis{gap:9px}.overview-kpis .stat-card{min-height:132px;padding:13px}.overview-kpis .stat-card .value{font-size:27px}.dashboard-analytics,.dash-lower{grid-template-columns:1fr;gap:11px}.dash-lower .chart-card:last-child{grid-column:auto}.chart-card{padding:15px;border-radius:15px}.chart-head h3{font-size:14px}.donut-wrap{gap:13px}.donut{width:120px;height:120px;flex-basis:120px}.dashboard-actions{margin-top:20px}}
 </style>
@@ -197,14 +207,10 @@ th{background:#f5f7fc;color:#75829c}td,th{border-color:#edf0f6}.status{backgroun
     <div class="chart-legend"><span><i class="legend-dot" style="background:#4774e6"></i>উপস্থিতির হার</span><span>আজকের নমুনা: <b>৯২%</b></span></div>
   </div>
   <div class="chart-card">
-    <div class="chart-head"><div><h3>মাসিক আয় ও ব্যয়</h3><p>গত ৬ মাসের আর্থিক তুলনা</p></div><span class="chart-chip">৬ মাস</span></div>
-    <svg class="chart-svg" viewBox="0 0 360 230" role="img" aria-label="মাসিক আয় ব্যয়ের নমুনা বার চার্ট">
-      <g stroke="#edf0f5"><path d="M25 35H345M25 82H345M25 129H345M25 176H345"/></g>
-      <g fill="#909bad" font-size="9"><text x="2" y="39">৮০k</text><text x="2" y="86">৬০k</text><text x="2" y="133">৪০k</text><text x="2" y="180">২০k</text></g>
-      <g><rect x="43" y="77" width="15" height="99" rx="4" fill="#5d83e8"/><rect x="61" y="119" width="15" height="57" rx="4" fill="#f3b34f"/><rect x="93" y="66" width="15" height="110" rx="4" fill="#5d83e8"/><rect x="111" y="111" width="15" height="65" rx="4" fill="#f3b34f"/><rect x="143" y="58" width="15" height="118" rx="4" fill="#5d83e8"/><rect x="161" y="107" width="15" height="69" rx="4" fill="#f3b34f"/><rect x="193" y="45" width="15" height="131" rx="4" fill="#5d83e8"/><rect x="211" y="99" width="15" height="77" rx="4" fill="#f3b34f"/><rect x="243" y="52" width="15" height="124" rx="4" fill="#5d83e8"/><rect x="261" y="92" width="15" height="84" rx="4" fill="#f3b34f"/><rect x="293" y="39" width="15" height="137" rx="4" fill="#5d83e8"/><rect x="311" y="86" width="15" height="90" rx="4" fill="#f3b34f"/></g>
-      <g fill="#8993a7" font-size="9" text-anchor="middle"><text x="59" y="195">জুলাই</text><text x="109" y="195">আগ</text><text x="159" y="195">সেপ</text><text x="209" y="195">অক্টো</text><text x="259" y="195">নভে</text><text x="309" y="195">ডিসে</text></g>
-    </svg>
-    <div class="chart-legend"><span><i class="legend-dot" style="background:#5d83e8"></i>আয়</span><span><i class="legend-dot" style="background:#f3b34f"></i>ব্যয়</span></div>
+    <div class="chart-head"><div><h3>মাসিক আয় ও ব্যয়</h3><p id="financeSubtitle">নির্বাচিত সময়ের আর্থিক তুলনা</p></div><div class="finance-filters"><select id="financeRange" class="chart-chip" aria-label="সময় নির্বাচন"><option value="1">নির্দিষ্ট মাস</option><option value="3">শেষ ৩ মাস</option><option value="6" selected>শেষ ৬ মাস</option><option value="12">শেষ ১২ মাস</option></select><input id="financeMonth" class="chart-chip" type="month" value="2026-12" aria-label="মাস নির্বাচন" style="display:none;max-width:145px"></div></div>
+    <div class="finance-totals"><div><small>মোট আয়</small><strong id="financeIncome">৳ ০</strong></div><div><small>মোট ব্যয়</small><strong id="financeExpense">৳ ০</strong></div><div><small>উদ্বৃত্ত</small><strong id="financeNet">৳ ০</strong></div></div>
+    <svg id="financeChart" class="chart-svg" viewBox="0 0 360 230" role="img" aria-label="নির্বাচিত সময়ের মাসভিত্তিক আয় ব্যয়ের বার চার্ট"></svg>
+    <div class="chart-legend"><span><i class="legend-dot" style="background:#5d83e8"></i>আয়</span><span><i class="legend-dot" style="background:#f3b34f"></i>ব্যয়</span><span id="financeCount" style="margin-left:auto">শেষ ৬ মাস</span></div>
   </div>
 </div>
 <div class="dash-lower">
@@ -279,4 +285,52 @@ function saveWebsiteContent(){const val=id=>document.getElementById(id).value.tr
 function resetWebsiteContent(){localStorage.removeItem(CMS_KEY);cmsInit();document.getElementById('cms-status').textContent='নমুনা কনটেন্ট ফিরিয়ে আনা হয়েছে।'}
 window.addEventListener('DOMContentLoaded',cmsInit);
 
-</script></body></html>
+</script>
+<script>
+(function(){
+ const range=document.getElementById('financeRange'), month=document.getElementById('financeMonth'), svg=document.getElementById('financeChart');
+ if(!range||!month||!svg)return;
+ const data=[
+  {m:'২০২৬-০১',label:'জানু',income:68000,expense:42000},
+  {m:'২০২৬-০২',label:'ফেব',income:71000,expense:45000},
+  {m:'২০২৬-০৩',label:'মার্চ',income:73500,expense:47000},
+  {m:'২০২৬-০৪',label:'এপ্রিল',income:69000,expense:44000},
+  {m:'২০২৬-০৫',label:'মে',income:78000,expense:49000},
+  {m:'২০২৬-০৬',label:'জুন',income:82000,expense:51000},
+  {m:'২০২৬-০৭',label:'জুলাই',income:80000,expense:46000},
+  {m:'২০২৬-০৮',label:'আগ',income:86000,expense:52000},
+  {m:'২০২৬-০৯',label:'সেপ',income:89000,expense:55000},
+  {m:'২০২৬-১০',label:'অক্টো',income:94000,expense:58000},
+  {m:'২০২৬-১১',label:'নভে',income:90000,expense:61000},
+  {m:'২০২৬-১২',label:'ডিসে',income:96500,expense:63000}
+ ];
+ const fmt=n=>'৳ '+Math.round(n).toLocaleString('en-US');
+ const bn=n=>String(n).replace(/\d/g,d=>'০১২৩৪৫৬৭৮৯'[d]);
+ function render(){
+  const count=range.value==='1'?1:Number(range.value), selected=month.value||'2026-12';
+  month.style.display=count===1?'block':'none';
+  let rows=count===1?data.filter(d=>d.m===selected):data.slice(-count);
+  if(!rows.length)rows=[{m:selected,label:selected.slice(5),income:0,expense:0}];
+  const sumIn=rows.reduce((a,d)=>a+d.income,0),sumOut=rows.reduce((a,d)=>a+d.expense,0);
+  document.getElementById('financeIncome').textContent=fmt(sumIn);
+  document.getElementById('financeExpense').textContent=fmt(sumOut);
+  document.getElementById('financeNet').textContent=fmt(sumIn-sumOut);
+  document.getElementById('financeSubtitle').textContent=count===1?'নির্বাচিত মাসের আয় ও ব্যয়ের হিসাব':'শেষ '+bn(count)+' মাসের আর্থিক তুলনা';
+  document.getElementById('financeCount').textContent=count===1?rows[0].label+' মাস': 'শেষ '+bn(count)+' মাস';
+  const max=Math.max(20000,...rows.flatMap(d=>[d.income,d.expense]))*1.15;
+  const left=34,right=350,top=24,bottom=177,plotH=bottom-top,slot=(right-left)/rows.length,barW=Math.min(17,slot*.27);
+  let out='';
+  [0,.25,.5,.75,1].forEach(t=>{let y=bottom-plotH*t;out+=`<path d="M${left} ${y}H${right}" stroke="#edf0f5"/><text x="2" y="${y+3}" fill="#909bad" font-size="8">${t===0?'০':Math.round(max*t/1000)+'k'}</text>`});
+  rows.forEach((d,i)=>{
+   const cx=left+slot*(i+.5),h1=d.income/max*plotH,h2=d.expense/max*plotH;
+   out+=`<rect x="${cx-barW-2}" y="${bottom-h1}" width="${barW}" height="${h1}" rx="3" fill="#5d83e8"><title>${d.label}: আয় ${fmt(d.income)}</title></rect>`;
+   out+=`<rect x="${cx+2}" y="${bottom-h2}" width="${barW}" height="${h2}" rx="3" fill="#f3b34f"><title>${d.label}: ব্যয় ${fmt(d.expense)}</title></rect>`;
+   out+=`<text x="${cx}" y="197" text-anchor="middle" fill="#8993a7" font-size="${rows.length>8?8:9}">${d.label}</text>`;
+  });
+  svg.innerHTML=out;
+ }
+ range.addEventListener('change',render);month.addEventListener('change',render);render();
+})();
+</script>
+
+</body></html>
