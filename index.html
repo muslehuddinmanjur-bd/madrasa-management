@@ -22,6 +22,13 @@
   .topright .btn::before{content:"🌐";font-size:17px}
 }
 
+
+/* Desktop: keep the left navigation fixed in view while the dashboard scrolls */
+@media (min-width:681px){
+  .layout{align-items:start;}
+  .side{position:sticky;top:68px;height:calc(100vh - 68px);min-height:0;align-self:start;overflow-y:auto;overscroll-behavior:contain;}
+  .main{min-width:0;}
+}
 </style>
 <style>
 :root{--bg:#f4f6fb;--surface:#fff;--ink:#17233b;--muted:#748099;--line:#e7eaf2;--brand:#3156d3;--brand2:#5678ed;--soft:#edf1ff;--gold:#d59b35;--shadow:0 12px 34px rgba(35,54,105,.08)}
@@ -85,6 +92,8 @@ th{background:#f5f7fc;color:#75829c}td,th{border-color:#edf0f6}.status{backgroun
 
 <!-- v1.3 premium institution overview dashboard: illustrative charts only -->
 <style>
+/* Professional inline SVG icons for overview KPI cards */
+.overview-kpis .stat-card .metric .symbol svg{width:25px;height:25px;display:block;flex:0 0 auto}
 /* Premium overview dashboard */
 .overview-kpis{gap:16px;margin-top:4px}
 .overview-kpis .stat-card{position:relative;overflow:hidden;min-height:145px;border:1px solid transparent;box-shadow:0 9px 26px rgba(25,45,80,.055)}
@@ -185,8 +194,8 @@ th{background:#f5f7fc;color:#75829c}td,th{border-color:#edf0f6}.status{backgroun
 <div class="heading"><div><div class="crumb">হোম / ড্যাশবোর্ড</div><h1 id="dash-title">প্রতিষ্ঠানের ড্যাশবোর্ড</h1><p id="dash-sub">আজকের কার্যক্রম ও গুরুত্বপূর্ণ তথ্য এক নজরে</p></div><div class="switcher"><button class="on" data-kind="madrasa">মাদরাসা</button><button data-kind="school">স্কুল</button></div></div>
 <div class="banner"><div><strong id="inst-name">মাদরাসাতুন নুজুম আল ইসলামিয়্যাহ</strong><p id="inst-meta">উপজেলা রোড, বিশ্বাস বেতকা, টাঙ্গাইল · পরীক্ষামূলক প্রতিষ্ঠান</p></div><span class="tag" style="background:#ffffff22;color:white">প্রতিষ্ঠান প্যানেল</span></div>
 <div class="grid overview-kpis">
-<div class="card stat-card stat-students"><div class="metric"><span class="muted">মোট শিক্ষার্থী</span><span class="symbol">♙</span></div><div class="value" id="student-count">৩৮৫</div><div class="muted">সক্রিয় শিক্ষার্থী</div><div class="trend">↗ প্রতিষ্ঠানের মোট শিক্ষার্থী</div></div>
-<div class="card stat-card stat-staff"><div class="metric"><span class="muted">শিক্ষক ও কর্মী</span><span class="symbol">♟</span></div><div class="value" id="teacher-count">২৪</div><div class="muted">মোট জনবল</div><div class="trend">● শিক্ষক ও কর্মচারী</div></div>
+<div class="card stat-card stat-students"><div class="metric"><span class="muted">মোট শিক্ষার্থী</span><span class="symbol" aria-label="শিক্ষার্থীর আইকন"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m2.5 9 9.5-5 9.5 5-9.5 5-9.5-5Z"/><path d="M6.5 11.2v5.1c3.5 2.7 7.5 2.7 11 0v-5.1"/><path d="M21.5 9v6"/></svg></span></div><div class="value" id="student-count">৩৮৫</div><div class="muted">সক্রিয় শিক্ষার্থী</div><div class="trend">↗ প্রতিষ্ঠানের মোট শিক্ষার্থী</div></div>
+<div class="card stat-card stat-staff"><div class="metric"><span class="muted">শিক্ষক ও কর্মী</span><span class="symbol" aria-label="শিক্ষক ও কর্মীর আইকন"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="7" r="3.2"/><path d="M2.8 19v-1.5a6.2 6.2 0 0 1 12.4 0V19"/><rect x="15.5" y="11.5" width="6" height="8" rx="1.2"/><path d="M17.3 11.5V10h2.4v1.5M17.5 15h2"/></svg></span></div><div class="value" id="teacher-count">২৪</div><div class="muted">মোট জনবল</div><div class="trend">● শিক্ষক ও কর্মচারী</div></div>
 <div class="card stat-card stat-attendance"><div class="metric"><span class="muted">আজকের উপস্থিতি</span><span class="symbol">✓</span></div><div class="value" id="attendance-count">৯২%</div><div class="muted">নমুনা হিসাব</div><div class="trend">↗ দৈনিক উপস্থিতি</div></div>
 <div class="card stat-card stat-fees"><div class="metric"><span class="muted">চলতি মাসে আদায়</span><span class="symbol">৳</span></div><div class="value" id="fee-count">৳ ৮৬,৫০০</div><div class="muted">নমুনা হিসাব</div><div class="trend">↗ মাসিক আদায়</div></div>
 </div>
