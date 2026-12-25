@@ -2,7 +2,7 @@
 <html lang="bn">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>Education Management Platform — v1.1 Dashboard Design</title>
+<title>Education Management Platform — v1.3 Premium Dashboard Design</title>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&family=Noto+Serif+Bengali:wght@600;700&display=swap" rel="stylesheet">
 <style>
@@ -82,6 +82,53 @@ th{background:#f5f7fc;color:#75829c}td,th{border-color:#edf0f6}.status{backgroun
 @media(max-width:380px){.stat-card .value{font-size:26px!important}.quick button{font-size:12px}}
 
 </style>
+
+<!-- v1.3 premium institution overview dashboard: illustrative charts only -->
+<style>
+/* Premium overview dashboard */
+.overview-kpis{gap:16px;margin-top:4px}
+.overview-kpis .stat-card{position:relative;overflow:hidden;min-height:145px;border:1px solid transparent;box-shadow:0 9px 26px rgba(25,45,80,.055)}
+.overview-kpis .stat-card:after{content:"";position:absolute;width:92px;height:92px;border-radius:50%;right:-28px;bottom:-42px;background:currentColor;opacity:.055}
+.overview-kpis .stat-students{background:linear-gradient(135deg,#f2f6ff,#fff);border-color:#dce7ff;color:#2858c7}
+.overview-kpis .stat-staff{background:linear-gradient(135deg,#effbf5,#fff);border-color:#d5f0e0;color:#168253}
+.overview-kpis .stat-attendance{background:linear-gradient(135deg,#fff8ed,#fff);border-color:#f8e8cc;color:#c47a16}
+.overview-kpis .stat-fees{background:linear-gradient(135deg,#f6f1ff,#fff);border-color:#e7ddff;color:#7650c9}
+.overview-kpis .stat-card .metric .symbol{background:currentColor;color:white;box-shadow:0 5px 12px #0001}
+.overview-kpis .stat-card .value{font-size:32px;color:#1e2a43;letter-spacing:-.5px}
+.overview-kpis .stat-card .muted{color:#66738c}
+.overview-kpis .stat-card .trend{font-size:11px;font-weight:700;margin-top:8px;display:inline-flex;align-items:center;gap:4px;color:#21865a}
+.dashboard-actions{margin-top:25px}
+.dashboard-actions .section-title{margin-top:0}
+.dashboard-analytics{display:grid;grid-template-columns:minmax(0,1.55fr) minmax(280px,.85fr);gap:16px;margin-top:22px}
+.chart-card{background:#fff;border:1px solid #e5eaf2;border-radius:18px;padding:19px;box-shadow:0 8px 25px rgba(35,54,105,.045);min-width:0}
+.chart-head{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;margin-bottom:14px}
+.chart-head h3{margin:0;font-size:16px;color:#26334f}
+.chart-head p{margin:3px 0 0;font-size:11px;color:#8993a7}
+.chart-chip{border:1px solid #e7ebf2;border-radius:9px;background:#f8faff;padding:6px 9px;color:#53617d;font-size:11px}
+.chart-svg{width:100%;height:auto;display:block;overflow:visible}
+.chart-legend{display:flex;gap:14px;flex-wrap:wrap;margin-top:7px;font-size:11px;color:#69758d}
+.legend-dot{display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:5px}
+.dash-lower{display:grid;grid-template-columns:1fr 1fr 1fr;gap:16px;margin-top:16px}
+.donut-wrap{display:flex;align-items:center;gap:18px;min-height:160px}
+.donut{width:142px;height:142px;flex:0 0 142px}
+.donut-center{font-size:21px;font-weight:800;fill:#24314d}
+.donut-label{font-size:9px;fill:#8b95a8}
+.legend-list{display:grid;gap:9px;min-width:0}
+.legend-row{display:flex;align-items:center;justify-content:space-between;gap:8px;font-size:11px;color:#65718a}
+.legend-row b{color:#293651;font-size:12px}
+.progress-item{margin:13px 0}
+.progress-meta{display:flex;justify-content:space-between;gap:8px;font-size:11px;color:#68758e;margin-bottom:6px}
+.progress-track{height:8px;border-radius:20px;background:#edf0f6;overflow:hidden}
+.progress-fill{height:100%;border-radius:20px}
+.mini-summary{display:grid;gap:11px}
+.mini-row{display:flex;justify-content:space-between;align-items:center;gap:8px;padding-bottom:10px;border-bottom:1px solid #edf0f5;font-size:12px;color:#69758c}
+.mini-row:last-child{border:0;padding:0}
+.mini-row strong{font-size:14px;color:#27344f}
+.dashboard-note{font-size:10px;color:#9a7a3c;margin-top:13px;padding:8px 10px;background:#fff9ec;border-radius:9px}
+@media(max-width:1050px){.dashboard-analytics{grid-template-columns:1fr}.dash-lower{grid-template-columns:1fr 1fr}.dash-lower .chart-card:last-child{grid-column:1/-1}}
+@media(max-width:680px){.overview-kpis{gap:9px}.overview-kpis .stat-card{min-height:132px;padding:13px}.overview-kpis .stat-card .value{font-size:27px}.dashboard-analytics,.dash-lower{grid-template-columns:1fr;gap:11px}.dash-lower .chart-card:last-child{grid-column:auto}.chart-card{padding:15px;border-radius:15px}.chart-head h3{font-size:14px}.donut-wrap{gap:13px}.donut{width:120px;height:120px;flex-basis:120px}.dashboard-actions{margin-top:20px}}
+</style>
+
 </head>
 <body><div class="app">
 <header class="top"><div class="logo">শি</div><div class="brand">শিক্ষা ব্যবস্থাপনা <small>এক প্ল্যাটফর্ম · দুই স্বতন্ত্র সমাধান</small></div><div class="topright"><button class="btn secondary" onclick="togglePublic()" id="view-toggle">🌐 ওয়েবসাইট দেখুন</button><span class="tag">প্রথম সংস্করণ ১.০</span><div class="avatar">সা</div></div></header>
@@ -127,14 +174,66 @@ th{background:#f5f7fc;color:#75829c}td,th{border-color:#edf0f6}.status{backgroun
 <section id="page-dashboard" class="page show">
 <div class="heading"><div><div class="crumb">হোম / ড্যাশবোর্ড</div><h1 id="dash-title">প্রতিষ্ঠানের ড্যাশবোর্ড</h1><p id="dash-sub">আজকের কার্যক্রম ও গুরুত্বপূর্ণ তথ্য এক নজরে</p></div><div class="switcher"><button class="on" data-kind="madrasa">মাদরাসা</button><button data-kind="school">স্কুল</button></div></div>
 <div class="banner"><div><strong id="inst-name">মাদরাসাতুন নুজুম আল ইসলামিয়্যাহ</strong><p id="inst-meta">উপজেলা রোড, বিশ্বাস বেতকা, টাঙ্গাইল · পরীক্ষামূলক প্রতিষ্ঠান</p></div><span class="tag" style="background:#ffffff22;color:white">প্রতিষ্ঠান প্যানেল</span></div>
-<div class="grid">
-<div class="card stat-card stat-students"><div class="metric"><span class="muted">মোট শিক্ষার্থী</span><span class="symbol">♙</span></div><div class="value" id="student-count">৩৮৫</div><div class="muted">সক্রিয় শিক্ষার্থী</div></div>
-<div class="card stat-card stat-staff"><div class="metric"><span class="muted">শিক্ষক ও কর্মী</span><span class="symbol">♟</span></div><div class="value" id="teacher-count">২৪</div><div class="muted">মোট জনবল</div></div>
-<div class="card stat-card stat-attendance"><div class="metric"><span class="muted">আজকের উপস্থিতি</span><span class="symbol">✓</span></div><div class="value" id="attendance-count">৯২%</div><div class="muted">নমুনা হিসাব</div></div>
-<div class="card stat-card stat-fees"><div class="metric"><span class="muted">চলতি মাসে আদায়</span><span class="symbol">৳</span></div><div class="value" id="fee-count">৳ ৮৬,৫০০</div><div class="muted">নমুনা হিসাব</div></div>
+<div class="grid overview-kpis">
+<div class="card stat-card stat-students"><div class="metric"><span class="muted">মোট শিক্ষার্থী</span><span class="symbol">♙</span></div><div class="value" id="student-count">৩৮৫</div><div class="muted">সক্রিয় শিক্ষার্থী</div><div class="trend">↗ প্রতিষ্ঠানের মোট শিক্ষার্থী</div></div>
+<div class="card stat-card stat-staff"><div class="metric"><span class="muted">শিক্ষক ও কর্মী</span><span class="symbol">♟</span></div><div class="value" id="teacher-count">২৪</div><div class="muted">মোট জনবল</div><div class="trend">● শিক্ষক ও কর্মচারী</div></div>
+<div class="card stat-card stat-attendance"><div class="metric"><span class="muted">আজকের উপস্থিতি</span><span class="symbol">✓</span></div><div class="value" id="attendance-count">৯২%</div><div class="muted">নমুনা হিসাব</div><div class="trend">↗ দৈনিক উপস্থিতি</div></div>
+<div class="card stat-card stat-fees"><div class="metric"><span class="muted">চলতি মাসে আদায়</span><span class="symbol">৳</span></div><div class="value" id="fee-count">৳ ৮৬,৫০০</div><div class="muted">নমুনা হিসাব</div><div class="trend">↗ মাসিক আদায়</div></div>
 </div>
-<div class="section-title"><h2>দ্রুত কাজ</h2><span class="muted">প্রয়োজনীয় শর্টকাট</span></div>
-<div class="quick"><button class="quick-students" data-page="students"><span class="symbol">＋</span><span class="quick-label">নতুন শিক্ষার্থী</span></button><button class="quick-attendance" data-page="attendance"><span class="symbol">✓</span><span class="quick-label">উপস্থিতি নিন</span></button><button class="quick-fees" data-page="fees"><span class="symbol">৳</span><span class="quick-label">ফি আদায়</span></button><button class="quick-results" data-page="exams"><span class="symbol">✎</span><span class="quick-label">ফলাফল তৈরি</span></button></div>
+<div class="dashboard-actions"><div class="section-title"><h2>দ্রুত কাজ</h2><span class="muted">প্রয়োজনীয় শর্টকাট</span></div>
+<div class="quick"><button class="quick-students" data-page="students"><span class="symbol">＋</span><span class="quick-label">নতুন শিক্ষার্থী</span></button><button class="quick-attendance" data-page="attendance"><span class="symbol">✓</span><span class="quick-label">উপস্থিতি নিন</span></button><button class="quick-fees" data-page="fees"><span class="symbol">৳</span><span class="quick-label">ফি আদায়</span></button><button class="quick-results" data-page="exams"><span class="symbol">✎</span><span class="quick-label">ফলাফল তৈরি</span></button></div></div>
+<div class="dashboard-analytics">
+  <div class="chart-card">
+    <div class="chart-head"><div><h3>উপস্থিতির প্রবণতা</h3><p>গত ৭ দিনের শিক্ষার্থী উপস্থিতির হার</p></div><span class="chart-chip">সাপ্তাহিক</span></div>
+    <svg class="chart-svg" viewBox="0 0 620 230" role="img" aria-label="গত সাত দিনের উপস্থিতির নমুনা লাইন চার্ট">
+      <defs><linearGradient id="attFill" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#4d78e8" stop-opacity=".22"/><stop offset="1" stop-color="#4d78e8" stop-opacity="0"/></linearGradient></defs>
+      <g stroke="#edf0f5" stroke-width="1"><path d="M48 25H600M48 68H600M48 111H600M48 154H600M48 197H600"/></g>
+      <g fill="#929bad" font-size="10"><text x="8" y="29">১০০%</text><text x="15" y="72">৯০%</text><text x="15" y="115">৮০%</text><text x="15" y="158">৭০%</text><text x="15" y="201">৬০%</text></g>
+      <path d="M55 88 L140 75 L225 96 L310 61 L395 69 L480 48 L570 57 L570 197 L55 197Z" fill="url(#attFill)"/>
+      <path d="M55 88 L140 75 L225 96 L310 61 L395 69 L480 48 L570 57" fill="none" stroke="#4774e6" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+      <g fill="#fff" stroke="#4774e6" stroke-width="3"><circle cx="55" cy="88" r="5"/><circle cx="140" cy="75" r="5"/><circle cx="225" cy="96" r="5"/><circle cx="310" cy="61" r="5"/><circle cx="395" cy="69" r="5"/><circle cx="480" cy="48" r="5"/><circle cx="570" cy="57" r="5"/></g>
+      <g fill="#8993a7" font-size="10" text-anchor="middle"><text x="55" y="218">শনি</text><text x="140" y="218">রবি</text><text x="225" y="218">সোম</text><text x="310" y="218">মঙ্গল</text><text x="395" y="218">বুধ</text><text x="480" y="218">বৃহঃ</text><text x="570" y="218">শুক্র</text></g>
+    </svg>
+    <div class="chart-legend"><span><i class="legend-dot" style="background:#4774e6"></i>উপস্থিতির হার</span><span>আজকের নমুনা: <b>৯২%</b></span></div>
+  </div>
+  <div class="chart-card">
+    <div class="chart-head"><div><h3>মাসিক আয় ও ব্যয়</h3><p>গত ৬ মাসের আর্থিক তুলনা</p></div><span class="chart-chip">৬ মাস</span></div>
+    <svg class="chart-svg" viewBox="0 0 360 230" role="img" aria-label="মাসিক আয় ব্যয়ের নমুনা বার চার্ট">
+      <g stroke="#edf0f5"><path d="M25 35H345M25 82H345M25 129H345M25 176H345"/></g>
+      <g fill="#909bad" font-size="9"><text x="2" y="39">৮০k</text><text x="2" y="86">৬০k</text><text x="2" y="133">৪০k</text><text x="2" y="180">২০k</text></g>
+      <g><rect x="43" y="77" width="15" height="99" rx="4" fill="#5d83e8"/><rect x="61" y="119" width="15" height="57" rx="4" fill="#f3b34f"/><rect x="93" y="66" width="15" height="110" rx="4" fill="#5d83e8"/><rect x="111" y="111" width="15" height="65" rx="4" fill="#f3b34f"/><rect x="143" y="58" width="15" height="118" rx="4" fill="#5d83e8"/><rect x="161" y="107" width="15" height="69" rx="4" fill="#f3b34f"/><rect x="193" y="45" width="15" height="131" rx="4" fill="#5d83e8"/><rect x="211" y="99" width="15" height="77" rx="4" fill="#f3b34f"/><rect x="243" y="52" width="15" height="124" rx="4" fill="#5d83e8"/><rect x="261" y="92" width="15" height="84" rx="4" fill="#f3b34f"/><rect x="293" y="39" width="15" height="137" rx="4" fill="#5d83e8"/><rect x="311" y="86" width="15" height="90" rx="4" fill="#f3b34f"/></g>
+      <g fill="#8993a7" font-size="9" text-anchor="middle"><text x="59" y="195">জুলাই</text><text x="109" y="195">আগ</text><text x="159" y="195">সেপ</text><text x="209" y="195">অক্টো</text><text x="259" y="195">নভে</text><text x="309" y="195">ডিসে</text></g>
+    </svg>
+    <div class="chart-legend"><span><i class="legend-dot" style="background:#5d83e8"></i>আয়</span><span><i class="legend-dot" style="background:#f3b34f"></i>ব্যয়</span></div>
+  </div>
+</div>
+<div class="dash-lower">
+  <div class="chart-card">
+    <div class="chart-head"><div><h3>বিভাগভিত্তিক শিক্ষার্থী</h3><p>শিক্ষার্থীদের বণ্টন</p></div><span class="chart-chip">মোট ৩৮৫</span></div>
+    <div class="donut-wrap">
+      <svg class="donut" viewBox="0 0 160 160" role="img" aria-label="বিভাগভিত্তিক শিক্ষার্থীর নমুনা ডোনাট চার্ট">
+        <circle cx="80" cy="80" r="57" fill="none" stroke="#eef1f6" stroke-width="19"/>
+        <circle cx="80" cy="80" r="57" fill="none" stroke="#4774e6" stroke-width="19" stroke-dasharray="130 358" stroke-dashoffset="0" transform="rotate(-90 80 80)"/>
+        <circle cx="80" cy="80" r="57" fill="none" stroke="#1ca879" stroke-width="19" stroke-dasharray="85 358" stroke-dashoffset="-130" transform="rotate(-90 80 80)"/>
+        <circle cx="80" cy="80" r="57" fill="none" stroke="#f0ad43" stroke-width="19" stroke-dasharray="65 358" stroke-dashoffset="-215" transform="rotate(-90 80 80)"/>
+        <circle cx="80" cy="80" r="57" fill="none" stroke="#9870df" stroke-width="19" stroke-dasharray="48 358" stroke-dashoffset="-280" transform="rotate(-90 80 80)"/>
+        <text x="80" y="77" text-anchor="middle" class="donut-center">৩৮৫</text><text x="80" y="94" text-anchor="middle" class="donut-label">শিক্ষার্থী</text>
+      </svg>
+      <div class="legend-list"><div class="legend-row"><span><i class="legend-dot" style="background:#4774e6"></i>হিফজ</span><b>১৪০</b></div><div class="legend-row"><span><i class="legend-dot" style="background:#1ca879"></i>নূরানি</span><b>৯২</b></div><div class="legend-row"><span><i class="legend-dot" style="background:#f0ad43"></i>নাজেরা</span><b>৭০</b></div><div class="legend-row"><span><i class="legend-dot" style="background:#9870df"></i>কিতাব</span><b>৫২</b></div><div class="legend-row"><span><i class="legend-dot" style="background:#dfe4ed"></i>অন্যান্য</span><b>৩১</b></div></div>
+    </div>
+  </div>
+  <div class="chart-card">
+    <div class="chart-head"><div><h3>ফি আদায়ের অগ্রগতি</h3><p>চলতি মাসের নমুনা হিসাব</p></div><span class="chart-chip">এই মাস</span></div>
+    <div class="mini-summary"><div class="mini-row"><span>মোট নির্ধারিত ফি</span><strong>৳ ১,২০,০০০</strong></div><div class="mini-row"><span>আদায় হয়েছে</span><strong style="color:#168253">৳ ৮৬,৫০০</strong></div><div class="mini-row"><span>বকেয়া রয়েছে</span><strong style="color:#c47a16">৳ ৩৩,৫০০</strong></div></div>
+    <div class="progress-item"><div class="progress-meta"><span>আদায়ের অগ্রগতি</span><b>৭২%</b></div><div class="progress-track"><div class="progress-fill" style="width:72%;background:linear-gradient(90deg,#19b77b,#63cda0)"></div></div></div>
+    <div class="progress-item"><div class="progress-meta"><span>বকেয়া</span><b>২৮%</b></div><div class="progress-track"><div class="progress-fill" style="width:28%;background:linear-gradient(90deg,#f2b34d,#f7d28d)"></div></div></div>
+  </div>
+  <div class="chart-card">
+    <div class="chart-head"><div><h3>আবাসনভিত্তিক শিক্ষার্থী</h3><p>আবাসিক ও অনাবাসিক চিত্র</p></div><span class="chart-chip">সারসংক্ষেপ</span></div>
+    <div class="mini-summary"><div class="mini-row"><span>আবাসিক</span><strong>৭২ জন</strong></div><div class="progress-track"><div class="progress-fill" style="width:19%;background:#4774e6"></div></div><div class="mini-row"><span>অনাবাসিক</span><strong>২৮৩ জন</strong></div><div class="progress-track"><div class="progress-fill" style="width:74%;background:#1ca879"></div></div><div class="mini-row"><span>ডে কেয়ার</span><strong>৩০ জন</strong></div><div class="progress-track"><div class="progress-fill" style="width:8%;background:#f0ad43"></div></div></div>
+  </div>
+</div>
+<div class="dashboard-note">⚠ এই ড্যাশবোর্ডের চার্ট ও পরিসংখ্যানগুলো কেবল ডিজাইন প্রিভিউর নমুনা তথ্য। Firebase সংযোগ ও বাস্তব রিপোর্ট ফাংশন এখনো যুক্ত হয়নি।</div>
 <div class="columns"><div><div class="section-title"><h2>সাম্প্রতিক কার্যক্রম</h2><span class="muted">নমুনা তালিকা</span></div><div class="card table-wrap"><table><thead><tr><th>বিবরণ</th><th>তারিখ</th><th>অবস্থা</th></tr></thead><tbody><tr><td>শিক্ষার্থী নিবন্ধন</td><td>২০ ডিসেম্বর</td><td><span class="status">সম্পন্ন</span></td></tr><tr><td>মাসিক ফি আদায়</td><td>১৯ ডিসেম্বর</td><td><span class="status">সম্পন্ন</span></td></tr><tr><td>উপস্থিতি এন্ট্রি</td><td>১৯ ডিসেম্বর</td><td><span class="status warn">পর্যালোচনা</span></td></tr></tbody></table></div></div><div><div class="section-title"><h2>গুরুত্বপূর্ণ নোটিশ</h2><span class="muted">সব দেখুন</span></div><div class="card"><div class="notice"><b>বার্ষিক পরীক্ষার প্রস্তুতি</b><small>একাডেমিক · ১৮ ডিসেম্বর</small></div><div class="notice"><b>মাসিক বেতন পরিশোধ</b><small>হিসাব বিভাগ · ১৫ ডিসেম্বর</small></div><div class="notice"><b>অভিভাবক সভা</b><small>প্রশাসন · ১২ ডিসেম্বর</small></div></div></div></div>
 </section>
 <section id="page-students" class="page"><div class="heading"><div><div class="crumb">ম্যানেজমেন্ট / শিক্ষার্থী</div><h1>শিক্ষার্থী ব্যবস্থাপনা</h1><p>ভর্তি, প্রোফাইল, অভিভাবক ও শিক্ষার্থী তালিকা</p></div><button class="btn" onclick="demoToast()">＋ নতুন শিক্ষার্থী</button></div><div class="grid"><div class="card"><div class="muted">মোট শিক্ষার্থী</div><div class="value">৩৮৫</div></div><div class="card"><div class="muted">নতুন ভর্তি</div><div class="value">১৮</div></div><div class="card"><div class="muted">আবাসিক</div><div class="value">৭২</div></div><div class="card"><div class="muted">অনাবাসিক</div><div class="value">৩১৩</div></div></div><div class="section-title"><h2>শিক্ষার্থীর তালিকা</h2><span class="muted">ডেমো ডেটা</span></div><div class="card table-wrap"><table><thead><tr><th>আইডি</th><th>নাম</th><th id="class-head">বিভাগ</th><th>অভিভাবক</th><th>অবস্থা</th></tr></thead><tbody id="student-rows"><tr><td>NU-0101</td><td>মুহাম্মদ আবদুল্লাহ</td><td>হিফয</td><td>মোঃ আব্দুল করিম</td><td><span class="status">সক্রিয়</span></td></tr><tr><td>NU-0102</td><td>মুহাম্মদ ইউসুফ</td><td>নাযেরা</td><td>মোঃ আব্দুস সালাম</td><td><span class="status">সক্রিয়</span></td></tr><tr><td>NU-0103</td><td>আব্দুর রহমান</td><td>নূরানী</td><td>মোঃ রফিকুল ইসলাম</td><td><span class="status warn">নতুন</span></td></tr></tbody></table></div></section>
@@ -159,7 +258,7 @@ th{background:#f5f7fc;color:#75829c}td,th{border-color:#edf0f6}.status{backgroun
 .editor-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:13px}.editor-grid .wide{grid-column:1/-1}.editor-stack{display:grid;gap:10px}.card label{display:grid;gap:5px;font-size:13px;font-weight:600;color:#4d5b76}.card input,.card textarea{width:100%;border:1px solid #dfe4ef;border-radius:9px;padding:10px 11px;background:#fbfcff;color:#1b2944;outline:none}.card input:focus,.card textarea:focus{border-color:#6683e7;box-shadow:0 0 0 3px #3156d315}.row-actions{display:flex;align-items:center;gap:10px;flex-wrap:wrap}@media(max-width:650px){.editor-grid{grid-template-columns:1fr}.editor-grid .wide{grid-column:auto}}
 </style>
 
-<div class="footnote">শিক্ষা প্রতিষ্ঠান ম্যানেজমেন্ট প্ল্যাটফর্ম · Education Management Platform v1.0 Alpha · লোকাল প্রোটোটাইপ</div>
+<div class="footnote">শিক্ষা প্রতিষ্ঠান ম্যানেজমেন্ট প্ল্যাটফর্ম · Education Management Platform v1.3 Premium Dashboard · লোকাল প্রোটোটাইপ</div>
 </main></div></div><div id="toast" style="position:fixed;bottom:82px;left:50%;transform:translateX(-50%);background:#172522;color:white;padding:10px 16px;border-radius:9px;display:none;z-index:20;font-size:13px">এটি প্রিভিউ—এই কাজটি এখনো সংযুক্ত করা হয়নি।</div>
 <script>
 function togglePublic(){document.body.classList.toggle('public-mode');document.getElementById('view-toggle').textContent=document.body.classList.contains('public-mode')?'▦ ম্যানেজমেন্ট দেখুন':'🌐 ওয়েবসাইট দেখুন';window.scrollTo({top:0,behavior:'smooth'});}
