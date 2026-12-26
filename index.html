@@ -512,7 +512,7 @@ window.addEventListener('DOMContentLoaded',cmsInit);
 
 <script type="module">
 import { initializeApp } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js";
-import { getAuth, signInWithEmailAndPassword, signOut, setPersistence, inMemoryPersistence } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-auth.js";
+import { getAuth, signInWithEmailAndPassword, signOut, setPersistence, browserLocalPersistence, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-auth.js";
 
 const firebaseConfig = {
   apiKey: "AIzaSyB638t2auEy9SBRZorfBqztih3DboyD7NU",
@@ -527,7 +527,6 @@ const gate = document.getElementById("firebase-auth-gate");
 const form = document.getElementById("firebase-login-form");
 const submit = document.getElementById("auth-submit");
 const errorBox = document.getElementById("auth-error");
-let unlockedThisPage = false;
 
 function lockScreen() {
   document.documentElement.classList.add("auth-locked");
@@ -550,13 +549,44 @@ function friendlyError(error) {
   return "লগইন করা যায়নি। GitHub Pages-এ চালিয়ে ইন্টারনেট সংযোগ ও Firebase সেটিংস যাচাই করুন।";
 }
 
+function ensureLogoutButton(auth) {
+  const top = document.querySelector(".top");
+  if (!top || document.getElementById("firebase-logout")) return;
+  const button = document.createElement("button");
+  button.id = "firebase-logout";
+  button.type = "button";
+  button.textContent = "লগআউট";
+  button.addEventListener("click", async () => {
+    button.disabled = true;
+    try {
+      await signOut(auth);
+    } catch (error) {
+      button.disabled = false;
+      showError("লগআউট করা যায়নি। আবার চেষ্টা করুন।");
+      console.error("Firebase sign-out failed", error);
+    }
+  });
+  top.appendChild(button);
+}
+
 lockScreen();
 try {
   const app = initializeApp(firebaseConfig);
   const auth = getAuth(app);
-  await setPersistence(auth, inMemoryPersistence);
-  // Clear any session for this page load; login must be explicitly submitted again.
-  await signOut(auth);
+
+  // Keep the signed-in session across refreshes and browser restarts.
+  await setPersistence(auth, browserLocalPersistence);
+
+  onAuthStateChanged(auth, (user) => {
+    if (user) {
+      unlockScreen();
+      ensureLogoutButton(auth);
+      errorBox.style.display = "none";
+    } else {
+      lockScreen();
+      document.getElementById("firebase-logout")?.remove();
+    }
+  });
 
   form.addEventListener("submit", async (event) => {
     event.preventDefault();
@@ -567,20 +597,7 @@ try {
       const email = document.getElementById("auth-email").value.trim();
       const password = document.getElementById("auth-password").value;
       await signInWithEmailAndPassword(auth, email, password);
-      unlockedThisPage = true;
-      unlockScreen();
-      const top = document.querySelector(".top");
-      if (top && !document.getElementById("firebase-logout")) {
-        const button = document.createElement("button");
-        button.id = "firebase-logout";
-        button.type = "button";
-        button.textContent = "লগআউট";
-        button.addEventListener("click", async () => {
-          button.disabled = true;
-          try { await signOut(auth); } finally { unlockedThisPage = false; lockScreen(); button.remove(); }
-        });
-        top.appendChild(button);
-      }
+      // onAuthStateChanged unlocks the dashboard after Firebase confirms the user.
     } catch (error) {
       showError(friendlyError(error));
     } finally {
