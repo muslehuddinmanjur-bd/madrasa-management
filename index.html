@@ -174,8 +174,44 @@ th{background:#f5f7fc;color:#75829c}td,th{border-color:#edf0f6}.status{backgroun
 .student-toolbar input:focus,.student-toolbar select:focus,.student-form-grid input:focus,.student-form-grid select:focus,.student-form-grid textarea:focus{border-color:#6684e8;box-shadow:0 0 0 3px #3156d315}
 .student-table{min-width:900px}.student-table td{vertical-align:middle}.student-table .actions{display:flex;gap:5px;white-space:nowrap}.mini-action{border:1px solid #e1e6f0;background:#fff;color:#3156d3;border-radius:7px;padding:5px 8px;font-size:12px}.mini-action.danger{color:#b84b43}.student-empty{text-align:center;color:#7b879d;padding:28px 12px;font-size:14px}.student-form-wrap,.student-detail-wrap{position:fixed;inset:0;z-index:30;background:#17233b77;display:flex;align-items:center;justify-content:center;padding:18px;overflow:auto}.student-form-card,.student-detail-card{width:min(850px,100%);max-height:calc(100vh - 36px);overflow:auto;padding:22px}.student-form-head{display:flex;justify-content:space-between;align-items:flex-start;gap:15px;margin-bottom:16px}.student-form-head h2{font-size:20px;margin:0;color:#243454}.student-form-head p{margin:3px 0}.icon-close{border:0;background:#f0f3fa;border-radius:9px;width:36px;height:36px;font-size:25px;color:#52617c;line-height:1}.form-subtitle{font-size:15px;color:#3156d3;border-bottom:1px solid #e8ecf5;padding-bottom:7px;margin:19px 0 12px}.student-form-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.student-form-grid label{font-size:13px;font-weight:600;color:#53617b;display:flex;flex-direction:column;gap:5px;min-width:0}.student-form-grid .wide{grid-column:1/-1}.student-form-grid textarea{resize:vertical}.student-form-actions{display:flex;justify-content:flex-end;align-items:center;gap:9px;margin-top:20px;flex-wrap:wrap}.student-form-actions #student-form-message{margin-right:auto}.student-detail-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.detail-item{background:#f7f8fc;border:1px solid #edf0f6;border-radius:10px;padding:10px 12px;min-width:0}.detail-item small{display:block;color:#7b879d;font-size:11px}.detail-item strong{display:block;color:#263653;font-size:14px;overflow-wrap:anywhere}
 @media(max-width:900px){.student-toolbar{grid-template-columns:repeat(2,minmax(0,1fr))}.student-toolbar input{grid-column:1/-1}.student-toolbar button{width:100%}}
-@media(max-width:600px){.student-form-wrap,.student-detail-wrap{padding:8px;align-items:flex-start}.student-form-card,.student-detail-card{padding:15px;max-height:calc(100vh - 16px)}.student-form-grid,.student-detail-grid{grid-template-columns:1fr}.student-form-grid .wide{grid-column:auto}.student-toolbar{grid-template-columns:1fr 1fr;padding:10px}.student-toolbar input{grid-column:1/-1}.student-stats-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.student-stats-grid .card{padding:12px}.student-stats-grid .value{font-size:24px}}
+@media(max-width:600px){
+.student-form-wrap,.student-detail-wrap{padding:8px;align-items:flex-start;overflow-y:auto;-webkit-overflow-scrolling:touch}
+.student-form-card,.student-detail-card{padding:15px;max-height:none;min-height:0;width:100%;margin:auto;overflow:visible}
+.student-form-grid,.student-detail-grid{grid-template-columns:1fr}.student-form-grid .wide{grid-column:auto}
+.student-toolbar{grid-template-columns:1fr 1fr;padding:10px}.student-toolbar input{grid-column:1/-1}
+.student-stats-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.student-stats-grid .card{padding:12px}.student-stats-grid .value{font-size:24px}
+/* মোবাইলে টেবিলকে সহজে পড়ার কার্ডে রূপান্তর */
+.student-table{min-width:0;width:100%;border-collapse:separate;border-spacing:0 9px}
+.student-table thead{display:none}.student-table tbody,.student-table tr,.student-table td{display:block;width:100%}
+.student-table tr{background:#fff;border:1px solid var(--line);border-radius:12px;padding:10px 12px;margin-bottom:10px;box-shadow:0 2px 7px rgba(20,55,45,.04)}
+.student-table td{display:grid;grid-template-columns:minmax(94px,34%) minmax(0,1fr);gap:8px;padding:7px 2px;border-bottom:1px solid #edf1ef;font-size:13px;overflow-wrap:anywhere}
+.student-table td:last-child{border-bottom:0}
+.student-table td:nth-child(1)::before{content:"শিক্ষার্থী আইডি"}.student-table td:nth-child(2)::before{content:"নাম"}.student-table td:nth-child(3)::before{content:"বিভাগ / জামাত"}.student-table td:nth-child(4)::before{content:"অভিভাবক"}.student-table td:nth-child(5)::before{content:"মোবাইল"}.student-table td:nth-child(6)::before{content:"আবাসন"}.student-table td:nth-child(7)::before{content:"অবস্থা"}.student-table td:nth-child(8)::before{content:"করণীয়"}
+.student-table td::before{font-size:11px;color:var(--muted);font-weight:600}.student-table .actions{flex-wrap:wrap;gap:6px}.mini-action{padding:7px 9px;font-size:12px}
+.student-detail-card .student-form-head{position:sticky;top:-15px;background:#fff;padding:3px 0 10px;z-index:2}
+.student-detail-grid .detail-item{padding:11px 12px}.student-form-actions{position:sticky;bottom:0;background:#fff;padding:10px 0 2px}
+}
 </style>
+
+
+<style id="firebase-auth-styles">
+html.auth-locked body .app{visibility:hidden!important;pointer-events:none!important}
+#firebase-auth-gate{position:fixed!important;inset:0!important;z-index:2147483647!important;display:flex!important;align-items:center;justify-content:center;padding:20px;background:linear-gradient(135deg,#edf5f1,#e8eef8)}
+#firebase-auth-gate[hidden]{display:none}
+.auth-card{width:min(100%,420px);background:#fff;border:1px solid #e2ebe6;border-radius:22px;padding:30px;box-shadow:0 18px 55px rgba(20,55,45,.14)}
+.auth-brand{font-size:24px;font-weight:700;color:#145548;margin:0 0 5px}
+.auth-sub{color:#71807b;margin:0 0 22px;font-size:14px}
+.auth-field{display:block;margin:14px 0 6px;font-weight:600;color:#263b34}
+.auth-input{width:100%;padding:13px 14px;border:1px solid #d7e2dc;border-radius:11px;outline:none;background:#fbfdfc}
+.auth-input:focus{border-color:#1c7663;box-shadow:0 0 0 3px rgba(28,118,99,.12)}
+.auth-submit{width:100%;border:0;border-radius:11px;padding:13px 16px;margin-top:20px;background:#145548;color:white;font-weight:700}
+.auth-submit:disabled{opacity:.65;cursor:wait}
+.auth-error{color:#b42318;background:#fff1f0;border-radius:9px;padding:10px 12px;margin-top:14px;font-size:14px;display:none}
+.auth-note{font-size:12px;color:#71807b;margin-top:16px;line-height:1.6}
+#firebase-logout{border:1px solid #dbe6e0;background:#fff;color:#31594d;border-radius:9px;padding:7px 12px;margin-left:10px;font-size:13px}
+@media(max-width:520px){.auth-card{padding:24px 20px}}
+</style>
+<script>document.documentElement.classList.add('auth-locked');</script>
 
 </head>
 <body><div class="app">
@@ -456,6 +492,106 @@ window.addEventListener('DOMContentLoaded',cmsInit);
  $('student-form-wrap').addEventListener('click',e=>{if(e.target===$('student-form-wrap'))closeForm()});$('student-detail-wrap').addEventListener('click',e=>{if(e.target===$('student-detail-wrap'))closeDetail()});
  records=read();render();
 })();
+</script>
+
+
+<div id="firebase-auth-gate" aria-label="লগইন">
+  <form class="auth-card" id="firebase-login-form">
+    <h1 class="auth-brand">শিক্ষা ব্যবস্থাপনা</h1>
+    <p class="auth-sub">আপনার প্রতিষ্ঠানের ম্যানেজমেন্ট প্যানেলে প্রবেশ করুন</p>
+    <label class="auth-field" for="auth-email">ইমেইল</label>
+    <input class="auth-input" id="auth-email" type="email" autocomplete="username" required placeholder="আপনার ইমেইল লিখুন">
+    <label class="auth-field" for="auth-password">পাসওয়ার্ড</label>
+    <input class="auth-input" id="auth-password" type="password" autocomplete="current-password" required placeholder="পাসওয়ার্ড লিখুন">
+    <button class="auth-submit" id="auth-submit" type="submit">লগইন করুন</button>
+    <div class="auth-error" id="auth-error" role="alert"></div>
+    <p class="auth-note">লগইনের জন্য Firebase Authentication-এ আগে থেকে তৈরি করা Email/Password অ্যাকাউন্ট ব্যবহার করুন।</p>
+  </form>
+</div>
+
+
+<script type="module">
+import { initializeApp } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js";
+import { getAuth, signInWithEmailAndPassword, signOut, setPersistence, inMemoryPersistence } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-auth.js";
+
+const firebaseConfig = {
+  apiKey: "AIzaSyB638t2auEy9SBRZorfBqztih3DboyD7NU",
+  authDomain: "madrasa-management-8eeef.firebaseapp.com",
+  projectId: "madrasa-management-8eeef",
+  storageBucket: "madrasa-management-8eeef.firebasestorage.app",
+  messagingSenderId: "152410780481",
+  appId: "1:152410780481:web:81811b28b5b59c713967c0"
+};
+
+const gate = document.getElementById("firebase-auth-gate");
+const form = document.getElementById("firebase-login-form");
+const submit = document.getElementById("auth-submit");
+const errorBox = document.getElementById("auth-error");
+let unlockedThisPage = false;
+
+function lockScreen() {
+  document.documentElement.classList.add("auth-locked");
+  gate.hidden = false;
+}
+function unlockScreen() {
+  gate.hidden = true;
+  document.documentElement.classList.remove("auth-locked");
+}
+function showError(message) {
+  errorBox.textContent = message;
+  errorBox.style.display = "block";
+}
+function friendlyError(error) {
+  const code = error?.code || "";
+  if (code.includes("invalid-credential") || code.includes("wrong-password") || code.includes("user-not-found")) return "ইমেইল অথবা পাসওয়ার্ড সঠিক নয়। আবার চেষ্টা করুন।";
+  if (code.includes("too-many-requests")) return "অনেকবার চেষ্টা করা হয়েছে। কিছুক্ষণ পর আবার চেষ্টা করুন।";
+  if (code.includes("network-request-failed")) return "ইন্টারনেট সংযোগ পরীক্ষা করে আবার চেষ্টা করুন।";
+  if (code.includes("operation-not-allowed")) return "Firebase Console-এ Email/Password sign-in চালু আছে কি না যাচাই করুন।";
+  return "লগইন করা যায়নি। GitHub Pages-এ চালিয়ে ইন্টারনেট সংযোগ ও Firebase সেটিংস যাচাই করুন।";
+}
+
+lockScreen();
+try {
+  const app = initializeApp(firebaseConfig);
+  const auth = getAuth(app);
+  await setPersistence(auth, inMemoryPersistence);
+  // Clear any session for this page load; login must be explicitly submitted again.
+  await signOut(auth);
+
+  form.addEventListener("submit", async (event) => {
+    event.preventDefault();
+    errorBox.style.display = "none";
+    submit.disabled = true;
+    submit.textContent = "যাচাই হচ্ছে…";
+    try {
+      const email = document.getElementById("auth-email").value.trim();
+      const password = document.getElementById("auth-password").value;
+      await signInWithEmailAndPassword(auth, email, password);
+      unlockedThisPage = true;
+      unlockScreen();
+      const top = document.querySelector(".top");
+      if (top && !document.getElementById("firebase-logout")) {
+        const button = document.createElement("button");
+        button.id = "firebase-logout";
+        button.type = "button";
+        button.textContent = "লগআউট";
+        button.addEventListener("click", async () => {
+          button.disabled = true;
+          try { await signOut(auth); } finally { unlockedThisPage = false; lockScreen(); button.remove(); }
+        });
+        top.appendChild(button);
+      }
+    } catch (error) {
+      showError(friendlyError(error));
+    } finally {
+      submit.disabled = false;
+      submit.textContent = "লগইন করুন";
+    }
+  });
+} catch (error) {
+  showError("লগইন স্ক্রিন দেখানো হচ্ছে, কিন্তু Firebase সংযোগ চালু হয়নি। ফাইলটি GitHub Pages-এ খুলে ইন্টারনেট সংযোগ পরীক্ষা করুন।");
+  console.error("Firebase initialization failed", error);
+}
 </script>
 
 </body></html>
