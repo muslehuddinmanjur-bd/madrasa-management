@@ -2,7 +2,7 @@
 <html lang="bn">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>Education Management Platform — v2.9 Development Build</title>
+<title>Education Management Platform — v3.1 Development Build</title>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&family=Noto+Serif+Bengali:wght@600;700&display=swap" rel="stylesheet">
 <style>
@@ -357,6 +357,7 @@ html.auth-locked body .app{visibility:hidden!important;pointer-events:none!impor
  <select id="student-filter-residence" aria-label="আবাসন অনুযায়ী ফিল্টার"><option value="">সব আবাসন</option><option>আবাসিক</option><option>অনাবাসিক</option><option>ডে কেয়ার</option></select>
  <select id="student-filter-status" aria-label="অবস্থা অনুযায়ী ফিল্টার"><option value="active">সক্রিয়</option><option value="inactive">নিষ্ক্রিয়</option><option value="all">সব অবস্থা</option></select>
  <button class="btn secondary" type="button" id="student-export">↓ Excel/CSV</button>
+ <button class="btn" type="button" id="sf-blank">📄 খালি ভর্তি ফরম</button>
  <button class="btn secondary" type="button" onclick="document.body.classList.add('p-st');window.print();document.body.classList.remove('p-st')">🖨 তালিকা প্রিন্ট</button>
 </div>
 <div class="section-title"><h2>শিক্ষার্থীর তালিকা</h2><span class="muted" id="student-list-count">০ জন</span></div>
@@ -453,7 +454,7 @@ html.auth-locked body .app{visibility:hidden!important;pointer-events:none!impor
 .editor-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:13px}.editor-grid .wide{grid-column:1/-1}.editor-stack{display:grid;gap:10px}.card label{display:grid;gap:5px;font-size:13px;font-weight:600;color:#4d5b76}.card input,.card textarea{width:100%;border:1px solid #dfe4ef;border-radius:9px;padding:10px 11px;background:#fbfcff;color:#1b2944;outline:none}.card input:focus,.card textarea:focus{border-color:#6683e7;box-shadow:0 0 0 3px #3156d315}.row-actions{display:flex;align-items:center;gap:10px;flex-wrap:wrap}@media(max-width:650px){.editor-grid{grid-template-columns:1fr}.editor-grid .wide{grid-column:auto}}
 </style>
 
-<div class="footnote">শিক্ষা প্রতিষ্ঠান ম্যানেজমেন্ট প্ল্যাটফর্ম · Education Management Platform v2.9 Development Build</div>
+<div class="footnote">শিক্ষা প্রতিষ্ঠান ম্যানেজমেন্ট প্ল্যাটফর্ম · Education Management Platform v3.1 Development Build</div>
 </main></div></div><div id="toast" style="position:fixed;bottom:82px;left:50%;transform:translateX(-50%);background:#172522;color:white;padding:10px 16px;border-radius:9px;display:none;z-index:20;font-size:13px">এটি প্রিভিউ—এই কাজটি এখনো সংযুক্ত করা হয়নি।</div>
 <script>
 function togglePublic(){document.body.classList.toggle('public-mode');document.getElementById('view-toggle').textContent=document.body.classList.contains('public-mode')?'▦ ম্যানেজমেন্ট দেখুন':'🌐 ওয়েবসাইট দেখুন';window.scrollTo({top:0,behavior:'smooth'});}
@@ -862,30 +863,30 @@ window.sfTake=()=>Object.keys(kinds).map(k=>[k,$('sf-'+k).files[0]]).filter(x=>x
 window.sfSave=async(id,list)=>{for(const [k,f] of list){try{await window.studentFirestore.saveFile(id,k,await shrink(f,1400,850000))}catch(x){alert(kinds[k]+' সংরক্ষণ হয়নি: '+(x.code==='permission-denied'?'Firestore Rules হালনাগাদ করুন।':x.message))}}};
 const labels={name:'শিক্ষার্থীর নাম','name-en':'Student name',dob:'জন্ম তারিখ',gender:'লিঙ্গ','admission-date':'ভর্তির তারিখ',year:'শিক্ষাবর্ষ',division:'বিভাগ',class:'জামাত / শ্রেণি',residence:'আবাসন',father:'পিতার নাম','father-en':'Father’s name',mother:'মাতার নাম','mother-en':'Mother’s name',guardian:'অভিভাবক',relationship:'সম্পর্ক',phone:'মোবাইল','alt-phone':'বিকল্প মোবাইল',address:'ঠিকানা',note:'নোট'};
 document.querySelectorAll('[data-ph]').forEach(i=>i.onchange=async()=>{if(!i.files[0])return;try{$(i.dataset.ph).value=await shrink(i.files[0],300,60000)}catch(x){alert(x.message||'ছবিটি পড়া যায়নি।')}});
-$('sf-download').onclick=()=>{const w=window.open('','_blank');if(!w)return alert('popup অনুমতি দিন।');
-const v=i=>esc($(i)?.value),x=k=>v('sx-'+k);
+const printForm=blank=>{const val=i=>blank?'':($(i)?.value||'');const w=window.open('','_blank');if(!w)return alert('popup অনুমতি দিন।');
+const v=i=>esc(val(i)),x=k=>v('sx-'+k);
 const L=(l,val,f=1)=>`<span class="f" style="flex:${f}">${l}:<b>${val||''}</b></span>`,R=(...a)=>`<div class="r">${a.join('')}</div>`;
 const C=(l,on)=>`<span class="c"><i>${on?'✓':''}</i>${l}</span>`;
-const P=(id,t,c='')=>`<div class="ph ${c}">${$(id).value?`<img src="${v(id)}">`:t}</div>`;
-const dob=$('st-dob').value,age=dob?Math.floor((Date.now()-new Date(dob))/31557600000):'';
-const dv=$('st-division').value,rs=$('st-residence').value;
-const who=(t,n,en,k,id,pt)=>`<div class="g"><div>${R(L(t+'র নাম',v(n)+(v(en)?' ('+v(en)+')':''),2),L('পেশা',x(k+'Job')))}${R(L('এনআইডি নং',x(k+'Nid'),2),L('কর্মস্থল',x(k+'Work')))}${R(L('হোয়াটসঅ্যাপ নং',x(k+'Wa'),2),'<span class="f0"></span>')}</div>${P(id,pt)}</div>`;
+const P=(id,t,c='')=>`<div class="ph ${c}">${val(id)?`<img src="${v(id)}">`:t}</div>`;
+const dob=val('st-dob'),age=dob?Math.floor((Date.now()-new Date(dob))/31557600000):'';
+const dv=val('st-division'),rs=val('st-residence');
+const who=(t,n,en,k,id,pt)=>`<div class="g"><div>${R(L(t+'র নাম (বাংলা)',v(n),2),L('পেশা',x(k+'Job')))}${R(L(t+'র নাম (English)',v(en)))}${R(L('এনআইডি নং',x(k+'Nid'),2),L('কর্মস্থল',x(k+'Work')))}${R(L('হোয়াটসঅ্যাপ নং',x(k+'Wa'),2),'<span class="f0"></span>')}</div>${P(id,pt)}</div>`;
 w.document.write(`<!doctype html><meta charset="utf-8"><title>ভর্তি ফরম</title><style>
 @page{size:A4;margin:8mm}*{box-sizing:border-box;-webkit-print-color-adjust:exact;print-color-adjust:exact}
 body{margin:0 auto;width:194mm;font:12.5px 'Hind Siliguri','Noto Sans Bengali',sans-serif;color:#1b4d2e}
 .sheet{border:2px solid #1b4d2e;border-radius:10px;padding:8px 14px}
 header{text-align:center;border-bottom:3px double #1b4d2e;line-height:1.35;color:#222}h1{margin:0;font-size:23px;color:#1b4d2e}
 .title,h2{background:#1b4d2e;color:#fff;text-align:center;font-size:14px;margin:6px 0;padding:2px}.title{width:180px;margin:7px auto;font-size:17px}
-.r{display:flex;gap:10px;margin:4px 0;align-items:flex-end}.f{display:flex;gap:4px;min-width:0;white-space:nowrap}.f0{flex:1}.f b{flex:1;border-bottom:1px dashed #555;color:#000;font-weight:500;min-height:17px;overflow:hidden}
+.r{display:flex;gap:10px;margin:2px 0;align-items:flex-end}.f{display:flex;gap:4px;min-width:0;white-space:nowrap}.f0{flex:1}.f b{flex:1;border-bottom:1px dashed #555;color:#000;font-weight:500;min-height:17px;overflow:hidden}
 .g{display:flex;gap:12px}.g>div:first-child{flex:1;min-width:0}
 .ph{width:25mm;height:28mm;border:1.5px dashed #1b4d2e;display:flex;align-items:center;justify-content:center;align-self:center}.ph img{width:100%;height:100%;object-fit:cover}.big{width:28mm;height:33mm}
 .c{margin-right:8px}.c i{display:inline-block;width:14px;height:14px;border:1px solid #1b4d2e;margin-right:4px;font-style:normal;line-height:13px;text-align:center;vertical-align:middle}
 .pl{border:1px solid #cdd5cf;background:#f7f9f7;padding:4px 8px;color:#222;margin-top:6px;font-size:11.5px}.pl b{color:#1b4d2e}
-.sg{display:flex;justify-content:space-between;margin:26px 40px 4px}.sg span{border-top:1px dashed #555;padding:0 25px}
+.sg{display:flex;justify-content:space-between;margin:20px 40px 2px}.sg span{border-top:1px dashed #555;padding:0 25px}
 .of{border:2px solid #1b4d2e;background:#f3f7f4;padding:4px 10px;margin-top:6px}.of>strong{display:block;text-align:center}
 </style><div class="sheet"><header><h1>মাদরাসাতুন নুজুম আল ইসলামিয়্যাহ</h1>উপজেলা রোড, বিশ্বাস বেতকা, টাঙ্গাইল<br>মোবাইলঃ ০১৬০৯৮২৩০২৯, ইমেইল: madrasatunnuzum@gmail.com</header><div class="title">ভর্তি ফরম</div>
 <div class="g"><div>${R(L('ফরম নং',x('formNo')),L('তারিখ',v('st-admission-date')))}${R(L('শিক্ষাবর্ষ',v('st-year')),C('আবাসিক',rs==='আবাসিক'),C('অনাবাসিক',rs==='অনাবাসিক'),C('ডে কেয়ার',rs==='ডে কেয়ার'))}${R('<span>বিভাগঃ</span>',C('নূরানী',dv==='নূরানি'),C('নাজেরা',dv==='নাজেরা'),C('হিফজ',dv==='হিফজ'),['','নূরানি','নাজেরা','হিফজ'].includes(dv)?'':C(esc(dv),1),L('শ্রেণি',v('st-class')))}</div>${P('st-photo','ছবি','big')}</div>
-<h2>শিক্ষার্থীর তথ্য</h2>${R(L('শিক্ষার্থীর নাম',v('st-name')+(v('st-name-en')?' ('+v('st-name-en')+')':''),3),L('বয়স',age))}${R(L('জন্ম নিবন্ধন নং',x('birthReg'),2),L('জন্ম তারিখ',v('st-dob')))}
+<h2>শিক্ষার্থীর তথ্য</h2>${R(L('শিক্ষার্থীর নাম (বাংলা)',v('st-name'),3),L('বয়স',age))}${R(L('Student’s Name (English)',v('st-name-en')))}${R(L('জন্ম নিবন্ধন নং',x('birthReg'),2),L('জন্ম তারিখ',v('st-dob')))}
 ${who('পিতা','st-father','st-father-en','f','st-fphoto','পিতার ছবি')}${who('মাতা','st-mother','st-mother-en','m','st-mphoto','মাতার ছবি')}
 <h2>ঠিকানা ও পূর্বের শিক্ষা তথ্য</h2>${R(L('বর্তমান ঠিকানা- গ্রাম',x('pv')||v('st-address')),L('ডাকঘর',x('pp')))}${R(L('উপজেলা',x('pu')),L('জেলা',x('pd')))}${R(L('স্থায়ী ঠিকানা- গ্রাম',x('sv')),L('ডাকঘর',x('sp')))}${R(L('উপজেলা',x('su')),L('জেলা',x('sd')))}${R(L('যে শ্রেণিতে পড়েছে',x('oldClass')),L('যে শ্রেণিতে পড়তে চায়',x('wantClass')))}${R(L('পূর্বের প্রতিষ্ঠানের নাম',x('oldInst')),L('ভর্তি পরীক্ষার ফলাফল',x('result')))}
 <h2>স্থানীয় অভিভাবক ও সুপারিশকারীর তথ্য</h2>${R(L('স্থানীয় অভিভাবকের নাম',v('st-guardian'),2),L('সম্পর্ক',v('st-relationship')))}${R(L('ঠিকানা',x('gAddr'),2),L('মোবাইল নং',v('st-phone')))}${R(L('স্থানীয় ইমাম/শিক্ষকের নাম',x('imam'),2),L('মোবাইল নং',x('imamPhone')))}
@@ -893,6 +894,7 @@ ${who('পিতা','st-father','st-father-en','f','st-fphoto','পিতার
 <div class="sg"><span>শিক্ষার্থীর স্বাক্ষর</span><span>অভিভাবকের স্বাক্ষর</span></div>
 <div class="of"><strong>শুধুমাত্র অফিসের কাজে ব্যবহৃতঃ</strong>${R(L('শিক্ষার্থীর নাম',v('st-name')),L('ভর্তির তারিখ',v('st-admission-date')))}${R(L('পিতার নাম',v('st-father')),L('মোবাইল নং',v('st-phone')))}${R(L('শ্রেণি',v('st-class')),L('শ্রেণি রোল নং',x('roll')))}<div class="sg"><span>সনাক্তকারীর স্বাক্ষর</span><span>পরিচালকের স্বাক্ষর</span></div></div></div>`);
 w.document.close();setTimeout(()=>w.print(),700)};
+$('sf-download').onclick=()=>printForm(false);$('sf-blank').onclick=()=>printForm(true);
 document.addEventListener('click',async e=>{const b=e.target.closest('#student-rows [data-action="view"]');if(!b)return;const card=$('student-detail-edit').parentElement.parentElement;$('sf-docs')?.remove();const box=document.createElement('div');box.id='sf-docs';box.textContent='কাগজপত্র লোড হচ্ছে…';card.appendChild(box);
 const img=b.closest('tr').querySelector('.st-av img');
 try{const d=await window.studentFirestore.loadFiles(b.dataset.id);box.innerHTML=(img?`<img src="${esc(img.src)}" alt="ছবি" style="width:96px;border-radius:10px"><br>`:'')+(Object.keys(kinds).filter(k=>d[k]).map(k=>`<a class="btn secondary" download="${esc(b.dataset.id)}-${k}.${d[k].startsWith('data:application/pdf')?'pdf':'jpg'}" href="${esc(d[k])}">⬇ ${kinds[k]}</a> `).join('')||'কোনো কাগজপত্র আপলোড করা হয়নি।')}catch(x){box.textContent='কাগজপত্র লোড করা যায়নি। Firestore Rules যাচাই করুন।'}});
