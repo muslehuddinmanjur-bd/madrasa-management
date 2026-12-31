@@ -2,7 +2,7 @@
 <html lang="bn">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>Education Management Platform — v3.1 Development Build</title>
+<title>Education Management Platform — v3.3 Development Build</title>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&family=Noto+Serif+Bengali:wght@600;700&display=swap" rel="stylesheet">
 <style>
@@ -454,7 +454,7 @@ html.auth-locked body .app{visibility:hidden!important;pointer-events:none!impor
 .editor-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:13px}.editor-grid .wide{grid-column:1/-1}.editor-stack{display:grid;gap:10px}.card label{display:grid;gap:5px;font-size:13px;font-weight:600;color:#4d5b76}.card input,.card textarea{width:100%;border:1px solid #dfe4ef;border-radius:9px;padding:10px 11px;background:#fbfcff;color:#1b2944;outline:none}.card input:focus,.card textarea:focus{border-color:#6683e7;box-shadow:0 0 0 3px #3156d315}.row-actions{display:flex;align-items:center;gap:10px;flex-wrap:wrap}@media(max-width:650px){.editor-grid{grid-template-columns:1fr}.editor-grid .wide{grid-column:auto}}
 </style>
 
-<div class="footnote">শিক্ষা প্রতিষ্ঠান ম্যানেজমেন্ট প্ল্যাটফর্ম · Education Management Platform v3.1 Development Build</div>
+<div class="footnote">শিক্ষা প্রতিষ্ঠান ম্যানেজমেন্ট প্ল্যাটফর্ম · Education Management Platform v3.3 Development Build</div>
 </main></div></div><div id="toast" style="position:fixed;bottom:82px;left:50%;transform:translateX(-50%);background:#172522;color:white;padding:10px 16px;border-radius:9px;display:none;z-index:20;font-size:13px">এটি প্রিভিউ—এই কাজটি এখনো সংযুক্ত করা হয়নি।</div>
 <script>
 function togglePublic(){document.body.classList.toggle('public-mode');document.getElementById('view-toggle').textContent=document.body.classList.contains('public-mode')?'▦ ম্যানেজমেন্ট দেখুন':'🌐 ওয়েবসাইট দেখুন';window.scrollTo({top:0,behavior:'smooth'});}
@@ -871,9 +871,9 @@ const P=(id,t,c='')=>`<div class="ph ${c}">${val(id)?`<img src="${v(id)}">`:t}</
 const dob=val('st-dob'),age=dob?Math.floor((Date.now()-new Date(dob))/31557600000):'';
 const dv=val('st-division'),rs=val('st-residence');
 const who=(t,n,en,k,id,pt)=>`<div class="g"><div>${R(L(t+'র নাম (বাংলা)',v(n),2),L('পেশা',x(k+'Job')))}${R(L(t+'র নাম (English)',v(en)))}${R(L('এনআইডি নং',x(k+'Nid'),2),L('কর্মস্থল',x(k+'Work')))}${R(L('হোয়াটসঅ্যাপ নং',x(k+'Wa'),2),'<span class="f0"></span>')}</div>${P(id,pt)}</div>`;
-w.document.write(`<!doctype html><meta charset="utf-8"><title>ভর্তি ফরম</title><style>
+w.document.write(`<!doctype html><meta charset="utf-8"><title>ভর্তি ফরম</title><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Tiro+Bangla&display=swap"><style>
 @page{size:A4;margin:8mm}*{box-sizing:border-box;-webkit-print-color-adjust:exact;print-color-adjust:exact}
-body{margin:0 auto;width:194mm;font:12.5px 'Hind Siliguri','Noto Sans Bengali',sans-serif;color:#1b4d2e}
+body{margin:0 auto;width:194mm;font:13px/1.25 'SutonnyOMJ','SutonnyUniBanglaOMJ','Tiro Bangla','Noto Serif Bengali',serif;color:#1b4d2e}
 .sheet{border:2px solid #1b4d2e;border-radius:10px;padding:8px 14px}
 header{text-align:center;border-bottom:3px double #1b4d2e;line-height:1.35;color:#222}h1{margin:0;font-size:23px;color:#1b4d2e}
 .title,h2{background:#1b4d2e;color:#fff;text-align:center;font-size:14px;margin:6px 0;padding:2px}.title{width:180px;margin:7px auto;font-size:17px}
@@ -885,15 +885,15 @@ header{text-align:center;border-bottom:3px double #1b4d2e;line-height:1.35;color
 .sg{display:flex;justify-content:space-between;margin:20px 40px 2px}.sg span{border-top:1px dashed #555;padding:0 25px}
 .of{border:2px solid #1b4d2e;background:#f3f7f4;padding:4px 10px;margin-top:6px}.of>strong{display:block;text-align:center}
 </style><div class="sheet"><header><h1>মাদরাসাতুন নুজুম আল ইসলামিয়্যাহ</h1>উপজেলা রোড, বিশ্বাস বেতকা, টাঙ্গাইল<br>মোবাইলঃ ০১৬০৯৮২৩০২৯, ইমেইল: madrasatunnuzum@gmail.com</header><div class="title">ভর্তি ফরম</div>
-<div class="g"><div>${R(L('ফরম নং',x('formNo')),L('তারিখ',v('st-admission-date')))}${R(L('শিক্ষাবর্ষ',v('st-year')),C('আবাসিক',rs==='আবাসিক'),C('অনাবাসিক',rs==='অনাবাসিক'),C('ডে কেয়ার',rs==='ডে কেয়ার'))}${R('<span>বিভাগঃ</span>',C('নূরানী',dv==='নূরানি'),C('নাজেরা',dv==='নাজেরা'),C('হিফজ',dv==='হিফজ'),['','নূরানি','নাজেরা','হিফজ'].includes(dv)?'':C(esc(dv),1),L('শ্রেণি',v('st-class')))}</div>${P('st-photo','ছবি','big')}</div>
+<div class="g"><div>${R(L('ফরম নং',x('formNo')),L('তারিখ',''))}${R(L('শিক্ষাবর্ষ',v('st-year')),C('আবাসিক',rs==='আবাসিক'),C('অনাবাসিক',rs==='অনাবাসিক'),C('ডে কেয়ার',rs==='ডে কেয়ার'))}${R('<span>বিভাগঃ</span>',C('নূরানী',dv==='নূরানি'),C('নাজেরা',dv==='নাজেরা'),C('হিফজ',dv==='হিফজ'),['','নূরানি','নাজেরা','হিফজ'].includes(dv)?'':C(esc(dv),1),L('শ্রেণি',v('st-class')))}</div>${P('st-photo','ছবি','big')}</div>
 <h2>শিক্ষার্থীর তথ্য</h2>${R(L('শিক্ষার্থীর নাম (বাংলা)',v('st-name'),3),L('বয়স',age))}${R(L('Student’s Name (English)',v('st-name-en')))}${R(L('জন্ম নিবন্ধন নং',x('birthReg'),2),L('জন্ম তারিখ',v('st-dob')))}
 ${who('পিতা','st-father','st-father-en','f','st-fphoto','পিতার ছবি')}${who('মাতা','st-mother','st-mother-en','m','st-mphoto','মাতার ছবি')}
 <h2>ঠিকানা ও পূর্বের শিক্ষা তথ্য</h2>${R(L('বর্তমান ঠিকানা- গ্রাম',x('pv')||v('st-address')),L('ডাকঘর',x('pp')))}${R(L('উপজেলা',x('pu')),L('জেলা',x('pd')))}${R(L('স্থায়ী ঠিকানা- গ্রাম',x('sv')),L('ডাকঘর',x('sp')))}${R(L('উপজেলা',x('su')),L('জেলা',x('sd')))}${R(L('যে শ্রেণিতে পড়েছে',x('oldClass')),L('যে শ্রেণিতে পড়তে চায়',x('wantClass')))}${R(L('পূর্বের প্রতিষ্ঠানের নাম',x('oldInst')),L('ভর্তি পরীক্ষার ফলাফল',x('result')))}
 <h2>স্থানীয় অভিভাবক ও সুপারিশকারীর তথ্য</h2>${R(L('স্থানীয় অভিভাবকের নাম',v('st-guardian'),2),L('সম্পর্ক',v('st-relationship')))}${R(L('ঠিকানা',x('gAddr'),2),L('মোবাইল নং',v('st-phone')))}${R(L('স্থানীয় ইমাম/শিক্ষকের নাম',x('imam'),2),L('মোবাইল নং',x('imamPhone')))}
 <div class="pl"><b>অভিভাবকের অঙ্গীকার:</b><br>আমি সচেতনভাবে এই ঘোষণা দিচ্ছি যে, অত্র প্রতিষ্ঠানের সকল নিয়ম-নীতি যথাযথভাবে পালন করব এবং এর সকল পাওনাদি যথাসময়ে পরিশোধ করব।<br><b>শিক্ষার্থীর অঙ্গীকার:</b><br>আমি এই মর্মে অঙ্গীকার করছি যে, আমি অত্র প্রতিষ্ঠানের সকল নিয়ম-নীতি যথাযথভাবে মেনে চলব এবং প্রতিষ্ঠানের দৈনন্দিন রুটিন সর্বাত্মকভাবে মেনে চলার চেষ্টা করব। প্রতিষ্ঠানের সুনাম ক্ষুন্ন হয় এমন কোনো কাজ করব না।</div>
 <div class="sg"><span>শিক্ষার্থীর স্বাক্ষর</span><span>অভিভাবকের স্বাক্ষর</span></div>
-<div class="of"><strong>শুধুমাত্র অফিসের কাজে ব্যবহৃতঃ</strong>${R(L('শিক্ষার্থীর নাম',v('st-name')),L('ভর্তির তারিখ',v('st-admission-date')))}${R(L('পিতার নাম',v('st-father')),L('মোবাইল নং',v('st-phone')))}${R(L('শ্রেণি',v('st-class')),L('শ্রেণি রোল নং',x('roll')))}<div class="sg"><span>সনাক্তকারীর স্বাক্ষর</span><span>পরিচালকের স্বাক্ষর</span></div></div></div>`);
-w.document.close();setTimeout(()=>w.print(),700)};
+<div class="of"><strong>শুধুমাত্র অফিসের কাজে ব্যবহৃতঃ</strong>${R(L('শিক্ষার্থীর নাম',v('st-name')),L('ভর্তির তারিখ',''))}${R(L('পিতার নাম',v('st-father')),L('মোবাইল নং',v('st-phone')))}${R(L('শ্রেণি',v('st-class')),L('শ্রেণি রোল নং',x('roll')))}<div class="sg"><span>সনাক্তকারীর স্বাক্ষর</span><span>পরিচালকের স্বাক্ষর</span></div></div></div>`);
+w.document.close();setTimeout(()=>w.document.fonts.ready.then(()=>w.print()),1200)};
 $('sf-download').onclick=()=>printForm(false);$('sf-blank').onclick=()=>printForm(true);
 document.addEventListener('click',async e=>{const b=e.target.closest('#student-rows [data-action="view"]');if(!b)return;const card=$('student-detail-edit').parentElement.parentElement;$('sf-docs')?.remove();const box=document.createElement('div');box.id='sf-docs';box.textContent='কাগজপত্র লোড হচ্ছে…';card.appendChild(box);
 const img=b.closest('tr').querySelector('.st-av img');
