@@ -2,7 +2,7 @@
 <html lang="bn">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>Education Management Platform — v4.0 Development Build</title>
+<title>Education Management Platform — v4.2 Development Build</title>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&family=Noto+Serif+Bengali:wght@600;700&display=swap" rel="stylesheet">
 <style>
@@ -339,7 +339,7 @@ tr.a-absent{background:#fff1f1}
     </div>
   </div>
   <div class="chart-card">
-    <div class="chart-head"><div><h3>ফি আদায়ের অগ্রগতি</h3><p>চলতি মাসের নমুনা হিসাব</p></div><span class="chart-chip">এই মাস</span></div>
+    <div class="chart-head"><div><h3>ফি আদায়ের অগ্রগতি</h3><p>চলতি মাসের হিসাব</p></div><span class="chart-chip">এই মাস</span></div>
     <div class="mini-summary"><div class="mini-row"><span>মোট নির্ধারিত ফি</span><strong>৳ ১,২০,০০০</strong></div><div class="mini-row"><span>আদায় হয়েছে</span><strong style="color:#168253">৳ ৮৬,৫০০</strong></div><div class="mini-row"><span>বকেয়া রয়েছে</span><strong style="color:#c47a16">৳ ৩৩,৫০০</strong></div></div>
     <div class="progress-item"><div class="progress-meta"><span>আদায়ের অগ্রগতি</span><b>৭২%</b></div><div class="progress-track"><div class="progress-fill" style="width:72%;background:linear-gradient(90deg,#19b77b,#63cda0)"></div></div></div>
     <div class="progress-item"><div class="progress-meta"><span>বকেয়া</span><b>২৮%</b></div><div class="progress-track"><div class="progress-fill" style="width:28%;background:linear-gradient(90deg,#f2b34d,#f7d28d)"></div></div></div>
@@ -465,7 +465,7 @@ tr.a-absent{background:#fff1f1}
 .editor-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:13px}.editor-grid .wide{grid-column:1/-1}.editor-stack{display:grid;gap:10px}.card label{display:grid;gap:5px;font-size:13px;font-weight:600;color:#4d5b76}.card input,.card textarea{width:100%;border:1px solid #dfe4ef;border-radius:9px;padding:10px 11px;background:#fbfcff;color:#1b2944;outline:none}.card input:focus,.card textarea:focus{border-color:#6683e7;box-shadow:0 0 0 3px #3156d315}.row-actions{display:flex;align-items:center;gap:10px;flex-wrap:wrap}@media(max-width:650px){.editor-grid{grid-template-columns:1fr}.editor-grid .wide{grid-column:auto}}
 </style>
 
-<div class="footnote">শিক্ষা প্রতিষ্ঠান ম্যানেজমেন্ট প্ল্যাটফর্ম · Education Management Platform v4.0 Development Build</div>
+<div class="footnote">শিক্ষা প্রতিষ্ঠান ম্যানেজমেন্ট প্ল্যাটফর্ম · Education Management Platform v4.2 Development Build</div>
 </main></div></div><div id="toast" style="position:fixed;bottom:82px;left:50%;transform:translateX(-50%);background:#172522;color:white;padding:10px 16px;border-radius:9px;display:none;z-index:20;font-size:13px">এটি প্রিভিউ—এই কাজটি এখনো সংযুক্ত করা হয়নি।</div>
 <script>
 function togglePublic(){document.body.classList.toggle('public-mode');document.getElementById('view-toggle').textContent=document.body.classList.contains('public-mode')?'▦ ম্যানেজমেন্ট দেখুন':'🌐 ওয়েবসাইট দেখুন';window.scrollTo({top:0,behavior:'smooth'});}
@@ -944,7 +944,7 @@ body{margin:0 auto;width:194mm;font:13px/1.25 'SutonnyOMJ','SutonnyUniBanglaOMJ'
 .sg{display:flex;justify-content:space-between;margin:14px 40px 2px}.sg span{border-top:1px dashed #555;padding:0 25px}
 .of{border:2px solid #1b4d2e;background:#f3f7f4;padding:4px 10px;margin-top:6px}.of>strong{display:block;text-align:center}
 </style><div class="sheet"><img class="wm" src="${window.LOGO}" alt=""><header><img class="lg" src="${window.MARK}" alt=""><h1>মাদরাসাতুন নুজুম আল ইসলামিয়্যাহ</h1>উপজেলা রোড, বিশ্বাস বেতকা, টাঙ্গাইল<br>মোবাইলঃ ০১৬০৯৮২৩০২৯, ইমেইল: madrasatunnuzum@gmail.com</header><div class="title">ভর্তি ফরম</div>
-<div class="g"><div>${R(L('ফরম নং',x('formNo')),L('তারিখ',''))}${R(L('শিক্ষাবর্ষ',v('st-year')),C('আবাসিক',rs==='আবাসিক'),C('অনাবাসিক',rs==='অনাবাসিক'),C('ডে কেয়ার',rs==='ডে কেয়ার'))}${R('<span>বিভাগঃ</span>',C('নূরানী',dv==='নূরানি'),C('নাজেরা',dv==='নাজেরা'),C('হিফজ',dv==='হিফজ'),['','নূরানি','নাজেরা','হিফজ'].includes(dv)?'':C(esc(dv),1),L('শ্রেণি',v('st-class')))}</div>${P('st-photo','ছবি','big')}</div>
+<div class="g"><div>${R(L('ফরম নং',x('formNo')),L('তারিখ',''))}${R(L('শিক্ষাবর্ষ',v('st-year')),C('আবাসিক',rs==='আবাসিক'),C('অনাবাসিক',rs==='অনাবাসিক'),C('ডে কেয়ার',rs.normalize('NFD')==='ডে কেয়ার'.normalize('NFD')))}${R('<span>বিভাগঃ</span>',C('নূরানী',dv==='নূরানি'),C('নাজেরা',dv==='নাজেরা'),C('হিফজ',dv==='হিফজ'),['','নূরানি','নাজেরা','হিফজ'].includes(dv)?'':C(esc(dv),1),L('শ্রেণি',v('st-class')))}</div>${P('st-photo','ছবি','big')}</div>
 <h2>শিক্ষার্থীর তথ্য</h2>${R(L('শিক্ষার্থীর নাম (বাংলা)',v('st-name'),3),L('বয়স',age))}${R(L('Student’s Name (English)',v('st-name-en')))}${R(L('জন্ম নিবন্ধন নং',x('birthReg'),2),L('জন্ম তারিখ',v('st-dob')))}
 ${who('পিতা','st-father','st-father-en','f','st-fphoto','পিতার ছবি')}${who('মাতা','st-mother','st-mother-en','m','st-mphoto','মাতার ছবি')}
 <h2>ঠিকানা ও পূর্বের শিক্ষা তথ্য</h2>${R(L('বর্তমান ঠিকানা- গ্রাম',x('pv')||v('st-address')),L('ডাকঘর',x('pp')))}${R(L('উপজেলা',x('pu')),L('জেলা',x('pd')))}${R(L('স্থায়ী ঠিকানা- গ্রাম',x('sv')),L('ডাকঘর',x('sp')))}${R(L('উপজেলা',x('su')),L('জেলা',x('sd')))}${R(L('যে শ্রেণিতে পড়েছে',x('oldClass')),L('যে শ্রেণিতে পড়তে চায়',x('wantClass')))}${R(L('পূর্বের প্রতিষ্ঠানের নাম',x('oldInst')),L('ভর্তি পরীক্ষার ফলাফল',x('result')))}
@@ -963,7 +963,7 @@ try{const d=await window.studentFirestore.loadFiles(b.dataset.id);box.innerHTML=
 <script>document.querySelectorAll('.top .logo,.pub-logo').forEach(e=>{e.classList.add('has-img');e.innerHTML='<img src="'+window.MARK+'" alt="মাদরাসার লোগো">'})</script>
 <script id="kv-sync">
 (()=>{
-const KEYS=['madrasa_staff_records_v1',...['exams','routine','marks','notices','inst','users','years','structure'].map(k=>'edu_x_'+k)];
+const KEYS=['madrasa_staff_records_v1',...['exams','routine','marks','notices','inst','users','years','structure','expenses'].map(k=>'edu_x_'+k)];
 const read=k=>JSON.parse(localStorage.getItem(k)||'[]'),idOf=x=>x.id||[x.exam,x.student,x.subject].join('|');
 window.kvPush=async k=>{localStorage.setItem('dirty_'+k,'1');try{await window.studentFirestore.saveKV(k,localStorage.getItem(k));localStorage.removeItem('dirty_'+k);localStorage.setItem('synced_'+k,'1')}catch(e){console.error(e)}};
 async function pull(){const api=window.studentFirestore;if(!api?.loadKV)return;try{const c=await api.loadKV();for(const k of KEYS){if(localStorage.getItem('dirty_'+k)){await kvPush(k);continue}if(c[k]===undefined){if(read(k).length)await kvPush(k);continue}
@@ -1002,6 +1002,43 @@ document.addEventListener('click',e=>{if(!e.target.closest('.nav'))return;setTim
 fill();draw();
 })();
 </script>
+<script id="dash-more">
+(()=>{
+const $=i=>document.getElementById(i),q=s=>document.querySelector(s),page=$('page-dashboard'),bn=n=>Number(n).toLocaleString('bn-BD'),tk=n=>'৳ '+bn(n),esc=v=>String(v??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+const read=k=>{try{return JSON.parse(localStorage.getItem(k))||[]}catch(e){return []}},day=d=>d.toLocaleDateString('en-CA');
+const card=t=>[...page.querySelectorAll('.chart-card')].find(c=>c.querySelector('h3')?.textContent.normalize('NFD')===t.normalize('NFD'));
+const C=['#4774e6','#1ca879','#f0ad43','#9870df','#e2657a','#3bb3c3'];
+const bar=(l,v,p,c)=>`<div class="mini-row"><span>${l}</span><strong>${v}</strong></div><div class="progress-track"><div class="progress-fill" style="width:${p}%;background:${c}"></div></div>`;
+const chart=(labels,sets)=>{const max=Math.max(1,...sets.flatMap(x=>x.v)),w=560/labels.length;return labels.map((l,i)=>sets.map((x,j)=>`<rect x="${40+i*w+j*w/3}" y="${190-x.v[i]/max*165}" width="${w/3.5}" height="${x.v[i]/max*165}" rx="3" fill="${x.c}"><title>${x.v[i]}</title></rect>`).join('')+`<text x="${40+i*w+w/3}" y="212" text-anchor="middle" font-size="13" fill="#748099">${l}</text>`).join('')};
+const fin=card('মাসিক আয় ও ব্যয়'),range=$('financeRange').cloneNode(true),month=$('financeMonth').cloneNode(true);range.value=$('financeRange').value;$('financeRange').replaceWith(range);$('financeMonth').replaceWith(month);
+function finance(){const n=+range.value;month.style.display=n===1?'block':'none';const now=new Date(),ms=n===1?[month.value||day(now).slice(0,7)]:Array.from({length:n},(_,i)=>day(new Date(now.getFullYear(),now.getMonth()-n+1+i,1)).slice(0,7));
+const sum=(k,m)=>read(k).filter(x=>x.date?.startsWith(m)).reduce((a,x)=>a+ +x.amount,0),inc=ms.map(m=>sum('madrasa_fee_payments_v1',m)),ex=ms.map(m=>sum('edu_x_expenses',m)),I=inc.reduce((a,b)=>a+b,0),E=ex.reduce((a,b)=>a+b,0);
+$('financeIncome').textContent=tk(I);$('financeExpense').textContent=tk(E);$('financeNet').textContent=tk(I-E);$('financeCount').textContent=n===1?ms[0]:'শেষ '+bn(n)+' মাস';$('financeSubtitle').textContent='জমা হওয়া ফি ও লিখে রাখা খরচ';
+$('financeChart').innerHTML=chart(ms.map(m=>bn(+m.slice(5))+'/'+bn(+m.slice(2,4))),[{v:inc,c:'#5d83e8'},{v:ex,c:'#f3b34f'}])}
+range.onchange=month.onchange=finance;
+const add=document.createElement('button');add.type='button';add.className='btn secondary';add.textContent='＋ খরচ যোগ / দেখুন';fin.appendChild(add);
+function expenses(){$('ex-box')?.remove();const rows=read('edu_x_expenses'),m=document.createElement('div');m.id='ex-box';m.className='xm';m.innerHTML=`<div><h2>খরচের হিসাব</h2><form><label>বিবরণ<input name="title" required></label><label>টাকা<input name="amount" type="number" min="1" required></label><label>তারিখ<input name="date" type="date" value="${day(new Date())}" required></label><button class="btn">সংরক্ষণ</button></form><table>${rows.map((r,i)=>`<tr><td>${esc(r.date)} · ${esc(r.title)} · ${tk(r.amount)}</td><td><button class="mini-action danger" data-i="${i}">মুছুন</button></td></tr>`).join('')}</table><button class="btn secondary" data-x type="button">বন্ধ করুন</button></div>`;document.body.appendChild(m);
+const save=()=>{localStorage.setItem('edu_x_expenses',JSON.stringify(rows));window.kvPush?.('edu_x_expenses');finance();expenses()};
+m.querySelector('form').onsubmit=e=>{e.preventDefault();rows.push({id:Date.now(),...Object.fromEntries(new FormData(e.target))});save()};
+m.onclick=e=>{if(e.target===m||'x' in e.target.dataset)m.remove();else if(e.target.dataset.i&&confirm('মুছে ফেলবেন?')){rows.splice(+e.target.dataset.i,1);save()}}}
+add.onclick=expenses;
+window.dashMore=st=>{const att=read('madrasa_attendance_records_v1').filter(e=>e.kind==='student'),pays=read('madrasa_fee_payments_v1'),today=day(new Date()),month0=today.slice(0,7);finance();
+const t=card('উপস্থিতির প্রবণতা')||page.querySelector('.chart-card'),ds=Array.from({length:7},(_,i)=>{const d=new Date();d.setDate(d.getDate()-6+i);return day(d)}),rate=ds.map(d=>{const v=Object.values(att.find(e=>e.date===d)?.marks||{});return v.length?Math.round(v.filter(x=>x==='present'||x==='late').length/v.length*100):0});
+t.querySelector('svg').innerHTML=chart(ds.map(d=>bn(+d.slice(8))),[{v:rate,c:'#4774e6'}])+rate.map((r,i)=>`<text x="${66+i*80}" y="18" text-anchor="middle" font-size="12">${bn(r)}%</text>`).join('');t.querySelector('.chart-legend').innerHTML=`আজ: <b>${bn(rate[6])}%</b>`;
+const g={};st.forEach(x=>g[x.division||'—']=(g[x.division||'—']||0)+1);const dc=card('বিভাগভিত্তিক শিক্ষার্থী');dc.querySelector('.chart-chip').textContent='মোট '+bn(st.length);dc.querySelector('.donut-wrap').innerHTML=`<div class="mini-summary" style="width:100%">${Object.entries(g).map(([k,v],i)=>bar(esc(k),bn(v)+' জন',v/st.length*100,C[i%6])).join('')||'তথ্য নেই।'}</div>`;
+const res=card('আবাসনভিত্তিক শিক্ষার্থী').querySelector('.mini-summary');res.innerHTML=['আবাসিক','অনাবাসিক','ডে কেয়ার'].map((k,i)=>{const n=st.filter(x=>String(x.residence).normalize('NFD')===k.normalize('NFD')).length;return bar(k,bn(n)+' জন',st.length?n/st.length*100:0,C[i])}).join('');
+const fs=read('madrasa_fee_structures_v1').filter(x=>!x.deleted&&x.effective<=month0).sort((a,b)=>b.effective.localeCompare(a.effective)),due=st.reduce((a,s)=>a+(fs.find(f=>f.residence===s.residence)?.amount||0),0),got=pays.filter(x=>x.month===month0).reduce((a,x)=>a+x.amount,0),pc=due?Math.min(100,Math.round(got/due*100)):0,fc=card('ফি আদায়ের অগ্রগতি');fc.querySelectorAll('.progress-item').forEach(e=>e.remove());fc.querySelector('.mini-summary').innerHTML=bar('মোট নির্ধারিত ফি',tk(due),due?100:0,C[0])+bar('আদায় হয়েছে',tk(got),pc,C[1])+bar('বকেয়া রয়েছে',tk(Math.max(0,due-got)),due?100-pc:0,C[2]);
+const acts=[...pays.map(x=>['ফি জমা: '+x.studentName,x.date]),...st.map(x=>['শিক্ষার্থী ভর্তি: '+x.name,x.admissionDate]),...att.map(x=>['উপস্থিতি এন্ট্রি',x.date])].filter(x=>x[1]).sort((a,b)=>b[1].localeCompare(a[1])).slice(0,6);
+const col=page.querySelector('.columns').children;col[0].querySelector('.section-title span').textContent='সর্বশেষ';col[0].querySelector('tbody').innerHTML=acts.map(a=>`<tr><td>${esc(a[0])}</td><td>${esc(a[1])}</td><td><span class="status">সম্পন্ন</span></td></tr>`).join('')||'<tr><td colspan="3">এখনো কোনো কার্যক্রম নেই।</td></tr>';
+col[1].querySelector('.card').innerHTML=read('edu_x_notices').slice(-4).reverse().map(n=>`<div class="notice"><b>${esc(n.title)}</b><small>${esc(n.cat)} · ${esc(n.date)}</small></div>`).join('')||'<div class="notice">কোনো নোটিশ নেই।</div>';
+const all=col[1].querySelector('.section-title span');all.style.cursor='pointer';all.onclick=()=>openPage('notices')};
+$('dash-more-note');page.querySelectorAll('div').forEach(d=>{if(d.children.length===0&&d.textContent.includes('নমুনা তথ্য'))d.remove()});
+const then=(page,fn)=>()=>setTimeout(fn,150);
+const act={students:()=>$('add-student-btn').click(),attendance:()=>$('att-load').click(),fees:()=>$('fee-add-payment').click(),exams:()=>document.querySelectorAll('#page-exams .module')[2].click()};
+page.querySelectorAll('.quick button').forEach(b=>b.addEventListener('click',then(b.dataset.page,act[b.dataset.page])));
+Object.entries({students:'students',staff:'staff',attendance:'attendance',fees:'fees'}).forEach(([c,pg])=>{const e=page.querySelector('.stat-'+c);e.style.cursor='pointer';e.tabIndex=0;e.onclick=()=>openPage(pg);e.onkeydown=ev=>{if(ev.key==='Enter')openPage(pg)}});
+})();
+</script>
 <script id="dash-module">
 (()=>{
 const esc=v=>String(v??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';'),bn=n=>Number(n).toLocaleString('bn-BD');
@@ -1011,7 +1048,7 @@ page.querySelector('.overview-kpis').after(box);
 let students=null;
 function draw(){const today=new Date().toLocaleDateString('en-CA'),att=read('madrasa_attendance_records_v1'),marks=k=>att.find(e=>e.date===today&&e.kind===k)?.marks||{};
 const count=(list,m)=>({t:list.length,p:list.filter(x=>['present','late'].includes(m[x.id])).length,a:list.filter(x=>m[x.id]==='absent').length,l:list.filter(x=>m[x.id]==='leave').length});
-const sm=marks('student'),fm=marks('staff'),staff=read('madrasa_staff_records_v1').filter(x=>x.state==='সক্রিয়');
+const sm=marks('student'),fm=marks('staff'),staff=read('madrasa_staff_records_v1').filter(x=>String(x.state).normalize('NFD')==='\u09b8\u0995\u09cd\u09b0\u09bf\u09af\u09bc');
 const st=students||[],S=count(st,sm),T=count(staff.filter(x=>x.type==='শিক্ষক'),fm),E=count(staff.filter(x=>x.type==='কর্মচারী'),fm);
 const card=(i,n,l)=>`<div><i>${i}</i><b>${n}</b>${l}</div>`,sv=n=>students?bn(n):'—';
 const groups={};st.forEach(x=>(groups[(x.division||'—')+'|'+(/^play$/i.test(x.className)?'প্লে':x.className||'—')]??=[]).push(x));
@@ -1023,7 +1060,7 @@ set('students',sv(S.t),'সক্রিয় শিক্ষার্থী');
 set('staff',bn(staff.length),`শিক্ষক ${bn(T.t)} (উপস্থিত ${bn(T.p)}) · কর্মচারী ${bn(E.t)} (উপস্থিত ${bn(E.p)})`);
 set('attendance',S.p+S.a+S.l?bn(Math.round(S.p/S.t*100))+'%':'—',S.p+S.a+S.l?`উপস্থিত ${bn(S.p)} · অনুপস্থিত ${bn(S.a)}`:'আজ হাজিরা নেওয়া হয়নি');
 set('fees','৳ '+bn(paid),'জমার হিসাব');
-box.innerHTML=`<div class="card" style="margin:18px 0"><h2>শ্রেণিভিত্তিক শিক্ষার্থী ও উপস্থিতি</h2><div class="table-wrap"><table class="student-table"><thead>${row('বিভাগ','শ্রেণি',null)}</thead><tbody>${Object.keys(groups).sort((a,b)=>pos(a)-pos(b)).map(k=>row(...k.split('|').map(esc),count(groups[k],sm))).join('')||`<tr><td colspan="7">${students?'কোনো শিক্ষার্থী নেই।':'তথ্য লোড হচ্ছে…'}</td></tr>`}${st.length?row('<b>সর্বমোট</b>','',S):''}</tbody></table></div></div>`}
+box.innerHTML=`<div class="card" style="margin:18px 0"><h2>শ্রেণিভিত্তিক শিক্ষার্থী ও উপস্থিতি</h2><div class="table-wrap"><table class="student-table"><thead>${row('বিভাগ','শ্রেণি',null)}</thead><tbody>${Object.keys(groups).sort((a,b)=>pos(a)-pos(b)).map(k=>row(...k.split('|').map(esc),count(groups[k],sm))).join('')||`<tr><td colspan="7">${students?'কোনো শিক্ষার্থী নেই।':'তথ্য লোড হচ্ছে…'}</td></tr>`}${st.length?row('<b>সর্বমোট</b>','',S):''}</tbody></table></div></div>`;window.dashMore(st)}
 async function refresh(){draw();const api=window.studentFirestore;if(!api?.load)return false;try{students=(await api.load()).filter(x=>x.status!=='inactive');const all=read('madrasa_attendance_records_v1'),m=new Map(all.map(e=>[e.date+e.kind,e]));for(const c of await api.loadAtt()){const l=m.get(c.date+c.kind);if(!l||(c.updatedAt||'')>=(l.updatedAt||''))m.set(c.date+c.kind,c)}localStorage.setItem('madrasa_attendance_records_v1',JSON.stringify([...m.values()]))}catch(e){console.error(e)}draw();return !!students}
 let tries=0;const first=async()=>{if(!await refresh()&&++tries<20)setTimeout(first,3000)};first();
 document.addEventListener('click',e=>{if(e.target.closest('.nav,.switcher button'))setTimeout(refresh,800)});
