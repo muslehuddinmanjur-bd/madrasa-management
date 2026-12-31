@@ -2,7 +2,7 @@
 <html lang="bn">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>Education Management Platform — v3.7 Development Build</title>
+<title>Education Management Platform — v3.8 Development Build</title>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&family=Noto+Serif+Bengali:wght@600;700&display=swap" rel="stylesheet">
 <style>
@@ -384,7 +384,7 @@ tr.a-absent{background:#fff1f1}
    <label>ভর্তির তারিখ *<input id="st-admission-date" type="date" required></label>
    <label>শিক্ষাবর্ষ *<select id="st-year" required><option>২০২৭</option><option>২০২৬</option><option>২০২৮</option></select></label>
    <label>বিভাগ *<select id="st-division" required><option value="">বিভাগ নির্বাচন</option><option>কওমি</option><option>হিফজ</option><option>নূরানি</option><option>আলিয়া</option><option>ইবতেদায়ি</option><option>নাজেরা</option></select></label>
-   <label>জামাত / শ্রেণি *<input id="st-class" required maxlength="50" placeholder="যেমন: হিফজ ১ম বর্ষ / ৩য় শ্রেণি"></label>
+   <label>জামাত / শ্রেণি *<select id="st-class" required><option value="">আগে বিভাগ বাছুন</option></select></label>
    <label>আবাসন *<select id="st-residence" required><option value="">নির্বাচন করুন</option><option>আবাসিক</option><option>অনাবাসিক</option><option>ডে কেয়ার</option></select></label>
   </div>
   <h3 class="form-subtitle">অভিভাবকের তথ্য</h3>
@@ -465,7 +465,7 @@ tr.a-absent{background:#fff1f1}
 .editor-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:13px}.editor-grid .wide{grid-column:1/-1}.editor-stack{display:grid;gap:10px}.card label{display:grid;gap:5px;font-size:13px;font-weight:600;color:#4d5b76}.card input,.card textarea{width:100%;border:1px solid #dfe4ef;border-radius:9px;padding:10px 11px;background:#fbfcff;color:#1b2944;outline:none}.card input:focus,.card textarea:focus{border-color:#6683e7;box-shadow:0 0 0 3px #3156d315}.row-actions{display:flex;align-items:center;gap:10px;flex-wrap:wrap}@media(max-width:650px){.editor-grid{grid-template-columns:1fr}.editor-grid .wide{grid-column:auto}}
 </style>
 
-<div class="footnote">শিক্ষা প্রতিষ্ঠান ম্যানেজমেন্ট প্ল্যাটফর্ম · Education Management Platform v3.7 Development Build</div>
+<div class="footnote">শিক্ষা প্রতিষ্ঠান ম্যানেজমেন্ট প্ল্যাটফর্ম · Education Management Platform v3.8 Development Build</div>
 </main></div></div><div id="toast" style="position:fixed;bottom:82px;left:50%;transform:translateX(-50%);background:#172522;color:white;padding:10px 16px;border-radius:9px;display:none;z-index:20;font-size:13px">এটি প্রিভিউ—এই কাজটি এখনো সংযুক্ত করা হয়নি।</div>
 <script>
 function togglePublic(){document.body.classList.toggle('public-mode');document.getElementById('view-toggle').textContent=document.body.classList.contains('public-mode')?'▦ ম্যানেজমেন্ট দেখুন':'🌐 ওয়েবসাইট দেখুন';window.scrollTo({top:0,behavior:'smooth'});}
@@ -963,7 +963,7 @@ try{const d=await window.studentFirestore.loadFiles(b.dataset.id);box.innerHTML=
 <script>document.querySelectorAll('.top .logo,.pub-logo').forEach(e=>{e.classList.add('has-img');e.innerHTML='<img src="'+window.MARK+'" alt="মাদরাসার লোগো">'})</script>
 <script id="kv-sync">
 (()=>{
-const KEYS=['madrasa_staff_records_v1',...['exams','routine','marks','notices','inst','users','years'].map(k=>'edu_x_'+k)];
+const KEYS=['madrasa_staff_records_v1',...['exams','routine','marks','notices','inst','users','years','structure'].map(k=>'edu_x_'+k)];
 const read=k=>JSON.parse(localStorage.getItem(k)||'[]'),idOf=x=>x.id||[x.exam,x.student,x.subject].join('|');
 window.kvPush=async k=>{localStorage.setItem('dirty_'+k,'1');try{await window.studentFirestore.saveKV(k,localStorage.getItem(k));localStorage.removeItem('dirty_'+k);localStorage.setItem('synced_'+k,'1')}catch(e){console.error(e)}};
 async function pull(){const api=window.studentFirestore;if(!api?.loadKV)return;try{const c=await api.loadKV();for(const k of KEYS){if(localStorage.getItem('dirty_'+k)){await kvPush(k);continue}if(c[k]===undefined){if(read(k).length)await kvPush(k);continue}
@@ -972,6 +972,34 @@ document.addEventListener('click',e=>{if(e.target.closest('.nav'))pull()});setTi
 const $=i=>document.getElementById(i),esc=v=>String(v??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
 $('staff-file').onchange=async e=>{const f=e.target.files[0];if(!f)return;const img=new Image();img.src=URL.createObjectURL(f);await img.decode();const c=document.createElement('canvas'),r=Math.min(1,200/Math.max(img.width,img.height));c.width=img.width*r;c.height=img.height*r;c.getContext('2d').drawImage(img,0,0,c.width,c.height);$('staff-photo').value=c.toDataURL('image/jpeg',.7)};
 document.addEventListener('click',e=>{const b=e.target.closest('[data-card]');if(!b)return;const x=read(KEYS[0]).find(v=>v.id===b.dataset.card),w=window.open('','_blank');if(!x||!w)return;w.document.write(`<meta charset="utf-8"><style>body{font-family:serif;text-align:center}*{-webkit-print-color-adjust:exact;print-color-adjust:exact}.c{width:54mm;height:86mm;border:2px solid #1b4d2e;border-radius:4mm;overflow:hidden;margin:auto}.t{background:#1b4d2e;color:#fff;padding:2mm;font-size:12px}.p{width:25mm;height:30mm;object-fit:cover;border:1px solid #1b4d2e;margin-top:2mm}p{margin:1mm;font-size:12px}</style><div class="c"><div class="t">মাদরাসাতুন নুজুম আল ইসলামিয়্যাহ</div><img src="${window.MARK}" style="height:12mm"><br>${x.photo?`<img class="p" src="${esc(x.photo)}">`:''}<p><b>${esc(x.name)}</b></p><p>${esc(x.role)}</p><p>আইডি: ${esc(x.id)}</p><p>মোবাইল: ${esc(x.phone)}</p></div>`);w.document.close();setTimeout(()=>w.print(),500)});
+})();
+</script>
+<style>.cls{display:inline-flex;gap:6px;align-items:center;background:#edf7f0;border:1px solid #9bb8a5;border-radius:20px;padding:7px 12px;margin:4px;color:#1b4d2e}.cls button{border:0;background:none;color:#b91c1c;cursor:pointer}.dept{margin:14px 0;border-left:5px solid #1b4d2e}</style>
+<script id="structure-module">
+(()=>{
+const $=i=>document.getElementById(i),KEY='edu_x_structure',esc=v=>String(v??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+const range=a=>'১ম,২য়,৩য়,৪র্থ,৫ম,৬ষ্ঠ,৭ম,৮ম,৯ম,১০ম'.split(',').slice(a-1);
+const DEF=[{id:'নূরানি',c:['প্লে','নার্সারি',...range(1).slice(0,3)]},{id:'নাজেরা',c:['নাজেরা']},{id:'হিফজ',c:['হিফজ']},{id:'কিতাব',c:range(4)},{id:'আলিয়া',c:range(1)},{id:'কওমি',c:['তাইসির','মিজান','নাহবেমীর','হেদায়াতুন্নাহু','কাফিয়া','শরহে জামী','শরহে বেকায়া','জালালাইন','মিশকাত','দাওরায়ে হাদীস']}];
+const get=()=>{try{const v=JSON.parse(localStorage.getItem(KEY));if(v?.length)return v}catch(e){}return DEF.map(d=>({id:d.id,c:[...d.c]}))};
+const put=v=>{localStorage.setItem(KEY,JSON.stringify(v));window.kvPush?.(KEY);fill();draw()};
+const opt=(sel,v)=>{if(v&&![...sel.options].some(o=>o.value===v))sel.add(new Option(v,v))};
+const dv=$('st-division'),cl=$('st-class'),proto=Object.getOwnPropertyDescriptor(HTMLSelectElement.prototype,'value');
+function classes(){const keep=proto.get.call(cl),d=get().find(x=>x.id===proto.get.call(dv));cl.innerHTML=`<option value="">${d?'শ্রেণি বাছুন':'আগে বিভাগ বাছুন'}</option>`+(d?.c||[]).map(x=>`<option>${esc(x)}</option>`).join('');if(d?.c.includes(keep))proto.set.call(cl,keep)}
+for(const el of [dv,cl])Object.defineProperty(el,'value',{get(){return proto.get.call(el)},set(v){opt(el,v);proto.set.call(el,v);if(el===dv)classes()}});
+dv.addEventListener('change',classes);
+function fill(){const names=get().map(d=>d.id);const k=proto.get.call(dv);dv.innerHTML='<option value="">বিভাগ নির্বাচন</option>'+names.map(x=>`<option>${esc(x)}</option>`).join('');if(k){opt(dv,k);proto.set.call(dv,k)}classes();
+document.querySelectorAll('select').forEach(s=>{if(s!==dv&&s.options[0]?.text==='সব বিভাগ')names.forEach(n=>opt(s,n))})}
+const sec=[...document.querySelectorAll('[id^="page-"]')].find(x=>x.textContent.includes('নতুন বিভাগ / জামাত'));
+[...sec.children].forEach(x=>x.style.display='none');
+const box=document.createElement('div');sec.appendChild(box);let count={};
+function draw(){box.innerHTML='<h1>বিভাগ ও শ্রেণি</h1><p class="muted">এখানকার তালিকাই ভর্তি ফরমে আসবে।</p><button class="btn" data-newd type="button">＋ নতুন বিভাগ</button>'+get().map((d,i)=>`<div class="card dept"><h3>${esc(d.id)} বিভাগ <button class="mini-action" data-newc="${i}">＋ শ্রেণি</button> <button class="mini-action danger" data-deld="${i}">বিভাগ মুছুন</button></h3>${d.c.map((c,j)=>`<span class="cls">${esc(c)}${count[d.id+'|'+c]?' · '+count[d.id+'|'+c]+' জন':''}<button type="button" aria-label="মুছুন" data-delc="${i},${j}">✕</button></span>`).join('')||'এখনো কোনো শ্রেণি নেই।'}</div>`).join('')}
+box.onclick=e=>{const b=e.target.closest('button');if(!b)return;const v=get(),q=b.dataset;
+if('newd' in q){const n=prompt('বিভাগের নাম')?.trim();if(n&&!v.some(d=>d.id===n))put([...v,{id:n,c:[]}])}
+else if(q.newc){const n=prompt('শ্রেণি / জামাতের নাম')?.trim();if(n&&!v[q.newc].c.includes(n)){v[q.newc].c.push(n);put(v)}}
+else if(q.delc){const [i,j]=q.delc.split(',');if(confirm(v[i].c[j]+' মুছবেন?')){v[i].c.splice(j,1);put(v)}}
+else if(q.deld&&confirm(v[q.deld].id+' বিভাগ মুছবেন?')){v.splice(q.deld,1);put(v)}};
+document.addEventListener('click',e=>{if(!e.target.closest('.nav'))return;setTimeout(async()=>{fill();try{count={};(await window.studentFirestore.load()).filter(x=>x.status!=='inactive').forEach(x=>{const k=x.division+'|'+x.className;count[k]=(count[k]||0)+1})}catch(e){}draw()},1500)});
+fill();draw();
 })();
 </script>
 </body></html>
