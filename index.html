@@ -2,7 +2,7 @@
 <html lang="bn">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>Education Management Platform — v3.9 Development Build</title>
+<title>Education Management Platform — v4.0 Development Build</title>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&family=Noto+Serif+Bengali:wght@600;700&display=swap" rel="stylesheet">
 <style>
@@ -465,7 +465,7 @@ tr.a-absent{background:#fff1f1}
 .editor-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:13px}.editor-grid .wide{grid-column:1/-1}.editor-stack{display:grid;gap:10px}.card label{display:grid;gap:5px;font-size:13px;font-weight:600;color:#4d5b76}.card input,.card textarea{width:100%;border:1px solid #dfe4ef;border-radius:9px;padding:10px 11px;background:#fbfcff;color:#1b2944;outline:none}.card input:focus,.card textarea:focus{border-color:#6683e7;box-shadow:0 0 0 3px #3156d315}.row-actions{display:flex;align-items:center;gap:10px;flex-wrap:wrap}@media(max-width:650px){.editor-grid{grid-template-columns:1fr}.editor-grid .wide{grid-column:auto}}
 </style>
 
-<div class="footnote">শিক্ষা প্রতিষ্ঠান ম্যানেজমেন্ট প্ল্যাটফর্ম · Education Management Platform v3.9 Development Build</div>
+<div class="footnote">শিক্ষা প্রতিষ্ঠান ম্যানেজমেন্ট প্ল্যাটফর্ম · Education Management Platform v4.0 Development Build</div>
 </main></div></div><div id="toast" style="position:fixed;bottom:82px;left:50%;transform:translateX(-50%);background:#172522;color:white;padding:10px 16px;border-radius:9px;display:none;z-index:20;font-size:13px">এটি প্রিভিউ—এই কাজটি এখনো সংযুক্ত করা হয়নি।</div>
 <script>
 function togglePublic(){document.body.classList.toggle('public-mode');document.getElementById('view-toggle').textContent=document.body.classList.contains('public-mode')?'▦ ম্যানেজমেন্ট দেখুন':'🌐 ওয়েবসাইট দেখুন';window.scrollTo({top:0,behavior:'smooth'});}
@@ -1002,27 +1002,31 @@ document.addEventListener('click',e=>{if(!e.target.closest('.nav'))return;setTim
 fill();draw();
 })();
 </script>
-<style>#dash-live h3{border-left:5px solid #1b4d2e;padding-left:10px}.dg{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:14px}.dg div{background:#fff;border-radius:16px;padding:16px;text-align:center;box-shadow:0 6px 20px #2339}.dg i{display:block;font-size:30px;font-style:normal}.dg b{display:block;font-size:24px;color:#c62828}
-#dash-live table{width:100%;border-collapse:collapse;background:#fff}#dash-live th{background:#1b4d2e;color:#fff}#dash-live td,#dash-live th{border:1px solid #dfe8e2;padding:8px;text-align:center}</style>
 <script id="dash-module">
 (()=>{
 const esc=v=>String(v??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';'),bn=n=>Number(n).toLocaleString('bn-BD');
 const read=k=>{try{return JSON.parse(localStorage.getItem(k))||[]}catch(e){return []}};
 const page=document.getElementById('page-dashboard'),box=document.createElement('section');box.id='dash-live';
-const h=page.querySelector('.heading');h?h.after(box):page.prepend(box);
+page.querySelector('.overview-kpis').after(box);
 let students=null;
 function draw(){const today=new Date().toLocaleDateString('en-CA'),att=read('madrasa_attendance_records_v1'),marks=k=>att.find(e=>e.date===today&&e.kind===k)?.marks||{};
 const count=(list,m)=>({t:list.length,p:list.filter(x=>['present','late'].includes(m[x.id])).length,a:list.filter(x=>m[x.id]==='absent').length,l:list.filter(x=>m[x.id]==='leave').length});
 const sm=marks('student'),fm=marks('staff'),staff=read('madrasa_staff_records_v1').filter(x=>x.state==='সক্রিয়');
 const st=students||[],S=count(st,sm),T=count(staff.filter(x=>x.type==='শিক্ষক'),fm),E=count(staff.filter(x=>x.type==='কর্মচারী'),fm);
 const card=(i,n,l)=>`<div><i>${i}</i><b>${n}</b>${l}</div>`,sv=n=>students?bn(n):'—';
-const groups={};st.forEach(x=>(groups[(x.division||'—')+'|'+(x.className||'—')]??=[]).push(x));
+const groups={};st.forEach(x=>(groups[(x.division||'—')+'|'+(/^play$/i.test(x.className)?'প্লে':x.className||'—')]??=[]).push(x));
 const order=read('edu_x_structure').flatMap(d=>d.c.map(c=>d.id+'|'+c)),pos=k=>order.includes(k)?order.indexOf(k):999;
-const row=(a,b,c,tag='td')=>`<tr><${tag}>${a}</${tag}><${tag}>${b}</${tag}>${[c.t,c.p,c.a,c.l,c.t-c.p-c.a-c.l].map(n=>`<${tag}>${bn(n)}</${tag}>`).join('')}</tr>`;
-box.innerHTML=`<h3>আজকের উপস্থিতি (${today})</h3><div class="dg">${card('🎓',sv(S.p),'শিক্ষার্থী উপস্থিত')}${card('👳',bn(T.p),'শিক্ষক উপস্থিত')}${card('🧹',bn(E.p),'কর্মচারী উপস্থিত')}</div><h3>সামগ্রিক তথ্য</h3><div class="dg">${card('👥',sv(S.t),'মোট শিক্ষার্থী')}${card('📚',bn(T.t),'মোট শিক্ষক')}${card('🤝',bn(E.t),'মোট কর্মচারী')}</div><h3>শ্রেণিভিত্তিক শিক্ষার্থী ও উপস্থিতি</h3><div style="overflow-x:auto"><table><tr><th>বিভাগ</th><th>শ্রেণি</th><th>মোট</th><th>উপস্থিত</th><th>অনুপস্থিত</th><th>ছুটি</th><th>হাজিরা বাকি</th></tr>${Object.keys(groups).sort((a,b)=>pos(a)-pos(b)).map(k=>row(...k.split('|').map(esc),count(groups[k],sm))).join('')||`<tr><td colspan="7">${students?'কোনো শিক্ষার্থী নেই।':'তথ্য লোড হচ্ছে…'}</td></tr>`}${st.length?row('সর্বমোট','',S,'th'):''}</table></div>`}
+const row=(a,b,c)=>{const t=c?'td':'th',v=c?[c.t,c.p,c.a,c.l,c.t-c.p-c.a-c.l].map(bn):['মোট','উপস্থিত','অনুপস্থিত','ছুটি','হাজিরা বাকি'];return `<tr>${[a,b,...v].map(x=>`<${t}>${x}</${t}>`).join('')}</tr>`};
+const set=(c,v,t)=>{const e=page.querySelector('.stat-'+c);e.querySelector('.value').textContent=v;e.querySelector('.value').nextElementSibling.textContent=t};
+const month=today.slice(0,7),paid=read('madrasa_fee_payments_v1').filter(x=>x.date?.startsWith(month)).reduce((n,x)=>n+x.amount,0);
+set('students',sv(S.t),'সক্রিয় শিক্ষার্থী');
+set('staff',bn(staff.length),`শিক্ষক ${bn(T.t)} (উপস্থিত ${bn(T.p)}) · কর্মচারী ${bn(E.t)} (উপস্থিত ${bn(E.p)})`);
+set('attendance',S.p+S.a+S.l?bn(Math.round(S.p/S.t*100))+'%':'—',S.p+S.a+S.l?`উপস্থিত ${bn(S.p)} · অনুপস্থিত ${bn(S.a)}`:'আজ হাজিরা নেওয়া হয়নি');
+set('fees','৳ '+bn(paid),'জমার হিসাব');
+box.innerHTML=`<div class="card" style="margin:18px 0"><h2>শ্রেণিভিত্তিক শিক্ষার্থী ও উপস্থিতি</h2><div class="table-wrap"><table class="student-table"><thead>${row('বিভাগ','শ্রেণি',null)}</thead><tbody>${Object.keys(groups).sort((a,b)=>pos(a)-pos(b)).map(k=>row(...k.split('|').map(esc),count(groups[k],sm))).join('')||`<tr><td colspan="7">${students?'কোনো শিক্ষার্থী নেই।':'তথ্য লোড হচ্ছে…'}</td></tr>`}${st.length?row('<b>সর্বমোট</b>','',S):''}</tbody></table></div></div>`}
 async function refresh(){draw();const api=window.studentFirestore;if(!api?.load)return false;try{students=(await api.load()).filter(x=>x.status!=='inactive');const all=read('madrasa_attendance_records_v1'),m=new Map(all.map(e=>[e.date+e.kind,e]));for(const c of await api.loadAtt()){const l=m.get(c.date+c.kind);if(!l||(c.updatedAt||'')>=(l.updatedAt||''))m.set(c.date+c.kind,c)}localStorage.setItem('madrasa_attendance_records_v1',JSON.stringify([...m.values()]))}catch(e){console.error(e)}draw();return !!students}
 let tries=0;const first=async()=>{if(!await refresh()&&++tries<20)setTimeout(first,3000)};first();
-document.addEventListener('click',e=>{if(e.target.closest('.nav'))setTimeout(refresh,800)});
+document.addEventListener('click',e=>{if(e.target.closest('.nav,.switcher button'))setTimeout(refresh,800)});
 })();
 </script>
 </body></html>
