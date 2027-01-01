@@ -1057,14 +1057,14 @@ const st=students||[],S=count(st,sm),T=count(staff.filter(x=>x.type==='শিক
 const card=(i,n,l)=>`<div><i>${i}</i><b>${n}</b>${l}</div>`,sv=n=>students?bn(n):'—';
 const groups={};st.forEach(x=>(groups[(x.division||'—')+'|'+(/^play$/i.test(x.className)?'প্লে':x.className||'—')]??=[]).push(x));
 const order=read('edu_x_structure').flatMap(d=>d.c.map(c=>d.id+'|'+c)),pos=k=>order.includes(k)?order.indexOf(k):999;
-const row=(a,b,c)=>{const t=c?'td':'th',v=c?[...[c.t,c.p,c.a,c.l,c.t-c.p-c.a-c.l].map(bn),`<span class="rate">${bn(c.t?Math.round(c.p/c.t*100):0)}%</span>`]:['মোট','উপস্থিত','অনুপস্থিত','ছুটি','হাজিরা বাকি','হার'];return `<tr>${[a,b,...v].map(x=>`<${t}>${x}</${t}>`).join('')}</tr>`};
+const row=(a,b,c)=>{const t=c?'td':'th',v=c?[c.t,c.p,c.a,`<span class="rate">${bn(c.t?Math.round(c.p/c.t*100):0)}%</span>`].map(x=>typeof x==='number'?bn(x):x):['মোট','উপস্থিত','অনুপস্থিত','হার'];return `<tr>${[a,b,...v].map(x=>`<${t}>${x}</${t}>`).join('')}</tr>`};
 const set=(c,v,t)=>{const e=page.querySelector('.stat-'+c);e.querySelector('.value').textContent=v;e.querySelector('.value').nextElementSibling.textContent=t};
 const month=today.slice(0,7),paid=read('madrasa_fee_payments_v1').filter(x=>x.date?.startsWith(month)).reduce((n,x)=>n+x.amount,0);
 set('students',sv(S.t),'সক্রিয় শিক্ষার্থী');
 set('staff',bn(staff.length),`উপস্থিত ${bn(T.p+E.p)} • অনুপস্থিত ${bn(T.a+E.a)}`);
 set('attendance',S.p+S.a+S.l?bn(Math.round(S.p/S.t*100))+'%':'—',S.p+S.a+S.l?`উপস্থিত ${bn(S.p)} · অনুপস্থিত ${bn(S.a)}`:'আজ হাজিরা নেওয়া হয়নি');
 set('fees','৳ '+bn(paid),'জমার হিসাব');
-box.innerHTML=`<div class="card" style="margin:18px 0"><h2>শ্রেণিভিত্তিক শিক্ষার্থী ও উপস্থিতি</h2><div class="table-wrap"><table class="student-table"><thead>${row('বিভাগ','শ্রেণি',null)}</thead><tbody>${Object.keys(groups).sort((a,b)=>pos(a)-pos(b)).map(k=>row(...k.split('|').map(esc),count(groups[k],sm))).join('')||`<tr><td colspan="8">${students?'কোনো শিক্ষার্থী নেই।':'তথ্য লোড হচ্ছে…'}</td></tr>`}${st.length?row('<b>সর্বমোট</b>','',S):''}</tbody></table></div></div>`;window.dashMore(st)}
+box.innerHTML=`<div class="card" style="margin:18px 0"><h2>শ্রেণিভিত্তিক শিক্ষার্থী ও উপস্থিতি</h2><div class="table-wrap"><table class="dash-attendance-table"><thead>${row('বিভাগ','শ্রেণি',null)}</thead><tbody>${Object.keys(groups).sort((a,b)=>pos(a)-pos(b)).map(k=>row(...k.split('|').map(esc),count(groups[k],sm))).join('')||`<tr><td colspan="6">${students?'কোনো শিক্ষার্থী নেই।':'তথ্য লোড হচ্ছে…'}</td></tr>`}${st.length?row('<b>সর্বমোট</b>','',S):''}</tbody></table></div></div>`;window.dashMore(st)}
 window.dashRefresh=draw;async function refresh(){draw();const api=window.studentFirestore;if(!api?.load)return false;try{students=(await api.load()).filter(x=>x.status!=='inactive');const all=read('madrasa_attendance_records_v1'),m=new Map(all.map(e=>[e.date+e.kind,e]));for(const c of await api.loadAtt()){const l=m.get(c.date+c.kind);if(!l||(c.updatedAt||'')>=(l.updatedAt||''))m.set(c.date+c.kind,c)}localStorage.setItem('madrasa_attendance_records_v1',JSON.stringify([...m.values()]))}catch(e){console.error(e)}draw();return !!students}
 let tries=0;const first=async()=>{if(!await refresh()&&++tries<20)setTimeout(first,3000)};first();
 document.addEventListener('click',e=>{if(e.target.closest('.nav,.switcher button'))setTimeout(refresh,800)});
@@ -1125,7 +1125,7 @@ body.on-dash .demo,#page-dashboard .heading,#page-dashboard .d-foot+*,#page-dash
 .k-ic{position:absolute;right:18px;top:18px;width:40px;height:40px;border-radius:12px;display:grid;place-items:center;font-size:18px}
 #page-dashboard .quick button{display:flex;flex-direction:row;align-items:center;gap:12px;padding:14px}
 .q-ic{width:40px;height:40px;border-radius:12px;display:grid;place-items:center;color:#fff;font-size:17px}
-#page-dashboard #dash-live h2{font-size:17px;margin:0}#page-dashboard #dash-live th:nth-child(6),#page-dashboard #dash-live th:nth-child(7),#page-dashboard #dash-live td:nth-child(6),#page-dashboard #dash-live td:nth-child(7){display:none}
+#page-dashboard #dash-live h2{font-size:17px;margin:0}
 #page-dashboard #dash-live tbody td:nth-child(4){color:#059669;font-weight:700}#page-dashboard #dash-live tbody td:nth-child(5){color:#e11d48}
 #page-dashboard .progress-track{height:10px}#page-dashboard .d-two .btn{width:100%;background:#0d9488;margin-top:18px}
 .d-two{align-items:stretch}.d-half{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin-bottom:16px}
@@ -1259,4 +1259,28 @@ tip.style.left=Math.min(e.clientX+12,innerWidth-tip.offsetWidth-8)+'px';tip.styl
 document.addEventListener('pointermove',show);document.addEventListener('pointerdown',show);addEventListener('scroll',()=>tip.hidden=true,{passive:true});
 })();
 </script>
+
+<style id="dashboard-attendance-mobile-fix">
+#page-dashboard #dash-live .table-wrap{width:100%;min-width:0;overflow-x:visible}
+#page-dashboard #dash-live .dash-attendance-table{width:100%;min-width:0;border-collapse:collapse;table-layout:fixed}
+#page-dashboard #dash-live .dash-attendance-table th,#page-dashboard #dash-live .dash-attendance-table td{padding:10px 8px;white-space:normal;overflow-wrap:anywhere}
+#page-dashboard #dash-live .dash-attendance-table th:nth-child(n+3),#page-dashboard #dash-live .dash-attendance-table td:nth-child(n+3){text-align:center}
+@media(max-width:680px){
+  #page-dashboard #dash-live .table-wrap{overflow:visible}
+  #page-dashboard #dash-live .dash-attendance-table{display:block;width:100%;border:0}
+  #page-dashboard #dash-live .dash-attendance-table thead{display:none}
+  #page-dashboard #dash-live .dash-attendance-table tbody{display:block;width:100%}
+  #page-dashboard #dash-live .dash-attendance-table tr{display:block;width:100%;margin:0 0 10px;padding:9px 12px;background:#fff;border:1px solid #e2e8f0;border-radius:12px;box-shadow:0 2px 7px rgba(20,40,70,.045)}
+  #page-dashboard #dash-live .dash-attendance-table td{display:flex;align-items:center;justify-content:space-between;gap:12px;width:100%;padding:8px 1px;border:0;border-bottom:1px solid #edf1f5;text-align:right;font-size:13px;line-height:1.4}
+  #page-dashboard #dash-live .dash-attendance-table td:last-child{border-bottom:0}
+  #page-dashboard #dash-live .dash-attendance-table td::before{flex:0 0 42%;text-align:left;color:#64748b;font-size:12px;font-weight:600}
+  #page-dashboard #dash-live .dash-attendance-table td:nth-child(1)::before{content:"বিভাগ"}
+  #page-dashboard #dash-live .dash-attendance-table td:nth-child(2)::before{content:"শ্রেণি"}
+  #page-dashboard #dash-live .dash-attendance-table td:nth-child(3)::before{content:"মোট শিক্ষার্থী"}
+  #page-dashboard #dash-live .dash-attendance-table td:nth-child(4)::before{content:"উপস্থিত"}
+  #page-dashboard #dash-live .dash-attendance-table td:nth-child(5)::before{content:"অনুপস্থিত"}
+  #page-dashboard #dash-live .dash-attendance-table td:nth-child(6)::before{content:"উপস্থিতির হার"}
+  #page-dashboard #dash-live .dash-attendance-table tr:last-child{background:#eef6f5;font-weight:700}
+}
+</style>
 </body></html>
