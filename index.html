@@ -2,7 +2,7 @@
 <html lang="bn">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>Education Management Platform — v5.1 Development Build</title>
+<title>Education Management Platform — v5.2 Development Build</title>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&family=Noto+Serif+Bengali:wght@600;700&display=swap" rel="stylesheet">
 <style>
@@ -465,7 +465,7 @@ tr.a-absent{background:#fff1f1}
 .editor-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:13px}.editor-grid .wide{grid-column:1/-1}.editor-stack{display:grid;gap:10px}.card label{display:grid;gap:5px;font-size:13px;font-weight:600;color:#4d5b76}.card input,.card textarea{width:100%;border:1px solid #dfe4ef;border-radius:9px;padding:10px 11px;background:#fbfcff;color:#1b2944;outline:none}.card input:focus,.card textarea:focus{border-color:#6683e7;box-shadow:0 0 0 3px #3156d315}.row-actions{display:flex;align-items:center;gap:10px;flex-wrap:wrap}@media(max-width:650px){.editor-grid{grid-template-columns:1fr}.editor-grid .wide{grid-column:auto}}
 </style>
 
-<div class="footnote">শিক্ষা প্রতিষ্ঠান ম্যানেজমেন্ট প্ল্যাটফর্ম · Education Management Platform v5.1 Development Build</div>
+<div class="footnote">শিক্ষা প্রতিষ্ঠান ম্যানেজমেন্ট প্ল্যাটফর্ম · Education Management Platform v5.2 Development Build</div>
 </main></div></div><div id="toast" style="position:fixed;bottom:82px;left:50%;transform:translateX(-50%);background:#172522;color:white;padding:10px 16px;border-radius:9px;display:none;z-index:20;font-size:13px">এটি প্রিভিউ—এই কাজটি এখনো সংযুক্ত করা হয়নি।</div>
 <script>
 function togglePublic(){document.body.classList.toggle('public-mode');document.getElementById('view-toggle').textContent=document.body.classList.contains('public-mode')?'▦ ম্যানেজমেন্ট দেখুন':'🌐 ওয়েবসাইট দেখুন';window.scrollTo({top:0,behavior:'smooth'});}
@@ -967,7 +967,7 @@ const KEYS=['madrasa_staff_records_v1',...['exams','routine','marks','notices','
 const read=k=>JSON.parse(localStorage.getItem(k)||'[]'),idOf=x=>x.id||[x.exam,x.student,x.subject].join('|');
 window.kvPush=async k=>{localStorage.setItem('dirty_'+k,'1');try{await window.studentFirestore.saveKV(k,localStorage.getItem(k));localStorage.removeItem('dirty_'+k);localStorage.setItem('synced_'+k,'1')}catch(e){console.error(e)}};
 async function pull(){const api=window.studentFirestore;if(!api?.loadKV)return;try{const c=await api.loadKV();for(const k of KEYS){if(localStorage.getItem('dirty_'+k)){await kvPush(k);continue}if(c[k]===undefined){if(read(k).length)await kvPush(k);continue}
-if(!localStorage.getItem('synced_'+k)&&read(k).length){const m=new Map([...read(k),...JSON.parse(c[k])].map(x=>[idOf(x),x]));localStorage.setItem(k,JSON.stringify([...m.values()]));await kvPush(k)}else{localStorage.setItem(k,c[k]);localStorage.setItem('synced_'+k,'1')}}window.staffReload()}catch(e){console.error(e)}}
+if(!localStorage.getItem('synced_'+k)&&read(k).length){const m=new Map([...read(k),...JSON.parse(c[k])].map(x=>[idOf(x),x]));localStorage.setItem(k,JSON.stringify([...m.values()]));await kvPush(k)}else{localStorage.setItem(k,c[k]);localStorage.setItem('synced_'+k,'1')}}window.staffReload();window.dashRefresh?.()}catch(e){console.error(e)}}
 document.addEventListener('click',e=>{if(e.target.closest('.nav'))pull()});setTimeout(pull,4000);
 const $=i=>document.getElementById(i),esc=v=>String(v??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
 $('staff-file').onchange=async e=>{const f=e.target.files[0];if(!f)return;const img=new Image();img.src=URL.createObjectURL(f);await img.decode();const c=document.createElement('canvas'),r=Math.min(1,200/Math.max(img.width,img.height));c.width=img.width*r;c.height=img.height*r;c.getContext('2d').drawImage(img,0,0,c.width,c.height);$('staff-photo').value=c.toDataURL('image/jpeg',.7)};
@@ -1007,7 +1007,7 @@ fill();draw();
 const $=i=>document.getElementById(i),q=s=>document.querySelector(s),page=$('page-dashboard'),bn=n=>Number(n).toLocaleString('bn-BD'),tk=n=>'৳ '+bn(n),esc=v=>String(v??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
 const read=k=>{try{return JSON.parse(localStorage.getItem(k))||[]}catch(e){return []}},day=d=>d.toLocaleDateString('en-CA');
 const card=t=>[...page.querySelectorAll('.chart-card')].find(c=>c.querySelector('h3')?.textContent.normalize('NFD')===t.normalize('NFD'));
-const C=['#4774e6','#1ca879','#f0ad43','#9870df','#e2657a','#3bb3c3'];
+const C=['#2563eb','#10b981','#f59e0b','#9870df','#e2657a','#3bb3c3'];
 const bar=(l,v,p,c)=>`<div class="mini-row"><span>${l}</span><strong>${v}</strong></div><div class="progress-track"><div class="progress-fill" style="width:${p}%;background:${c}"></div></div>`;
 const chart=(labels,sets,W=620,top)=>{const max=top||Math.max(1000,...sets.flatMap(x=>x.v))*1.1,w=(W-60)/labels.length,bw=Math.min(34,w/(sets.length+1));return [0,.25,.5,.75,1].map(f=>`<line x1="52" x2="${W-6}" y1="${195-f*175}" y2="${195-f*175}" stroke="#eef2f7"/><text x="46" y="${199-f*175}" text-anchor="end" font-size="11" fill="#94a3b8">${top?bn(f*100)+'%':'৳ '+(max<5000?bn(Math.round(max*f)):bn(Math.round(max*f/1000))+'k')}</text>`).join('')+labels.map((l,i)=>{const x0=54+i*w+(w-bw*sets.length-(sets.length-1)*8)/2;return sets.map((x,j)=>{const h=x.v[i]/max*175;return `<rect x="${x0+j*(bw+8)}" y="${195-h}" width="${bw}" height="${h}" rx="5" fill="${top&&i===labels.length-1?'#0d9488':x.c}"><title>${x.v[i]}</title></rect>`}).join('')+`<text x="${54+i*w+w/2}" y="215" text-anchor="middle" font-size="11" fill="#64748b">${l}</text>`}).join('')};
 const fin=card('মাসিক আয় ও ব্যয়'),range=$('financeRange').cloneNode(true),month=$('financeMonth').cloneNode(true);range.value=$('financeRange').value;$('financeRange').replaceWith(range);$('financeMonth').replaceWith(month);
@@ -1025,7 +1025,7 @@ add.onclick=expenses;
 window.dashMore=st=>{const att=read('madrasa_attendance_records_v1').filter(e=>e.kind==='student'),pays=read('madrasa_fee_payments_v1'),today=day(new Date()),month0=today.slice(0,7);finance();
 const t=page.querySelector('svg.chart-svg:not(#financeChart)').closest('.chart-card'),ds=Array.from({length:7},(_,i)=>{const d=new Date();d.setDate(d.getDate()-6+i);return day(d)}),rate=ds.map(d=>{const v=Object.values(att.find(e=>e.date===d)?.marks||{});return v.length?Math.round(v.filter(x=>x==='present'||x==='late').length/v.length*100):0});
 t.querySelector('svg').innerHTML=chart(ds.map(d=>new Date(d+'T12:00').toLocaleDateString('bn-BD',{day:'numeric',month:'short'})),[{v:rate,c:'#3b82f6'}],620,100);t.querySelector('.chart-legend').innerHTML=`আজ: <b>${bn(rate[6])}%</b>`;
-const g={};st.forEach(x=>g[x.division||'—']=(g[x.division||'—']||0)+1);const dc=card('বিভাগভিত্তিক শিক্ষার্থী');dc.querySelector('.chart-chip').textContent='মোট '+bn(st.length);const R=2*Math.PI*57;let off=0;const rows=Object.entries(g),ring=rows.map(([k,v],i)=>{const len=v/st.length*R,c=`<circle cx="80" cy="80" r="57" fill="none" stroke="${C[i%6]}" stroke-width="19" stroke-dasharray="${len} ${R}" stroke-dashoffset="${-off}" transform="rotate(-90 80 80)"/>`;off+=len;return c}).join('');
+const g={};st.forEach(x=>g[x.division||'—']=(g[x.division||'—']||0)+1);const dc=page.querySelector('.donut-wrap').closest('.chart-card');dc.querySelector('.chart-chip').textContent='মোট '+bn(st.length);const R=2*Math.PI*57;let off=0;const rows=Object.entries(g),ring=rows.map(([k,v],i)=>{const len=v/st.length*R,c=`<circle cx="80" cy="80" r="57" fill="none" stroke="${C[i%6]}" stroke-width="19" stroke-dasharray="${len} ${R}" stroke-dashoffset="${-off}" transform="rotate(-90 80 80)"/>`;off+=len;return c}).join('');
 dc.querySelector('.donut-wrap').innerHTML=`<svg class="donut" viewBox="0 0 160 160" role="img" aria-label="বিভাগভিত্তিক শিক্ষার্থীর ডোনাট চার্ট"><circle cx="80" cy="80" r="57" fill="none" stroke="#eef1f6" stroke-width="19"/>${ring}<text x="80" y="77" text-anchor="middle" font-size="24" font-weight="700">${bn(st.length)}</text><text x="80" y="97" text-anchor="middle" font-size="11" fill="#748099">শিক্ষার্থী</text></svg><div class="legend-list">${rows.map(([k,v],i)=>`<div class="legend-row"><span><i class="legend-dot" style="background:${C[i%6]}"></i>${esc(k)}</span><b>${bn(v)}</b></div>`).join('')||'তথ্য নেই।'}</div>`;
 const res=$('d-res')||card('আবাসনভিত্তিক শিক্ষার্থী').querySelector('.mini-summary');res.innerHTML=['আবাসিক','অনাবাসিক','ডে কেয়ার'].map((k,i)=>{const n=st.filter(x=>String(x.residence).normalize('NFD')===k.normalize('NFD')).length;return bar(k,bn(n)+' জন',st.length?n/st.length*100:0,C[i])}).join('');
 const fs=read('madrasa_fee_structures_v1').filter(x=>!x.deleted&&x.effective<=month0).sort((a,b)=>b.effective.localeCompare(a.effective)),due=st.reduce((a,s)=>a+(fs.find(f=>f.residence===s.residence)?.amount||0),0),got=pays.filter(x=>x.month===month0).reduce((a,x)=>a+x.amount,0),pc=due?Math.min(100,Math.round(got/due*100)):0,fc=card('ফি আদায়ের অগ্রগতি');fc.querySelectorAll('.progress-item').forEach(e=>e.remove());fc.querySelector('.mini-summary').innerHTML=bar('মোট নির্ধারিত ফি',tk(due),due?100:0,C[0])+bar(`আদায় হয়েছে (${bn(pc)}%)`,tk(got),pc,'#10b981')+bar(`বকেয়া রয়েছে (${bn(due?100-pc:0)}%)`,tk(Math.max(0,due-got)),due?100-pc:0,'#f59e0b');
@@ -1037,7 +1037,7 @@ $('dash-more-note');page.querySelectorAll('div').forEach(d=>{if(d.children.lengt
 const then=(page,fn)=>()=>setTimeout(fn,150);
 const act={students:()=>$('add-student-btn').click(),attendance:()=>$('att-load').click(),fees:()=>$('fee-add-payment').click(),exams:()=>document.querySelectorAll('#page-exams .module')[2].click()};
 page.querySelectorAll('.quick button').forEach(b=>b.addEventListener('click',then(b.dataset.page,act[b.dataset.page])));
-Object.entries({students:'students',staff:'staff',attendance:'attendance',fees:'fees'}).forEach(([c,pg])=>{const e=page.querySelector('.stat-'+c);e.style.cursor='pointer';e.tabIndex=0;e.onclick=()=>openPage(pg);e.onkeydown=ev=>{if(ev.key==='Enter')openPage(pg)}});
+Object.entries({students:'students',staff:'teachers',attendance:'attendance',fees:'fees'}).forEach(([c,pg])=>{const e=page.querySelector('.stat-'+c);e.style.cursor='pointer';e.tabIndex=0;e.onclick=()=>openPage(pg);e.onkeydown=ev=>{if(ev.key==='Enter')openPage(pg)}});
 })();
 </script>
 <script id="dash-module">
@@ -1058,11 +1058,11 @@ const row=(a,b,c)=>{const t=c?'td':'th',v=c?[...[c.t,c.p,c.a,c.l,c.t-c.p-c.a-c.l
 const set=(c,v,t)=>{const e=page.querySelector('.stat-'+c);e.querySelector('.value').textContent=v;e.querySelector('.value').nextElementSibling.textContent=t};
 const month=today.slice(0,7),paid=read('madrasa_fee_payments_v1').filter(x=>x.date?.startsWith(month)).reduce((n,x)=>n+x.amount,0);
 set('students',sv(S.t),'সক্রিয় শিক্ষার্থী');
-set('staff',bn(staff.length),`শিক্ষক ${bn(T.t)} (উপস্থিত ${bn(T.p)}) · কর্মচারী ${bn(E.t)} (উপস্থিত ${bn(E.p)})`);
+set('staff',bn(staff.length),`উপস্থিত ${bn(T.p+E.p)} • অনুপস্থিত ${bn(T.a+E.a)}`);
 set('attendance',S.p+S.a+S.l?bn(Math.round(S.p/S.t*100))+'%':'—',S.p+S.a+S.l?`উপস্থিত ${bn(S.p)} · অনুপস্থিত ${bn(S.a)}`:'আজ হাজিরা নেওয়া হয়নি');
 set('fees','৳ '+bn(paid),'জমার হিসাব');
 box.innerHTML=`<div class="card" style="margin:18px 0"><h2>শ্রেণিভিত্তিক শিক্ষার্থী ও উপস্থিতি</h2><div class="table-wrap"><table class="student-table"><thead>${row('বিভাগ','শ্রেণি',null)}</thead><tbody>${Object.keys(groups).sort((a,b)=>pos(a)-pos(b)).map(k=>row(...k.split('|').map(esc),count(groups[k],sm))).join('')||`<tr><td colspan="8">${students?'কোনো শিক্ষার্থী নেই।':'তথ্য লোড হচ্ছে…'}</td></tr>`}${st.length?row('<b>সর্বমোট</b>','',S):''}</tbody></table></div></div>`;window.dashMore(st)}
-async function refresh(){draw();const api=window.studentFirestore;if(!api?.load)return false;try{students=(await api.load()).filter(x=>x.status!=='inactive');const all=read('madrasa_attendance_records_v1'),m=new Map(all.map(e=>[e.date+e.kind,e]));for(const c of await api.loadAtt()){const l=m.get(c.date+c.kind);if(!l||(c.updatedAt||'')>=(l.updatedAt||''))m.set(c.date+c.kind,c)}localStorage.setItem('madrasa_attendance_records_v1',JSON.stringify([...m.values()]))}catch(e){console.error(e)}draw();return !!students}
+window.dashRefresh=draw;async function refresh(){draw();const api=window.studentFirestore;if(!api?.load)return false;try{students=(await api.load()).filter(x=>x.status!=='inactive');const all=read('madrasa_attendance_records_v1'),m=new Map(all.map(e=>[e.date+e.kind,e]));for(const c of await api.loadAtt()){const l=m.get(c.date+c.kind);if(!l||(c.updatedAt||'')>=(l.updatedAt||''))m.set(c.date+c.kind,c)}localStorage.setItem('madrasa_attendance_records_v1',JSON.stringify([...m.values()]))}catch(e){console.error(e)}draw();return !!students}
 let tries=0;const first=async()=>{if(!await refresh()&&++tries<20)setTimeout(first,3000)};first();
 document.addEventListener('click',e=>{if(e.target.closest('.nav,.switcher button'))setTimeout(refresh,800)});
 })();
@@ -1134,7 +1134,7 @@ body.on-dash .demo,#page-dashboard .heading,#page-dashboard .d-foot+*,#page-dash
 <script id="dash-exact-js">
 (()=>{
 const $=i=>document.getElementById(i),page=$('page-dashboard'),q=s=>page.querySelector(s),fa=n=>`<i class="fa-solid fa-${n}" aria-hidden="true"></i>`;
-const icons={dashboard:'table-columns',students:'user-graduate',staff:'chalkboard-user',classes:'layer-group',academic:'layer-group',attendance:'clipboard-check',fees:'bangladeshi-taka-sign',exams:'file-pen',notices:'bullhorn',institutions:'building-columns',website:'globe',settings:'gear'};
+const icons={dashboard:'table-columns',students:'user-graduate',teachers:'chalkboard-user',classes:'layer-group',academic:'layer-group',attendance:'clipboard-check',fees:'bangladeshi-taka-sign',exams:'file-pen',notices:'bullhorn',institutions:'building-columns',website:'globe',settings:'gear'};
 document.querySelectorAll('.nav[data-page]').forEach(n=>{const i=n.querySelector('.ic');if(i&&icons[n.dataset.page])i.innerHTML=fa(icons[n.dataset.page])});
 const title=document.createElement('div');title.className='d-title';document.querySelector('.top .brand').after(title);
 const sync=()=>{const a=document.querySelector('.page.show'),name=a?.id==='page-dashboard'?'ড্যাশবোর্ড':(a?.querySelector('h1')?.textContent||'');document.body.classList.toggle('on-dash',a===page);title.innerHTML=`<small>হোম / ${name}</small><b>${a===page?'প্রতিষ্ঠানের ড্যাশবোর্ড':name}</b>`};
@@ -1152,6 +1152,46 @@ fin.querySelector('#financeChart').insertAdjacentHTML('afterend','<p style="text
 q('.d-foot').textContent='© '+new Date().toLocaleDateString('bn-BD',{year:'numeric'})+' '+q('.d-foot').textContent;
 })();
 </script>
+<style id="dash-pixel">
+#page-dashboard .overview-kpis{gap:16px}#page-dashboard .overview-kpis>*{height:130px;padding:20px!important;background:#fff!important;overflow:hidden}
+#page-dashboard .overview-kpis .muted:first-child,#page-dashboard .overview-kpis .metric .muted{font-size:14px;color:#64748b;font-weight:500}
+#page-dashboard .overview-kpis .metric{margin:0}#page-dashboard .overview-kpis .value{font-size:30px;line-height:1.25;color:#0f172a!important;margin:0 0 10px}
+#page-dashboard .stat-attendance .value{color:#d97706!important}#page-dashboard .stat-fees .value{color:#0f766e!important}
+#page-dashboard .overview-kpis .value+div{font-size:12.5px;color:#475569;white-space:nowrap}#page-dashboard .overview-kpis .trend{display:none}
+#page-dashboard .stat-students .value+div,#page-dashboard .stat-fees .value+div{color:#059669}
+.stat-students .value+div::before{content:"✔ "}.stat-staff .value+div::before{content:"● ";color:#10b981}.stat-fees .value+div::before{content:"↗ "}
+#page-dashboard .quick button{height:70px;padding:0 14px}#page-dashboard .quick button b{font-size:14px;color:#1e293b}
+#page-dashboard .banner{border-radius:16px;min-height:134px}#page-dashboard .banner strong,#page-dashboard .banner h2,#page-dashboard .banner h3{font-size:24px}
+#page-dashboard .banner .tag{background:#ffffff26;border:1px solid #ffffff4d;border-radius:12px;padding:10px 18px;font-size:14px;color:#fff}
+.side .nav{height:44px;margin:0;padding:0 14px;display:flex;align-items:center;gap:12px;font-size:14px;color:#cbd5e1}.nav.active{color:#fff!important;border-radius:12px}
+.side-foot{border:0!important;border-top:1px solid #ffffff1a!important;border-radius:0!important;background:none!important;display:flex;justify-content:space-between;align-items:center;font-size:12px}.side-foot span{background:#10b98133;color:#6ee7b7;border-radius:20px;padding:2px 10px}
+@media(min-width:681px){.top .logo{border-radius:12px}}
+.top .btn{color:#334155;border:1px solid #e2e8f0;background:#fff;border-radius:12px}.top .btn i{color:#0d9488}.top .tag{background:#f0fdfa;color:#0f766e;border:1px solid #ccfbf1}.top .avatar{background:#fef3c7;color:#92400e}
+.bar-head i{margin-right:6px}#page-dashboard .d-two .mini-summary>.progress-track{margin-bottom:12px}
+.f-box{position:relative}.f-box>i{position:absolute;right:16px;top:50%;transform:translateY(-50%);font-size:20px;color:#3b82f6}.f-box:nth-child(2)>i{color:#f59e0b}.f-box:nth-child(3)>i{color:#059669}
+#page-dashboard .overview-kpis .k-ic{display:grid!important}
+#page-dashboard .d-half>.chart-card{position:relative}#page-dashboard .d-half .d-tabs{position:absolute;top:12px;right:16px;margin:0}#page-dashboard .d-half>.chart-card:first-child .chart-chip{display:none}
+#page-dashboard .chart-chip.pill{background:#ecfdf5;color:#047857;border:0;border-radius:20px;font-weight:700}
+</style>
+<script id="dash-pixel-js">
+(()=>{
+const $=i=>document.getElementById(i),page=$('page-dashboard'),fa=n=>`<i class="fa-solid fa-${n}" aria-hidden="true"></i>`;
+const foot=document.querySelector('.side-foot');if(foot)foot.innerHTML='প্রাতিষ্ঠানিক পোর্টাল <span>সংস্করণ ১.০</span>';
+const panel=page.querySelector('.banner .tag');if(panel)panel.innerHTML=fa('building-columns')+' প্রতিষ্ঠান প্যানেল';
+const date=page.querySelector('.banner small');if(date)date.innerHTML=fa('calendar-day')+' '+date.textContent;
+const h=page.querySelector('.d-two .card h2');if(h)h.insertAdjacentHTML('afterend','<p class="muted" style="margin:2px 0 10px">আজকের শ্রেণিভিত্তিক হাজিরার সারসংক্ষেপ</p>');
+const qt=page.querySelector('.quick').previousElementSibling.querySelector('h2,h3');if(qt)qt.innerHTML='<i class="fa-solid fa-bolt" style="color:#f59e0b"></i> দ্রুত কাজ';
+const web=[...document.querySelectorAll('.top .btn')].find(b=>b.textContent.includes('ওয়েবসাইট'));if(web)web.innerHTML=fa('globe')+' ওয়েবসাইট দেখুন';
+['arrow-down','arrow-up','piggy-bank'].forEach((n,i)=>page.querySelectorAll('.f-box')[i]?.insertAdjacentHTML('beforeend',fa(n)));
+const head=s=>page.querySelector(s).closest('.chart-card');
+const dh=head('.donut-wrap').querySelector('h3');dh.textContent='শিক্ষার্থীদের বণ্টন';if(dh.nextElementSibling)dh.nextElementSibling.textContent='বিভাগ ও আবাসনভিত্তিক';
+const chip=head('svg.chart-svg:not(#financeChart)').querySelector('.chart-chip');if(chip)chip.classList.add('pill');
+const old=window.dashMore;window.dashMore=st=>{old(st);
+const bars=page.querySelector('.d-two').lastElementChild.querySelectorAll('.mini-row span'),pc=bars[1]?.textContent.match(/\((.*)\)/)?.[1];if(pc)page.querySelector('.stat-fees .value+div').textContent='আদায়ের হার '+pc;
+const t=head('svg.chart-svg:not(#financeChart)'),now=t.querySelector('.chart-legend b');if(chip&&now){chip.textContent='আজ: '+now.textContent;t.querySelector('.chart-legend').style.display='none'}};
+})();
+</script>
+
 
 
 </body></html>
