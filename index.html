@@ -1281,4 +1281,17 @@ tip.style.left=Math.min(e.clientX+12,innerWidth-tip.offsetWidth-8)+'px';tip.styl
 document.addEventListener('pointermove',show);document.addEventListener('pointerdown',show);addEventListener('scroll',()=>tip.hidden=true,{passive:true});
 })();
 </script>
+
+<style id="dash-attendance-polish">
+/* শ্রেণিভিত্তিক শিক্ষার্থী ও উপস্থিতি: শিরোনাম ও সর্বমোট সারি */
+#page-dashboard #dash-live .card:has(>.table-wrap>table.dash-attendance-table)>h2{font-size:18px!important;line-height:1.5;font-weight:750!important;color:#172b4d}
+#page-dashboard #dash-live .dash-attendance-table tbody tr:last-child:has(td:first-child b){background:#eaf2ff!important;color:#183b70;font-weight:700}
+#page-dashboard #dash-live .dash-attendance-table tbody tr:last-child:has(td:first-child b) td{background:#eaf2ff!important;color:#183b70;font-weight:700;border-top:2px solid #8bb5f0;border-bottom:1px solid #c8dcfa}
+#page-dashboard #dash-live .dash-attendance-table tbody tr:last-child:has(td:first-child b) .rate{background:#d5e6ff;color:#174a8b}
+@media(max-width:680px){
+ #page-dashboard #dash-live .card:has(>.table-wrap>table.dash-attendance-table)>h2{font-size:17px!important;line-height:1.45}
+ #page-dashboard #dash-live .dash-attendance-table th,#page-dashboard #dash-live .dash-attendance-table td{font-size:11.5px!important;line-height:1.45;padding:9px 3px!important}
+ #page-dashboard #dash-live .dash-attendance-table tbody tr:last-child:has(td:first-child b) td{font-size:11.5px!important}
+}
+</style>
 </body></html>
