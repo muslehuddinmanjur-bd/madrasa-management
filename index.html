@@ -1133,6 +1133,28 @@ body.on-dash .demo,#page-dashboard .heading,#page-dashboard .d-foot+*,#page-dash
 #page-dashboard .donut{width:180px;height:180px}
 .f-box{border:1px solid #dbeafe;background:#eff6ff;border-radius:12px;padding:12px 14px;color:#1e40af}.f-box:nth-child(2){background:#fffbeb;border-color:#fef3c7;color:#92400e}.f-box:nth-child(3){background:#ecfdf5;border-color:#d1fae5;color:#065f46}.f-box strong,.f-box b{font-size:20px;display:block}
 #page-dashboard .banner>.switcher{margin:0}#page-dashboard .banner>div:first-child{margin-right:auto}
+
+/* Class-wise attendance table: preserve the reference design on desktop and keep the same six columns on mobile. */
+#page-dashboard #dash-live .dash-attendance-table{width:100%;min-width:0!important;table-layout:fixed;border-collapse:collapse}
+#page-dashboard #dash-live .dash-attendance-table th,
+#page-dashboard #dash-live .dash-attendance-table td{white-space:normal;overflow-wrap:anywhere;vertical-align:middle}
+#page-dashboard #dash-live .dash-attendance-table th:nth-child(6),
+#page-dashboard #dash-live .dash-attendance-table td:nth-child(6){display:table-cell!important}
+#page-dashboard #dash-live .dash-attendance-table th:nth-child(7),
+#page-dashboard #dash-live .dash-attendance-table td:nth-child(7){display:none!important}
+@media(max-width:680px){
+  #page-dashboard #dash-live .table-wrap{width:100%;max-width:100%;overflow-x:hidden}
+  #page-dashboard #dash-live .dash-attendance-table{width:100%!important;min-width:0!important;table-layout:fixed}
+  #page-dashboard #dash-live .dash-attendance-table th,
+  #page-dashboard #dash-live .dash-attendance-table td{padding:8px 3px!important;font-size:10px!important;line-height:1.35;text-align:center;white-space:normal;overflow-wrap:anywhere;word-break:normal}
+  #page-dashboard #dash-live .dash-attendance-table th:nth-child(1),
+  #page-dashboard #dash-live .dash-attendance-table td:nth-child(1){width:19%;text-align:left}
+  #page-dashboard #dash-live .dash-attendance-table th:nth-child(2),
+  #page-dashboard #dash-live .dash-attendance-table td:nth-child(2){width:29%;text-align:left}
+  #page-dashboard #dash-live .dash-attendance-table th:nth-child(n+3),
+  #page-dashboard #dash-live .dash-attendance-table td:nth-child(n+3){width:13%}
+  #page-dashboard #dash-live .dash-attendance-table .rate{display:inline-block;padding:2px 3px;font-size:9px;white-space:nowrap}
+}
 </style>
 <script id="dash-exact-js">
 (()=>{
@@ -1259,36 +1281,4 @@ tip.style.left=Math.min(e.clientX+12,innerWidth-tip.offsetWidth-8)+'px';tip.styl
 document.addEventListener('pointermove',show);document.addEventListener('pointerdown',show);addEventListener('scroll',()=>tip.hidden=true,{passive:true});
 })();
 </script>
-
-<style id="dashboard-attendance-mobile-fix">
-/* Dashboard attendance table: keep all six reference fields on desktop. */
-#page-dashboard .table-wrap:has(.dash-attendance-table){overflow-x:visible;}
-#page-dashboard .dash-attendance-table{width:100%;min-width:0;table-layout:fixed;border-collapse:separate;border-spacing:0;}
-#page-dashboard .dash-attendance-table th,
-#page-dashboard .dash-attendance-table td{padding:11px 9px;font-size:13px;overflow-wrap:anywhere;}
-#page-dashboard .dash-attendance-table th:nth-child(1),#page-dashboard .dash-attendance-table td:nth-child(1){width:17%;}
-#page-dashboard .dash-attendance-table th:nth-child(2),#page-dashboard .dash-attendance-table td:nth-child(2){width:29%;}
-#page-dashboard .dash-attendance-table th:nth-child(n+3),#page-dashboard .dash-attendance-table td:nth-child(n+3){width:13.5%;text-align:center;}
-#page-dashboard .dash-attendance-table .rate{display:inline-block;font-weight:700;color:#0f766e;background:#e8f7f3;padding:3px 7px;border-radius:20px;white-space:nowrap;}
-@media(max-width:680px){
-  #page-dashboard .table-wrap:has(.dash-attendance-table){overflow:visible;}
-  #page-dashboard .dash-attendance-table{display:block;min-width:0;width:100%;}
-  #page-dashboard .dash-attendance-table thead{display:none;}
-  #page-dashboard .dash-attendance-table tbody{display:grid;grid-template-columns:minmax(0,1fr);gap:10px;width:100%;}
-  #page-dashboard .dash-attendance-table tr{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0;border:1px solid #e2e8f0;border-radius:12px;background:#fff;overflow:hidden;width:100%;box-sizing:border-box;}
-  #page-dashboard .dash-attendance-table tr:last-child{background:#f0fdfa;border-color:#99d8c9;}
-  #page-dashboard .dash-attendance-table td{display:flex;flex-direction:column;align-items:flex-start;justify-content:center;gap:3px;width:auto!important;min-width:0;box-sizing:border-box;padding:10px 12px;border-bottom:1px solid #edf1f5;text-align:left!important;font-size:14px;line-height:1.35;}
-  #page-dashboard .dash-attendance-table td::before{font-size:11px;color:#718096;font-weight:500;}
-  #page-dashboard .dash-attendance-table td:nth-child(1)::before{content:"বিভাগ";}
-  #page-dashboard .dash-attendance-table td:nth-child(2)::before{content:"শ্রেণি";}
-  #page-dashboard .dash-attendance-table td:nth-child(3)::before{content:"মোট";}
-  #page-dashboard .dash-attendance-table td:nth-child(4)::before{content:"উপস্থিত";}
-  #page-dashboard .dash-attendance-table td:nth-child(5)::before{content:"অনুপস্থিত";}
-  #page-dashboard .dash-attendance-table td:nth-child(6)::before{content:"হার";}
-  #page-dashboard .dash-attendance-table td:nth-child(6){border-bottom:0;}
-  #page-dashboard .dash-attendance-table td[colspan]{grid-column:1/-1;align-items:center;text-align:center!important;}
-  #page-dashboard .dash-attendance-table .rate{font-size:13px;}
-}
-</style>
-
 </body></html>
