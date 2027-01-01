@@ -1057,7 +1057,7 @@ const st=students||[],S=count(st,sm),T=count(staff.filter(x=>x.type==='শিক
 const card=(i,n,l)=>`<div><i>${i}</i><b>${n}</b>${l}</div>`,sv=n=>students?bn(n):'—';
 const groups={};st.forEach(x=>(groups[(x.division||'—')+'|'+(/^play$/i.test(x.className)?'প্লে':x.className||'—')]??=[]).push(x));
 const order=read('edu_x_structure').flatMap(d=>d.c.map(c=>d.id+'|'+c)),pos=k=>order.includes(k)?order.indexOf(k):999;
-const row=(a,b,c)=>{const t=c?'td':'th',v=c?[c.t,c.p,c.a,`<span class="rate">${bn(c.t?Math.round(c.p/c.t*100):0)}%</span>`].map(x=>typeof x==='number'?bn(x):x):['মোট','উপস্থিত','অনুপস্থিত','হার'];return `<tr>${[a,b,...v].map(x=>`<${t}>${x}</${t}>`).join('')}</tr>`};
+const row=(a,b,c)=>{const t=c?'td':'th',v=c?[bn(c.t),bn(c.p),bn(c.a),`<span class="rate">${bn(c.t?Math.round(c.p/c.t*100):0)}%</span>`]:['মোট','উপস্থিত','অনুপস্থিত','হার'];return `<tr>${[a,b,...v].map(x=>`<${t}>${x}</${t}>`).join('')}</tr>`};
 const set=(c,v,t)=>{const e=page.querySelector('.stat-'+c);e.querySelector('.value').textContent=v;e.querySelector('.value').nextElementSibling.textContent=t};
 const month=today.slice(0,7),paid=read('madrasa_fee_payments_v1').filter(x=>x.date?.startsWith(month)).reduce((n,x)=>n+x.amount,0);
 set('students',sv(S.t),'সক্রিয় শিক্ষার্থী');
@@ -1125,7 +1125,7 @@ body.on-dash .demo,#page-dashboard .heading,#page-dashboard .d-foot+*,#page-dash
 .k-ic{position:absolute;right:18px;top:18px;width:40px;height:40px;border-radius:12px;display:grid;place-items:center;font-size:18px}
 #page-dashboard .quick button{display:flex;flex-direction:row;align-items:center;gap:12px;padding:14px}
 .q-ic{width:40px;height:40px;border-radius:12px;display:grid;place-items:center;color:#fff;font-size:17px}
-#page-dashboard #dash-live h2{font-size:17px;margin:0}
+#page-dashboard #dash-live h2{font-size:17px;margin:0}#page-dashboard #dash-live th:nth-child(6),#page-dashboard #dash-live th:nth-child(7),#page-dashboard #dash-live td:nth-child(6),#page-dashboard #dash-live td:nth-child(7){display:none}
 #page-dashboard #dash-live tbody td:nth-child(4){color:#059669;font-weight:700}#page-dashboard #dash-live tbody td:nth-child(5){color:#e11d48}
 #page-dashboard .progress-track{height:10px}#page-dashboard .d-two .btn{width:100%;background:#0d9488;margin-top:18px}
 .d-two{align-items:stretch}.d-half{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin-bottom:16px}
@@ -1261,26 +1261,34 @@ document.addEventListener('pointermove',show);document.addEventListener('pointer
 </script>
 
 <style id="dashboard-attendance-mobile-fix">
-#page-dashboard #dash-live .table-wrap{width:100%;min-width:0;overflow-x:visible}
-#page-dashboard #dash-live .dash-attendance-table{width:100%;min-width:0;border-collapse:collapse;table-layout:fixed}
-#page-dashboard #dash-live .dash-attendance-table th,#page-dashboard #dash-live .dash-attendance-table td{padding:10px 8px;white-space:normal;overflow-wrap:anywhere}
-#page-dashboard #dash-live .dash-attendance-table th:nth-child(n+3),#page-dashboard #dash-live .dash-attendance-table td:nth-child(n+3){text-align:center}
+/* Dashboard attendance table: keep all six reference fields on desktop. */
+#page-dashboard .table-wrap:has(.dash-attendance-table){overflow-x:visible;}
+#page-dashboard .dash-attendance-table{width:100%;min-width:0;table-layout:fixed;border-collapse:separate;border-spacing:0;}
+#page-dashboard .dash-attendance-table th,
+#page-dashboard .dash-attendance-table td{padding:11px 9px;font-size:13px;overflow-wrap:anywhere;}
+#page-dashboard .dash-attendance-table th:nth-child(1),#page-dashboard .dash-attendance-table td:nth-child(1){width:17%;}
+#page-dashboard .dash-attendance-table th:nth-child(2),#page-dashboard .dash-attendance-table td:nth-child(2){width:29%;}
+#page-dashboard .dash-attendance-table th:nth-child(n+3),#page-dashboard .dash-attendance-table td:nth-child(n+3){width:13.5%;text-align:center;}
+#page-dashboard .dash-attendance-table .rate{display:inline-block;font-weight:700;color:#0f766e;background:#e8f7f3;padding:3px 7px;border-radius:20px;white-space:nowrap;}
 @media(max-width:680px){
-  #page-dashboard #dash-live .table-wrap{overflow:visible}
-  #page-dashboard #dash-live .dash-attendance-table{display:block;width:100%;border:0}
-  #page-dashboard #dash-live .dash-attendance-table thead{display:none}
-  #page-dashboard #dash-live .dash-attendance-table tbody{display:block;width:100%}
-  #page-dashboard #dash-live .dash-attendance-table tr{display:block;width:100%;margin:0 0 10px;padding:9px 12px;background:#fff;border:1px solid #e2e8f0;border-radius:12px;box-shadow:0 2px 7px rgba(20,40,70,.045)}
-  #page-dashboard #dash-live .dash-attendance-table td{display:flex;align-items:center;justify-content:space-between;gap:12px;width:100%;padding:8px 1px;border:0;border-bottom:1px solid #edf1f5;text-align:right;font-size:13px;line-height:1.4}
-  #page-dashboard #dash-live .dash-attendance-table td:last-child{border-bottom:0}
-  #page-dashboard #dash-live .dash-attendance-table td::before{flex:0 0 42%;text-align:left;color:#64748b;font-size:12px;font-weight:600}
-  #page-dashboard #dash-live .dash-attendance-table td:nth-child(1)::before{content:"বিভাগ"}
-  #page-dashboard #dash-live .dash-attendance-table td:nth-child(2)::before{content:"শ্রেণি"}
-  #page-dashboard #dash-live .dash-attendance-table td:nth-child(3)::before{content:"মোট শিক্ষার্থী"}
-  #page-dashboard #dash-live .dash-attendance-table td:nth-child(4)::before{content:"উপস্থিত"}
-  #page-dashboard #dash-live .dash-attendance-table td:nth-child(5)::before{content:"অনুপস্থিত"}
-  #page-dashboard #dash-live .dash-attendance-table td:nth-child(6)::before{content:"উপস্থিতির হার"}
-  #page-dashboard #dash-live .dash-attendance-table tr:last-child{background:#eef6f5;font-weight:700}
+  #page-dashboard .table-wrap:has(.dash-attendance-table){overflow:visible;}
+  #page-dashboard .dash-attendance-table{display:block;min-width:0;width:100%;}
+  #page-dashboard .dash-attendance-table thead{display:none;}
+  #page-dashboard .dash-attendance-table tbody{display:grid;grid-template-columns:minmax(0,1fr);gap:10px;width:100%;}
+  #page-dashboard .dash-attendance-table tr{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0;border:1px solid #e2e8f0;border-radius:12px;background:#fff;overflow:hidden;width:100%;box-sizing:border-box;}
+  #page-dashboard .dash-attendance-table tr:last-child{background:#f0fdfa;border-color:#99d8c9;}
+  #page-dashboard .dash-attendance-table td{display:flex;flex-direction:column;align-items:flex-start;justify-content:center;gap:3px;width:auto!important;min-width:0;box-sizing:border-box;padding:10px 12px;border-bottom:1px solid #edf1f5;text-align:left!important;font-size:14px;line-height:1.35;}
+  #page-dashboard .dash-attendance-table td::before{font-size:11px;color:#718096;font-weight:500;}
+  #page-dashboard .dash-attendance-table td:nth-child(1)::before{content:"বিভাগ";}
+  #page-dashboard .dash-attendance-table td:nth-child(2)::before{content:"শ্রেণি";}
+  #page-dashboard .dash-attendance-table td:nth-child(3)::before{content:"মোট";}
+  #page-dashboard .dash-attendance-table td:nth-child(4)::before{content:"উপস্থিত";}
+  #page-dashboard .dash-attendance-table td:nth-child(5)::before{content:"অনুপস্থিত";}
+  #page-dashboard .dash-attendance-table td:nth-child(6)::before{content:"হার";}
+  #page-dashboard .dash-attendance-table td:nth-child(6){border-bottom:0;}
+  #page-dashboard .dash-attendance-table td[colspan]{grid-column:1/-1;align-items:center;text-align:center!important;}
+  #page-dashboard .dash-attendance-table .rate{font-size:13px;}
 }
 </style>
+
 </body></html>
