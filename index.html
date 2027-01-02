@@ -2,7 +2,7 @@
 <html lang="bn">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>Education Management Platform — v6.0 Development Build</title>
+<title>Education Management Platform — v6.1 Development Build</title>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&family=Noto+Serif+Bengali:wght@600;700&display=swap" rel="stylesheet">
 <style>
@@ -465,12 +465,12 @@ tr.a-absent{background:#fff1f1}
 .editor-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:13px}.editor-grid .wide{grid-column:1/-1}.editor-stack{display:grid;gap:10px}.card label{display:grid;gap:5px;font-size:13px;font-weight:600;color:#4d5b76}.card input,.card textarea{width:100%;border:1px solid #dfe4ef;border-radius:9px;padding:10px 11px;background:#fbfcff;color:#1b2944;outline:none}.card input:focus,.card textarea:focus{border-color:#6683e7;box-shadow:0 0 0 3px #3156d315}.row-actions{display:flex;align-items:center;gap:10px;flex-wrap:wrap}@media(max-width:650px){.editor-grid{grid-template-columns:1fr}.editor-grid .wide{grid-column:auto}}
 </style>
 
-<div class="footnote">শিক্ষা প্রতিষ্ঠান ম্যানেজমেন্ট প্ল্যাটফর্ম · Education Management Platform v6.0 Development Build</div>
+<div class="footnote">শিক্ষা প্রতিষ্ঠান ম্যানেজমেন্ট প্ল্যাটফর্ম · Education Management Platform v6.1 Development Build</div>
 </main></div></div><div id="toast" style="position:fixed;bottom:82px;left:50%;transform:translateX(-50%);background:#172522;color:white;padding:10px 16px;border-radius:9px;display:none;z-index:20;font-size:13px">এটি প্রিভিউ—এই কাজটি এখনো সংযুক্ত করা হয়নি।</div>
 <script>
 function togglePublic(){document.body.classList.toggle('public-mode');document.getElementById('view-toggle').textContent=document.body.classList.contains('public-mode')?'▦ ম্যানেজমেন্ট দেখুন':'🌐 ওয়েবসাইট দেখুন';window.scrollTo({top:0,behavior:'smooth'});}
 let slideIndex=0;setInterval(()=>{const slides=[...document.querySelectorAll('.hero-slide')],dots=[...document.querySelectorAll('.hero-dots i')];if(!slides.length||!document.body.classList.contains('public-mode'))return;slides[slideIndex].classList.remove('active');dots[slideIndex].classList.remove('on');slideIndex=(slideIndex+1)%slides.length;slides[slideIndex].classList.add('active');dots[slideIndex].classList.add('on');},4500);
-const pages=[...document.querySelectorAll('.page')],navs=[...document.querySelectorAll('.nav')];function openPage(name){pages.forEach(p=>p.classList.toggle('show',p.id==='page-'+name));navs.forEach(n=>n.classList.toggle('active',n.dataset.page===name));window.scrollTo({top:0,behavior:'smooth'});}navs.forEach(n=>n.addEventListener('click',()=>openPage(n.dataset.page)));document.querySelectorAll('[data-page]').forEach(b=>{if(!b.classList.contains('nav'))b.addEventListener('click',()=>openPage(b.dataset.page));});function demoToast(){const t=document.getElementById('toast');t.style.display='block';clearTimeout(window.toastTimer);window.toastTimer=setTimeout(()=>t.style.display='none',2300)}
+const pages=[...document.querySelectorAll('.page')],navs=[...document.querySelectorAll('.nav')];function openPage(name){document.querySelectorAll('.page').forEach(p=>p.classList.toggle('show',p.id==='page-'+name));document.querySelectorAll('.nav').forEach(n=>n.classList.toggle('active',n.dataset.page===name));window.scrollTo({top:0,behavior:'smooth'});}navs.forEach(n=>n.addEventListener('click',()=>openPage(n.dataset.page)));document.querySelectorAll('[data-page]').forEach(b=>{if(!b.classList.contains('nav'))b.addEventListener('click',()=>openPage(b.dataset.page));});function demoToast(){const t=document.getElementById('toast');t.style.display='block';clearTimeout(window.toastTimer);window.toastTimer=setTimeout(()=>t.style.display='none',2300)}
 const switchers=document.querySelectorAll('[data-kind]');switchers.forEach(b=>b.addEventListener('click',()=>{switchers.forEach(x=>x.classList.toggle('on',x===b));const school=b.dataset.kind==='school';document.getElementById('inst-name').textContent=school?'ডেমো স্কুল':'মাদরাসাতুন নুজুম আল ইসলামিয়্যাহ';document.getElementById('inst-meta').textContent=school?'নমুনা ঠিকানা · স্কুল ব্যবস্থাপনা প্রিভিউ':'উপজেলা রোড, বিশ্বাস বেতকা, টাঙ্গাইল · পরীক্ষামূলক প্রতিষ্ঠান';document.getElementById('student-count').textContent=school?'৬২০':'৩৮৫';document.getElementById('teacher-count').textContent=school?'৩৮':'২৪';document.getElementById('attendance-count').textContent=school?'৯৫%':'৯২%';document.getElementById('fee-count').textContent=school?'৳ ১,৪৮,০০০':'৳ ৮৬,৫০০';document.getElementById('academic-title').textContent=school?'শ্রেণি ও শাখা':'বিভাগ ও জামাত';(document.getElementById('class-head')||{}).textContent=school?'শ্রেণি':'বিভাগ';(document.getElementById('academic-modules')||{}).innerHTML=school?'<div class="module"><div class="symbol">📘</div><h3>প্রাথমিক শাখা</h3><p>১ম–৫ম শ্রেণি</p></div><div class="module"><div class="symbol">📗</div><h3>মাধ্যমিক শাখা</h3><p>৬ষ্ঠ–১০ম শ্রেণি</p></div><div class="module"><div class="symbol">📚</div><h3>বিষয়সমূহ</h3><p>বিষয় ও শিক্ষক বরাদ্দ</p></div><div class="module"><div class="symbol">🗓️</div><h3>ক্লাস রুটিন</h3><p>শ্রেণিভিত্তিক সময়সূচি</p></div><div class="module"><div class="symbol">📝</div><h3>সিলেবাস</h3><p>বিষয়ভিত্তিক পাঠ্যসূচি</p></div>':'<div class="module"><div class="symbol">📖</div><h3>নূরানী বিভাগ</h3><p>প্রাথমিক কুরআন শিক্ষা</p></div><div class="module"><div class="symbol">📗</div><h3>নাযেরা বিভাগ</h3><p>কুরআন তিলাওয়াত</p></div><div class="module"><div class="symbol">📘</div><h3>হিফয বিভাগ</h3><p>সবক, সবকী ও আমুখতা</p></div><div class="module"><div class="symbol">📚</div><h3>কিতাব বিভাগ</h3><p>জামাত ও কিতাবসমূহ</p></div><div class="module"><div class="symbol">🕌</div><h3>আবাসিক</h3><p>সিট ও আবাসিক ব্যবস্থাপনা</p></div>';}));
 
 // Website content editor: browser-local prototype only; no remote database writes.
@@ -1312,7 +1312,7 @@ if(!D.students.length){host.innerHTML='<div class="card">এখনো কোন�
 host.innerHTML='';const fr=document.createElement('iframe');fr.className='px-frame';fr.title=pages[kind][1];
 if(kind==='portal'){const bar=document.createElement('div');bar.className='px-bar';bar.innerHTML='<b>শিক্ষার্থী:</b><select>'+D.students.map(s=>`<option value="${D.esc(s.id)}">${D.esc(s.name)} (${D.esc(s.id)})</option>`).join('')+'</select>';host.appendChild(bar);const sl=bar.querySelector('select');if(D.sel)sl.value=D.sel;D.sel=sl.value;sl.onchange=()=>{D.sel=sl.value;open('portal')}}
 fr.onload=()=>{D.kind=kind;const d=fr.contentDocument,sc=d.createElement('script');sc.textContent=dec('px-adapter');d.body.appendChild(sc)};
-const hide=kind==='profile'?'<style>aside,#sidebarOverlay,#openSidebarBtn{display:none!important}[class*="lg:pl-"],[class*="lg:ml-"]{padding-left:0!important;margin-left:0!important}</style>':'';
+const hide=kind==='exam'?'<style>header>div>div:first-child{display:none!important}header>div{justify-content:flex-end!important;padding-top:8px!important;padding-bottom:8px!important}</style>':kind==='profile'?'<style>aside,#sidebarOverlay,#openSidebarBtn{display:none!important}[class*="lg:pl-"],[class*="lg:ml-"]{padding-left:0!important;margin-left:0!important}</style>':'';
 fr.srcdoc=dec('px-'+kind).replace('</head>',hide+'</head>');host.appendChild(fr)}
 for(const [kind,[id,label,icon,after]] of Object.entries(pages)){
  let pg=$('page-'+id);
@@ -1323,6 +1323,33 @@ for(const [kind,[id,label,icon,after]] of Object.entries(pages)){
  document.querySelector(`.nav[data-page="${id}"]`).addEventListener('click',()=>setTimeout(()=>open(kind),100));
 }
 document.querySelectorAll('#page-dashboard .quick button')[3]?.addEventListener('click',()=>setTimeout(()=>open('exam'),300));
+})();
+</script>
+<style id="px-fit">
+body.px-on .demo{display:none}body.px-on .main{padding:12px 16px!important}
+#page-exams>*:not(.px-host):not(.px-tools),#page-student-profile>*:not(.px-host),#page-guardian>*:not(.px-host){display:none!important}
+#page-exams .px-tools,#page-exams .px-host{display:block}#page-exams .px-tools{display:flex;gap:8px;justify-content:flex-end;margin-bottom:8px;flex-wrap:wrap}
+.px-frame{height:calc(100vh - 150px);min-height:520px;width:100%}
+#page-guardian .px-frame{height:calc(100vh - 200px)}
+</style>
+<script id="px-fix">
+(()=>{
+const $=i=>document.getElementById(i),esc=window.__px.esc,read=window.__px.read;
+const ex=$('page-exams'),tools=document.createElement('div');tools.className='px-tools';
+tools.innerHTML='<button type="button" class="btn">＋ পরীক্ষা তৈরি</button><button type="button" class="btn secondary">📅 পরীক্ষার রুটিন</button>';ex.prepend(tools);
+let dirty=false;const [mk,rt]=tools.children;
+mk.onclick=()=>{dirty=true;ex.querySelector('.heading .btn').click()};rt.onclick=()=>{dirty=true;ex.querySelector('.module').click()};
+new MutationObserver(()=>{if(dirty&&!document.querySelector('.xm')){dirty=false;document.querySelector('.nav[data-page="exams"]').click()}}).observe(document.body,{childList:true});
+const mark=()=>document.body.classList.toggle('px-on',!!document.querySelector('#page-exams.show,#page-student-profile.show,#page-guardian.show'));
+document.addEventListener('click',()=>setTimeout(mark,30));
+/* নোটিশ: নমুনার বদলে আসল তালিকা, পাবলিক ওয়েবসাইটসহ */
+const card=document.querySelector('#page-notices .card');
+function notices(){const rows=read('edu_x_notices');
+card.innerHTML=rows.slice().reverse().map(n=>`<div class="notice" style="display:flex;justify-content:space-between;gap:10px;align-items:center"><div><b>${esc(n.title)}</b><small>${esc(n.cat)} · ${esc(n.date)}</small></div><button type="button" class="mini-action danger" data-del="${esc(n.id)}">মুছুন</button></div>`).join('')||'<div class="notice">এখনো কোনো নোটিশ নেই। ওপরের "＋ নতুন নোটিশ" চাপুন।</div>'}
+card.onclick=e=>{const id=e.target.dataset.del;if(!id||!confirm('নোটিশটি মুছবেন?'))return;window.__px.write('edu_x_notices',read('edu_x_notices').filter(n=>String(n.id)!==id));notices()};
+new MutationObserver(()=>{if(!document.querySelector('.xm'))notices()}).observe(document.body,{childList:true});
+document.querySelector('.nav[data-page="notices"]').addEventListener('click',()=>setTimeout(notices,900));
+notices();
 })();
 </script>
 </body></html>
